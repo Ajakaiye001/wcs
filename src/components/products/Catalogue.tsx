@@ -5,6 +5,7 @@ import { useDeferredValue, useId, useMemo, useSyncExternalStore, ViewTransition 
 import { Search, X } from "lucide-react";
 import type { Category, CategorySlug, Product } from "@/data/types";
 import { whatsappHref } from "@/lib/contact";
+import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { ProductCard } from "./ProductCard";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -175,8 +176,8 @@ export function Catalogue({
 
 function EmptyState({ query, scopeLabel, onClear }: { query: string; scopeLabel: string; onClear: () => void }) {
   const message = query
-    ? `Hello WCS, do you supply ${query}? I couldn't find it on the website.`
-    : "Hello WCS, I'm looking for a product I couldn't find on the website.";
+    ? `Hello ${site.shortName}, do you supply ${query}? I couldn't find it on the website.`
+    : `Hello ${site.shortName}, I'm looking for a product I couldn't find on the website.`;
   return (
     <div className="mt-10 grid gap-8 border border-dashed border-line-strong p-8 sm:p-12 lg:grid-cols-12">
       <div className="lg:col-span-7">

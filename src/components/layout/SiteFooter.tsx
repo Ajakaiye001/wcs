@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="container-wcs pt-20 pb-10 sm:pt-28">
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
-            <Link href="/" className="-m-2 inline-block p-2" aria-label="WCS: home">
+            <Link href="/" className="-m-2 inline-block p-2" aria-label={`${site.name}: home`}>
               <Wordmark />
             </Link>
             <p className="mt-6 max-w-[34ch] text-body-l text-on-ink-muted">
@@ -94,15 +94,15 @@ export function SiteFooter() {
       <div className="container-wcs overflow-x-clip" aria-hidden="true">
         <ProfileLine kind="box" periods={20} className="h-6 w-full text-paper/25" />
         <p
-          className="font-display -mt-[0.06em] select-none text-center leading-[0.78] text-paper/[0.06]"
-          // Sized so the three letters span the container exactly (about 2.95em wide at this width axis).
+          className="font-display -mt-[0.06em] select-none text-center uppercase leading-[0.78] text-paper/[0.06]"
+          // Sized so the word spans the container exactly: "LEINSTER" renders about 6.35em wide at this width axis and tracking.
           style={{
-            fontSize: "calc((min(100vw, 90rem) - 2 * var(--gutter)) / 3)",
+            fontSize: "calc((min(100vw, 90rem) - 2 * var(--gutter)) / 6.38)",
             fontVariationSettings: '"wdth" 125',
             fontWeight: 900,
           }}
         >
-          WCS
+          Leinster
         </p>
       </div>
 

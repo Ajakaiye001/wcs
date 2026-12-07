@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Temporary icon: a box-profile cross-section in WCS cobalt. Replace with the real logo mark. -->
+  <!-- Temporary icon: a box-profile cross-section in the brand cobalt. Replace with the real logo mark. -->
   <rect width="32" height="32" rx="6" fill="#0f3ea9"/>
   <path d="M3 21h3.5l2.2-9h4.6l2.2 9h0.999l2.2-9h4.6l2.2 9H29" fill="none" stroke="#f5f7f9" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

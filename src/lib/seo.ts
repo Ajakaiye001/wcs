@@ -2,10 +2,10 @@ import { site } from "@/config/site";
 
 /** Default share image (1200 x 630). Product and category pages use their own photo instead. */
 export const defaultOgImage = {
-  url: "/images/og/wcs-default.jpg",
+  url: "/images/og/og-default.jpg",
   width: 1200,
   height: 630,
-  alt: "WCS Westmeath Cladding Supplies: Quality Cladding. Built Around Your Project.",
+  alt: `${site.name}: Quality Cladding. Built Around Your Project.`,
 };
 
 /**
@@ -16,6 +16,6 @@ export const defaultOgImage = {
 export const ogBase = {
   type: "website" as const,
   locale: "en_IE",
-  siteName: `${site.shortName} ${site.name}`,
+  siteName: site.name,
   images: [defaultOgImage],
 };

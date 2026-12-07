@@ -19,12 +19,12 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Roof Cladding & Sheeting, Cut to Order | WCS Athlone",
-    template: "%s | WCS Athlone",
+    default: `${site.name} | Roof Cladding & Sheeting, Athlone`,
+    template: `%s | ${site.shortName}`,
   },
   description:
-    "Roof cladding, box profile and corrugated sheeting, polycarbonate, trims, fixings, Z purlins and timber from Westmeath Cladding Supplies in Athlone. Call or WhatsApp to order.",
-  applicationName: "WCS Westmeath Cladding Supplies",
+    `Roof cladding, box profile and corrugated sheeting, polycarbonate, trims, fixings, Z purlins and timber from ${site.name} in Athlone. Call or WhatsApp to order.`,
+  applicationName: site.name,
   openGraph: { ...ogBase },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

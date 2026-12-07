@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { categories } from "@/data/categories";
+import { site } from "@/config/site";
 import { ButtonLink, CallButton, WhatsAppButton } from "@/components/ui/buttons";
 import { Eyebrow } from "@/components/ui/misc";
 import { ProfileGlyph, ProfileLine } from "@/components/ui/ProfileGlyph";
@@ -28,8 +29,8 @@ export default function NotFound() {
               <ButtonLink href="/products" variant="ink" size="lg" arrow>
                 Browse products
               </ButtonLink>
-              <CallButton variant="outline" size="lg" label="Call WCS" />
-              <WhatsAppButton size="lg" label="WhatsApp us" message="Hello WCS, I couldn't find a page on your website. Could you help?" />
+              <CallButton variant="outline" size="lg" label="Call us" />
+              <WhatsAppButton size="lg" label="WhatsApp us" message={`Hello ${site.shortName}, I couldn't find a page on your website. Could you help?`} />
             </div>
           </div>
 

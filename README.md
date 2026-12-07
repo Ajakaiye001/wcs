@@ -1,10 +1,12 @@
-# WCS Westmeath Cladding Supplies: website
+# Leinster Cladding & Agri Store: website
 
-The website for Westmeath Cladding Supplies (WCS), a roof cladding and sheeting supplier in Athlone, Co. Westmeath.
+The website for Leinster Cladding & Agri Store, a roof cladding and sheeting supplier in Athlone, Co. Westmeath.
 
-There is no cart, checkout, account or payment. Customers find a product, then **call** or **WhatsApp** WCS to order. Every product page builds a ready-to-send WhatsApp message that names the product, with the customer's lengths, quantity, colour and delivery town if they add them.
+The site was first built under the name Westmeath Cladding Supplies (WCS). Its domain and email address still use that name until the new ones are confirmed, and the repository and some internal identifiers (`container-wcs`, product ids `wcs-001`) keep it too. Those are never shown to visitors.
 
-> **Before launch:** much of the business information is provisional, copied from the current public website. Work through [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md) with WCS first.
+There is no cart, checkout, account or payment. Customers find a product, then **call** or **WhatsApp** the business to order. Every product page builds a ready-to-send WhatsApp message that names the product, with the customer's lengths, quantity, colour and delivery town if they add them.
+
+> **Before launch:** much of the business information is provisional, copied from the current public website. Work through [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md) with the business first.
 
 ---
 
@@ -30,11 +32,11 @@ There is no cart, checkout, account or payment. Customers find a product, then *
 
 | Route | What it does |
 | --- | --- |
-| `/` | Hero, the seven product categories, why WCS, featured products, applications by building type, call/WhatsApp CTA |
+| `/` | Hero, the seven product categories, why Leinster Cladding, featured products, applications by building type, call/WhatsApp CTA |
 | `/products` | Full catalogue with instant search and category filters |
 | `/products/[category]` | One page per category (seven), each with its own URL and metadata |
 | `/products/[category]/[product]` | Product detail: photo, description, specification, lengths, colours, order builder, related products |
-| `/about` | Who WCS is, the trade, who they supply, where they are |
+| `/about` | Who the business is, the trade, who they supply, where they are |
 | `/contact` | Phone, WhatsApp, email, location, opening hours, enquiry form |
 | `/sitemap.xml`, `/robots.txt` | Generated from the product data |
 | 404 | Custom "page not found" with routes back into the catalogue |
@@ -45,18 +47,18 @@ There is no cart, checkout, account or payment. Customers find a product, then *
 - On phones, a fixed **Call / WhatsApp bar** at the bottom of the screen. The page reserves space for it, so it never covers content.
 - On desktop, a floating WhatsApp button (on the homepage it appears once you scroll past the hero).
 - WhatsApp links use `https://wa.me/<number>?text=<message>`, which opens the WhatsApp app on phones and WhatsApp Web or Desktop on computers.
-- The standard message is: *"Hello WCS, I'm interested in [Product Name]. Could you provide more information and pricing?"* The product page's order builder adds size/lengths, quantity, colour and delivery town, and shows the message before it is sent. The header, floating button and mobile bar all send the same product message while you are on that product's page.
+- The standard message is: *"Hello Leinster Cladding, I'm interested in [Product Name]. Could you provide more information and pricing?"* The product page's order builder adds size/lengths, quantity, colour and delivery town, and shows the message before it is sent. The header, floating button and mobile bar all send the same product message while you are on that product's page.
 
 **Catalogue**
 
 - Search matches product names, descriptions, uses, categories and specs. It updates as you type, with no page reload, and the search text stays as you switch category.
 - If a search finds nothing in the current category but finds matches elsewhere, it says so and links to them.
-- If nothing matches at all, an "Ask on WhatsApp" button sends *"Hello WCS, do you supply [search]? I couldn't find it on the website."*
+- If nothing matches at all, an "Ask on WhatsApp" button sends *"Hello Leinster Cladding, do you supply [search]? I couldn't find it on the website."*
 - Category filters are real links (`/products/box-profile-sheeting`), so each category can be shared and indexed.
 
 **Design**
 
-- A light, technical-catalogue look built from WCS's cobalt blue, with Archivo as the single typeface.
+- A light, technical-catalogue look built on a deep cobalt blue (taken from the old WCS logo), with Archivo as the single typeface.
 - The recurring motif is the **profile edge**: section boundaries and dividers are cut like a corrugated or box-profile sheet seen end-on, and each product type has a drawn cross-section.
 - Products without a photo show a labelled cross-section drawing ("Photo to follow") instead of a broken or fake image.
 - Motion is limited to reveals on scroll, the headline rising in, and a shared-element transition when a product card opens its page. Everything respects the "reduce motion" setting.
@@ -94,8 +96,8 @@ Built with Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeS
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | The live domain, e.g. `https://westmeathcladdingsupplies.ie`. Used for canonical URLs, the sitemap and social previews. Defaults to that domain. |
-| `NEXT_PUBLIC_SHOW_DRAFT_PRODUCTS` | Set to `true` to show the unpublished sample products while reviewing the catalogue with WCS. **Never set this in production.** |
+| `NEXT_PUBLIC_SITE_URL` | The live domain. Used for canonical URLs, the sitemap and social previews. Defaults to the old `https://westmeathcladdingsupplies.ie` until the domain for the new name is confirmed, so **set this when deploying**. |
+| `NEXT_PUBLIC_SHOW_DRAFT_PRODUCTS` | Set to `true` to show the unpublished sample products while reviewing the catalogue with the business. **Never set this in production.** |
 
 ### Project structure
 
@@ -114,6 +116,18 @@ public/images/og/       ← the default social sharing image
 
 ---
 
+## Changing the business name
+
+Set `name` (full name: titles, footer, search data) and `shortName` (button labels, WhatsApp greetings, the page-title suffix) at the top of [`src/config/site.ts`](src/config/site.ts). Every page, message and piece of search data reads from there.
+
+Three things show the name as artwork rather than text, so they need changing by hand:
+
+- the wordmark in [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx);
+- the large faint word at the foot of [`src/components/layout/SiteFooter.tsx`](src/components/layout/SiteFooter.tsx) (its font size is divided by the word's width in ems, so adjust that number for a different word);
+- the sharing image `public/images/og/og-default.jpg`.
+
+---
+
 ## Changing the phone number, WhatsApp number or email
 
 Everything lives in **one file**: [`src/config/site.ts`](src/config/site.ts). No contact detail is typed anywhere else, so one edit updates the header, footer, buttons, mobile bar, WhatsApp links, the contact page and the search-engine data.
@@ -125,11 +139,11 @@ contact: {
   phoneE164: "+353857617871",          // used in tel: links: + then digits, no spaces
   whatsappNumber: "353857617871",      // digits only, country code first, no + and no leading 0
   email: "info@westmeathcladdingsupplies.ie",
-  confirmed: false,                     // set to true once WCS confirms
+  confirmed: false,                     // set to true once the business confirms
 },
 ```
 
-**WhatsApp number format:** take the mobile number, drop the leading `0` and put `353` in front. `085 761 7871` becomes `353857617871`. If WCS uses a separate WhatsApp Business number, put that here; it can differ from the phone number.
+**WhatsApp number format:** take the mobile number, drop the leading `0` and put `353` in front. `085 761 7871` becomes `353857617871`. If the business uses a separate WhatsApp Business number, put that here; it can differ from the phone number.
 
 In the same file:
 
@@ -139,7 +153,7 @@ In the same file:
 - **Social links:** `social.facebook`, `social.instagram`.
 - **Business claims:** each claim taken from the current website (cut to order, nationwide delivery, British and Swedish steel, 40+ years) has a `show` switch. Set `show: false` to remove that claim everywhere it appears.
 
-The default social sharing image (`public/images/og/wcs-default.jpg`) contains no phone number, so it doesn't need changing when the number does.
+The default social sharing image (`public/images/og/og-default.jpg`) contains no phone number, so it doesn't need changing when the number does.
 
 ---
 
@@ -173,13 +187,13 @@ Products are in [`src/data/products.ts`](src/data/products.ts). Each product is 
 }
 ```
 
-**To add a product:** copy a record, give it a new `id` and `slug`, set its `category`, and fill in only what WCS has confirmed. It appears in the catalogue, its category, search, the sitemap and related products automatically. The catalogue handles 30+ products without changes.
+**To add a product:** copy a record, give it a new `id` and `slug`, set its `category`, and fill in only what the business has confirmed. It appears in the catalogue, its category, search, the sitemap and related products automatically. The catalogue handles 30+ products without changes.
 
 **To hide a product:** set `published: false`.
 
 **Prices:** leave `price: null` (the page shows "On request" and asks people to call or WhatsApp). Never enter an estimated price.
 
-**Specs:** only enter values WCS has supplied. Every product page notes that customers should confirm sizes, gauge and finish when ordering.
+**Specs:** only enter values the business has supplied. Every product page notes that customers should confirm sizes, gauge and finish when ordering.
 
 **Sample records:** the records with ids `wcs-101` to `wcs-108` are unpublished placeholders (ridge flashing, barge flashing, stitching screws and so on), clearly marked "SAMPLE RECORD". Fill them in and set `published: true`, or delete them.
 
@@ -191,7 +205,7 @@ Products are in [`src/data/products.ts`](src/data/products.ts). Each product is 
 
 ### Photos
 
-All photos are **stand-ins** from Unsplash (free licence), stored locally in `public/images/photos/`. Nothing is hotlinked. Replace them with WCS's own photography as it arrives:
+All photos are **stand-ins** from Unsplash (free licence), stored locally in `public/images/photos/`. Nothing is hotlinked. Replace them with the business's own photography as it arrives:
 
 1. Put the new photo in `public/images/photos/`. Landscape, at least 2000px wide, JPEG.
 2. In [`src/config/images.ts`](src/config/images.ts), update that entry's `src`, `alt`, `width` and `height`, and adjust `focus` (the crop point, e.g. `"50% 60%"`) if needed.
@@ -201,12 +215,12 @@ Next.js resizes and serves modern formats automatically, so there's no need to m
 
 ### Logo
 
-WCS has no final logo file yet, so the site uses a **temporary text wordmark** ("WCS" plus "Westmeath / Cladding Supplies") in [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx). When a logo is supplied, replace the contents of that component with the logo SVG; the header and footer both use it.
+There is no final logo file yet, so the site uses a **temporary text wordmark** ("LEINSTER" plus "Cladding & / Agri Store") in [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx). When a logo is supplied, replace the contents of that component with the logo SVG; the header and footer both use it.
 
 ### Icons and the sharing image
 
 - `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`: a **temporary** icon (a white box-profile line on cobalt). Replace these three files with versions of the real logo mark.
-- `public/images/og/wcs-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. Replace it with a branded version once the logo and real photography exist.
+- `public/images/og/og-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. Replace it with a branded version once the logo and real photography exist.
 
 ---
 
@@ -218,7 +232,7 @@ The site has **no email service or server-side storage**, so the contact form do
 2. It opens WhatsApp in a new tab with the enquiry already written out.
 3. The page says plainly that **nothing is sent until they press send in WhatsApp**. If the browser blocks the new tab, it shows a direct link instead.
 
-**Send by email instead** opens the customer's email app with the same enquiry addressed to WCS.
+**Send by email instead** opens the customer's email app with the same enquiry addressed to the business.
 
 Nothing typed into the form is stored or sent anywhere by the website.
 
@@ -250,7 +264,7 @@ The site is fully static apart from on-demand image resizing, so it runs on any 
 
 Any host that runs `npm run build` and `npm run start` (Node 20+) also works.
 
-> **Not done:** nothing has been deployed, and no domain, hosting or paid service has been set up. That needs WCS's authorisation.
+> **Not done:** nothing has been deployed, and no domain, hosting or paid service has been set up. That needs the business's authorisation.
 
 ---
 
@@ -276,9 +290,9 @@ Checked against the production build (`npm run build` then `npm run start`):
 ## Known issues and next steps
 
 - **Business details are provisional.** See [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md). Gaps are marked on the site with dashed "To confirm" labels; search the code for `<ToConfirm` to find them all.
-- **Photos are stand-ins** and some aren't Irish scenes (the roof-cladding category photo has mountains in the background). Replace them with WCS's own photos of their sheets, yard and finished jobs.
+- **Photos are stand-ins** and some aren't Irish scenes (the roof-cladding category photo has mountains in the background). Replace them with the business's own photos of their sheets, yard and finished jobs.
 - **Logo and icons are temporary.**
-- **Product range is partial:** 9 published products drawn from the current website, plus 8 unpublished samples. WCS should supply the full list with specs, colours and sizes.
+- **Product range is partial:** 9 published products drawn from the current website, plus 8 unpublished samples. The business should supply the full list with specs, colours and sizes.
 - **No form delivery service:** enquiries go through WhatsApp or the customer's email app.
 - **No map embed:** deliberately left out until the exact yard location is confirmed.
 - Test on real iPhone and Android devices before launch, especially the WhatsApp hand-off.
@@ -292,7 +306,7 @@ All current photographs are from [Unsplash](https://unsplash.com) under the [Uns
 | Used for | Photographer |
 | --- | --- |
 | Homepage hero (dark roof) | Ryunosuke Kikuno |
-| Why WCS (hay shed with telehandler) | Viktor Friesen |
+| Why Leinster Cladding (hay shed with telehandler) | Viktor Friesen |
 | Agricultural buildings (hay shed and tractor) | Andy Carne |
 | Roof cladding (red roof) | Valentin Gerardi |
 | About hero (white barn) | Roger Starnes Sr |

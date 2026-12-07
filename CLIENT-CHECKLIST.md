@@ -1,8 +1,8 @@
-# WCS: what we need from you before launch
+# Leinster Cladding & Agri Store: what we need from you before launch
 
-The new site is built and working. Some business details were copied from the current website as a starting point, and some were never published anywhere. Nothing below has been guessed: where we didn't have a fact, the site either leaves it out or shows a dashed **"To confirm"** label.
+The new site is built and working under the name **Leinster Cladding & Agri Store**. Some business details were copied from the current Westmeath Cladding Supplies website as a starting point, and some were never published anywhere. Nothing below has been guessed: where we didn't have a fact, the site either leaves it out or shows a dashed **"To confirm"** label.
 
-Go through this list with WCS. Tick each item, write the answer next to it, and send it back. Every answer goes into one of two files:
+Go through this list with the business. Tick each item, write the answer next to it, and send it back. Every answer goes into one of two files:
 
 - **`src/config/site.ts`** holds contact details, location, hours and business claims.
 - **`src/data/products.ts`** holds products, specs, sizes and photos.
@@ -13,11 +13,13 @@ Go through this list with WCS. Tick each item, write the answer next to it, and 
 
 | | Item | Currently on the site | Answer |
 | --- | --- | --- | --- |
-| [ ] | Public business name: "WCS", "Westmeath Cladding Supplies", or both? | Both ("WCS" as the short name) | |
-| [ ] | Phone number for calls | 085 761 7871 | |
+| [x] | Public business name | Leinster Cladding & Agri Store | Confirmed |
+| [ ] | Short form, used on buttons and in WhatsApp greetings ("Hello Leinster Cladding, …"). Is "Leinster Cladding" right? | Leinster Cladding | |
+| [ ] | Phone number for calls. Still the same under the new name? | 085 761 7871 | |
 | [ ] | WhatsApp number. Is it the same as the phone? Is it a WhatsApp Business account? | 085 761 7871 | |
-| [ ] | Email address for enquiries | info@westmeathcladdingsupplies.ie | |
-| [ ] | Website address (domain) the site will run on | westmeathcladdingsupplies.ie | |
+| [ ] | Email address for enquiries. Is there a new address for the new name? | info@westmeathcladdingsupplies.ie (old name) | |
+| [ ] | Website address (domain) the site will run on. Has a domain been registered for the new name? | westmeathcladdingsupplies.ie (old name) | |
+| [ ] | Does anything about the old name need to stay, such as "formerly Westmeath Cladding Supplies" so existing customers recognise you? | Old name not shown | |
 | [ ] | Facebook page link, if you want it shown | Not shown | |
 | [ ] | Instagram link, if you want it shown | Not shown | |
 
@@ -57,7 +59,7 @@ We also need to know:
 
 ## 4. Products
 
-The site has **9 live products** taken from the current website, and **8 hidden sample records** (marked SAMPLE) that are placeholders for products WCS may or may not stock. Nothing hidden appears on the site, in search results, or in the sitemap.
+The site has **9 live products** taken from the current website, and **8 hidden sample records** (marked SAMPLE) that are placeholders for products you may or may not stock. Nothing hidden appears on the site, in search results, or in the sitemap.
 
 ### Live products: please check each one
 
@@ -88,7 +90,8 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 
 ### Across the range
 
-- [ ] **Full product list.** Anything WCS sells that isn't above? The site is set up for up to 30 products.
+- [ ] **Full product list.** Anything you sell that isn't above? The site is set up for up to 30 products.
+- [ ] **Agri products.** The new name says "Agri Store", but the site only lists cladding, sheeting, fixings, purlins and timber. Which agri products should be added (and should they get their own category)? We won't add any until you list them.
 - [ ] **Colour chart.** Names of the colours you stock, or a photo of the chart.
 - [ ] **Prices.** The site currently says "price on request" everywhere and asks people to call or WhatsApp. That is the recommended approach for cut-to-order goods. If you do want prices shown, we need them product by product, with the date they're valid from.
 - [ ] **Featured products.** Which four should be on the homepage? Currently: box profile, corrugated, clear polycarbonate and Z purlins.
@@ -97,12 +100,12 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 
 | | Item | Notes |
 | --- | --- | --- |
-| [ ] | **Real WCS photos** | Every photo on the site is a free-licence stand-in from Unsplash. Not one of them shows WCS, its yard or its work, and one (roof cladding) has mountains in the background. Most wanted: the yard, sheets being cut, a delivery, finished farm buildings, and close-ups of each profile and colour. Phone photos are fine if they're sharp and well lit. |
+| [ ] | **Real photos** | Every photo on the site is a free-licence stand-in from Unsplash. Not one of them shows the business, its yard or its work, and one (roof cladding) has mountains in the background. Most wanted: the yard, sheets being cut, a delivery, finished farm buildings, and close-ups of each profile and colour. Phone photos are fine if they're sharp and well lit. |
 | [ ] | **Permission for photos** | For any photo of a customer's building, confirm that the customer is happy for it to be used. |
-| [ ] | **Logo** | The "WCS" wordmark and the blue box-profile icon are temporary. We did not design a final logo. Send the real logo as SVG (best) or a large PNG if one exists. |
-| [ ] | **Brand colour** | The site uses a steel blue. If WCS has an established colour (signage, vans, invoices), tell us. |
+| [ ] | **Logo** | The "LEINSTER" wordmark and the blue box-profile icon are temporary. We did not design a final logo. Send the real logo as SVG (best) or a large PNG if one exists. |
+| [ ] | **Brand colour** | The site uses a deep cobalt blue taken from the old WCS logo. Does the new name come with its own colours (signage, vans, invoices)? If so, tell us. |
 
-## 6. Decisions only WCS can make
+## 6. Decisions only you can make
 
 - [ ] **Enquiry form delivery.** At the moment the form opens WhatsApp (or the customer's email app) with their message already written. The customer presses send themselves, so nothing is stored on the website and no service costs money. If you'd prefer form submissions to arrive by email automatically, that needs a paid form or email service. We won't set that up without your approval.
 - [ ] **Analytics.** The site has no tracking, no cookies and no cookie banner. If you want visitor numbers, we recommend a cookie-free analytics tool, which usually avoids the need for a banner. Google Analytics sets cookies, so it would need a consent banner. Your call.
@@ -115,7 +118,7 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 ### Once the answers are in
 
 1. Contact, location, hours and claims go into `src/config/site.ts`. The README section "Changing contact details" explains this.
-2. Products go into `src/data/products.ts`. The README section "Updating products" explains this. Set `confirmed: true` on each spec WCS has checked.
+2. Products go into `src/data/products.ts`. The README section "Updating products" explains this. Set `confirmed: true` on each spec you have checked.
 3. Photos go into `public/images/photos/` and are registered in `src/config/images.ts`.
 4. Search the code for `<ToConfirm` to check that no "To confirm" labels are left.
 5. Run `npm run build` and check that it finishes with no errors before deploying.

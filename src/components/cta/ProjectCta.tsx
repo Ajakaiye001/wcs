@@ -34,7 +34,7 @@ export function ProjectCta({
                 {body}
               </p>
               <div className="mt-10 flex flex-col gap-3 xs:flex-row" data-reveal>
-                <CallButton variant="light" size="lg" label="Call WCS" />
+                <CallButton variant="light" size="lg" label="Call us" />
                 <WhatsAppButton size="lg" label="Chat on WhatsApp" message={message} />
               </div>
             </div>

@@ -7,7 +7,7 @@ import { ProfileGlyph } from "@/components/ui/ProfileGlyph";
 
 /**
  * Product image with a consistent frame. When a product has no photo yet, a drawn
- * cross-section plate stands in, clearly labelled until WCS supplies photography.
+ * cross-section plate stands in, clearly labelled until the business supplies photography.
  * Named for the shared-element morph between the catalogue and the product page.
  */
 export function ProductMedia({

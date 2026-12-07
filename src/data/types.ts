@@ -39,7 +39,7 @@ export type Category = {
 export type Specification = {
   label: string;
   value: string;
-  /** false = taken from the current public website, awaiting WCS confirmation. */
+  /** false = taken from the current public website, awaiting confirmation by the business. */
   confirmed: boolean;
 };
 

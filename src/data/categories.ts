@@ -2,7 +2,7 @@ import type { Category, CategorySlug } from "./types";
 
 /**
  * Product categories, in display order.
- * Descriptions are written from the information on WCS's current website.
+ * Descriptions are written from the information on the business's current website.
  */
 export const categories: Category[] = [
   {

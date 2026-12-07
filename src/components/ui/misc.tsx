@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Marks business information WCS has not supplied yet.
+ * Marks business information the business has not supplied yet.
  * Search the codebase for <ToConfirm to find every gap before launch.
  */
 export function ToConfirm({ children, className }: { children: ReactNode; className?: string }) {

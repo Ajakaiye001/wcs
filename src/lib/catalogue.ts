@@ -4,7 +4,7 @@ import type { CategorySlug, Product } from "@/data/types";
 
 /**
  * Set NEXT_PUBLIC_SHOW_DRAFT_PRODUCTS=true to preview unpublished sample records
- * (useful when reviewing the catalogue with WCS). Never enable in production.
+ * (useful when reviewing the catalogue with the business). Never enable in production.
  */
 const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFT_PRODUCTS === "true";
 

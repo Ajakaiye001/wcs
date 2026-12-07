@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { Eyebrow } from "@/components/ui/misc";
 
 /**
- * Reasons to buy from WCS. Every point is drawn from WCS's current website and is
+ * Reasons to buy here. Every point is drawn from the business's current website and is
  * listed in the client checklist for confirmation. Claims can be hidden in config/site.ts.
  */
 export function WhyWcs() {
@@ -41,7 +41,7 @@ export function WhyWcs() {
         <div className="grid-12 gap-y-8">
           <div className="col-span-12 lg:col-span-8">
             <Eyebrow index="02" tone="light">
-              Why WCS
+              Why {site.shortName}
             </Eyebrow>
             <h2 id="why-title" className="font-display mt-6 text-display-l" data-reveal>
               Straight answers. Sheets cut to the length you need.

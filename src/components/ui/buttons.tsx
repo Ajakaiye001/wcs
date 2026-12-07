@@ -66,7 +66,7 @@ export function ButtonLink({
   );
 }
 
-/** Tap to call WCS. Number comes from the central config. */
+/** Tap to call the business. Number comes from the central config. */
 export function CallButton({
   variant = "cobalt",
   size = "md",

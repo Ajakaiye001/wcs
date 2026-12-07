@@ -1,21 +1,26 @@
 /**
- * WCS business configuration: the ONE place for contact details and business facts.
+ * Business configuration: the ONE place for the name, contact details and business facts.
  *
- * Every component reads from here. To change the phone number, WhatsApp number,
+ * Every component reads from here. To change the name, phone number, WhatsApp number,
  * email or address, edit this file only. See README.md "Changing contact details".
  *
  * Status flags:
- *   confirmed: false  -> taken from the current public website, awaiting confirmation by WCS
- *   confirmed: true   -> confirmed by WCS for the new site
+ *   confirmed: false  -> taken from the current public website, awaiting confirmation by the business
+ *   confirmed: true   -> confirmed by the business for the new site
  */
 
 export const site = {
-  /** Public-facing name. CONFIRM: "WCS" vs "Westmeath Cladding Supplies". */
-  name: "Westmeath Cladding Supplies",
-  shortName: "WCS",
+  /** Full public name: titles, footer, search data. */
+  name: "Leinster Cladding & Agri Store",
+  /** Short form where space is tight: button labels, WhatsApp greetings, page-title suffix. */
+  shortName: "Leinster Cladding",
   tagline: "Roof cladding, sheeting and accessories, cut to order in Athlone.",
 
-  /** Canonical production URL (no trailing slash). Used for canonical tags, sitemap and Open Graph. */
+  /**
+   * Canonical production URL (no trailing slash). Used for canonical tags, sitemap and Open Graph.
+   * CONFIRM: the domain for the new name. This default is the old Westmeath Cladding Supplies domain;
+   * set NEXT_PUBLIC_SITE_URL when deploying.
+   */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://westmeathcladdingsupplies.ie",
 
   contact: {
@@ -30,6 +35,7 @@ export const site = {
      * Used to build https://wa.me/<number>?text=<message>
      */
     whatsappNumber: "353857617871",
+    /** CONFIRM: still the old Westmeath Cladding Supplies address. Replace if the new name has its own. */
     email: "info@westmeathcladdingsupplies.ie",
     confirmed: false,
   },
@@ -61,7 +67,7 @@ export const site = {
 
   /**
    * Business claims shown on the site. Each is taken from the current public website
-   * and must be confirmed by WCS before launch. Set `show: false` to hide one.
+   * and must be confirmed by the business before launch. Set `show: false` to hide one.
    */
   claims: {
     cutToOrder: { show: true, confirmed: false, source: "current website: 'we specialize in cutting all roof boxing and cladding to order'" },

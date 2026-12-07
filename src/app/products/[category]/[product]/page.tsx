@@ -40,14 +40,17 @@ export async function generateMetadata({
   if (!product) return {};
   const img = product.image ? images[product.image] : null;
   const path = productHref(product);
+  // Add the category only while the full title (with the " | shortName" suffix) stays within ~60 characters.
+  const withCategory = `${product.name} | ${categoryBySlug[product.category].shortName}`;
+  const fits = `${withCategory} | ${site.shortName}`.length <= 60;
   return {
-    title: `${product.name} | ${categoryBySlug[product.category].shortName}`,
-    description: `${product.summary} Call or WhatsApp WCS in Athlone to order.`,
+    title: fits ? withCategory : product.name,
+    description: `${product.summary} Call or WhatsApp ${site.shortName} in Athlone to order.`,
     alternates: { canonical: path },
     openGraph: {
       ...ogBase,
       url: path,
-      title: `${product.name} | WCS Westmeath Cladding Supplies`,
+      title: `${product.name} | ${site.name}`,
       description: product.summary,
       ...(img
         ? {
@@ -303,7 +306,7 @@ export default async function ProductPage({
                 </p>
               )}
               <p className="mt-5 text-small text-muted">
-                Details are from current WCS product information. Please confirm
+                Details are from our current product information. Please confirm
                 exact sizes, gauge and finish when ordering.
               </p>
 

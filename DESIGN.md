@@ -1,4 +1,4 @@
-# Design system: WCS
+# Design system: Leinster Cladding & Agri Store
 
 ## Visual theme
 
@@ -8,7 +8,7 @@
 
 ## Colour (OKLCH, Committed strategy)
 
-The cobalt comes from the existing WCS logo and is pushed deeper and richer. It carries large surfaces (the order rail, the enquiry block) rather than being sprinkled as an accent. Neutrals are tinted toward the cobalt hue, like galvanised steel.
+The cobalt comes from the old WCS (Westmeath Cladding Supplies) logo and is pushed deeper and richer. It carries large surfaces (the order rail, the enquiry block) rather than being sprinkled as an accent. Neutrals are tinted toward the cobalt hue, like galvanised steel.
 
 | Token | Value | Role |
 |---|---|---|
@@ -43,7 +43,7 @@ Fluid scale (`clamp`), ratio at least 1.25 between steps: display-xl, display-l,
 
 - **Buttons:** 52px tall (48 min on dense rows). Cobalt solid (Call), WhatsApp green with ink text, ink outline, and text-link with an arrow. Hover shifts tone and nudges the arrow 3px; focus is a 2px cobalt-bright ring offset 3px.
 - **Profile glyphs:** single-stroke SVG cross-sections per category, used as category marks, dividers and as the product image fallback.
-- **Placeholder tag:** dashed outline chip that reads "To confirm: ..." for any business detail WCS has not supplied yet.
+- **Placeholder tag:** dashed outline chip that reads "To confirm: ..." for any business detail the business has not supplied yet.
 
 ## Motion
 

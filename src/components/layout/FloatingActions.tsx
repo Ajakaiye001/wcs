@@ -43,7 +43,7 @@ export function FloatingActions() {
         <a
           href={telHref}
           className="flex items-center justify-center gap-2.5 bg-cobalt font-wide text-[0.9375rem] font-semibold text-paper active:bg-cobalt-deep"
-          aria-label={`Call WCS on ${site.contact.phoneDisplay}`}
+          aria-label={`Call ${site.shortName} on ${site.contact.phoneDisplay}`}
         >
           <Phone aria-hidden="true" className="size-[1.1rem]" strokeWidth={2.1} />
           Call
@@ -53,7 +53,7 @@ export function FloatingActions() {
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2.5 bg-whatsapp font-wide text-[0.9375rem] font-semibold text-ink active:bg-whatsapp-deep"
-          aria-label="WhatsApp WCS (opens WhatsApp)"
+          aria-label={`WhatsApp ${site.shortName} (opens WhatsApp)`}
         >
           <WhatsAppIcon className="size-5" />
           WhatsApp
@@ -65,7 +65,7 @@ export function FloatingActions() {
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp WCS (opens WhatsApp)"
+        aria-label={`WhatsApp ${site.shortName} (opens WhatsApp)`}
         tabIndex={visible ? undefined : -1}
         className={cn(
           "group fixed right-6 bottom-6 z-40 hidden h-14 items-center overflow-hidden rounded-full bg-whatsapp text-ink shadow-[0_10px_30px_-10px_oklch(0.19_0.018_262/0.45),0_2px_6px_oklch(0.19_0.018_262/0.15)] md:flex",

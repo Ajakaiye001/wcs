@@ -1,13 +1,13 @@
 /**
  * Central image registry. Every photo on the site is referenced by key from here,
- * so swapping a stand-in for a real WCS photo is a one-line change:
+ * so swapping a stand-in for a real photo of the business is a one-line change:
  *
  *   1. Drop the new file into /public/images/photos/
  *   2. Change `src` (and `alt`, `width`, `height`) on the matching entry below
  *   3. Set `standIn: false` and remove the credit
  *
  * All current photos are stand-ins from Unsplash (free licence, https://unsplash.com/license),
- * stored locally. They are placeholders until WCS supplies its own photography.
+ * stored locally. They are placeholders until the business supplies its own photography.
  */
 
 export type SiteImage = {

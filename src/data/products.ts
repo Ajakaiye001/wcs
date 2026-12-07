@@ -1,16 +1,16 @@
 import type { Product, Specification } from "./types";
 
 /**
- * WCS product catalogue.
+ * Product catalogue.
  *
  * HOW TO EDIT (see README.md "Updating products" for the full guide):
  * - Add a product: copy one record, give it a unique `id` and `slug`, set `category`.
  * - Hide a product: set `published: false`.
  * - Feature on the homepage: set `featured: true` (the first four featured products are shown).
- * - Prices: leave `price: null` unless WCS supplies a price. Never estimate one.
- * - Specs: only add values WCS has supplied. Mark `confirmed: true` once WCS confirms them.
+ * - Prices: leave `price: null` unless the business supplies a price. Never estimate one.
+ * - Specs: only add values the business has supplied. Mark `confirmed: true` once it confirms them.
  *
- * Published records below are written from the product information on WCS's current website.
+ * Published records below are written from the product information on the business's current website.
  * Records with `published: false` are SAMPLE PLACEHOLDERS awaiting real product details.
  */
 
@@ -59,7 +59,7 @@ export const products: Product[] = [
     featured: true,
     published: true,
     sourceNote:
-      "Spec, width and lengths from the 'This week's sale' panel on the current website (0.6mm coated, 8ft to 20ft × 1m). Confirm with WCS.",
+      "Spec, width and lengths from the 'This week's sale' panel on the current website (0.6mm coated, 8ft to 20ft × 1m). Confirm with the business.",
   },
 
   // ─── Corrugated ─────────────────────────────────────────────────
@@ -91,7 +91,7 @@ export const products: Product[] = [
     featured: true,
     published: true,
     sourceNote:
-      "Spec, width and lengths from the 'This week's sale' panel on the current website. Confirm with WCS.",
+      "Spec, width and lengths from the 'This week's sale' panel on the current website. Confirm with the business.",
   },
 
   // ─── Roof cladding ──────────────────────────────────────────────
@@ -148,7 +148,7 @@ export const products: Product[] = [
     orderHint: { sizeLabel: "Sheet lengths needed", sizePlaceholder: "e.g. 8 × 10ft", showColour: false },
     featured: true,
     published: true,
-    sourceNote: "From the current website's Polycarbonate page. Sizes and tints not listed; request from WCS.",
+    sourceNote: "From the current website's Polycarbonate page. Sizes and tints not listed; request from the business.",
   },
 
   // ─── Trims & flashings ──────────────────────────────────────────
@@ -269,7 +269,7 @@ export const products: Product[] = [
   },
 
   // ─── SAMPLE PLACEHOLDERS (unpublished) ──────────────────────────
-  // Replace each with real details from WCS, then set published: true.
+  // Replace each with real details from the business, then set published: true.
   ...(
     [
       ["wcs-101", "ridge-flashing", "Ridge Flashing", "trims-flashings", "flashing"],
@@ -287,8 +287,8 @@ export const products: Product[] = [
       slug,
       name,
       category,
-      summary: "SAMPLE RECORD. Awaiting product details from WCS.",
-      description: "SAMPLE RECORD. Replace with the real product description supplied by WCS.",
+      summary: "SAMPLE RECORD. Awaiting product details from the business.",
+      description: "SAMPLE RECORD. Replace with the real product description supplied by the business.",
       uses: [],
       image: null,
       gallery: [],
@@ -300,7 +300,7 @@ export const products: Product[] = [
       orderHint: { sizeLabel: "Sizes needed", sizePlaceholder: "", showColour: false },
       featured: false,
       published: false,
-      sourceNote: "Sample placeholder. Not confirmed as a WCS product.",
+      sourceNote: "Sample placeholder. Not confirmed as a stocked product.",
     }),
   ),
 ];

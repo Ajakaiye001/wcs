@@ -84,7 +84,7 @@ export function SiteHeader() {
           <Link
             href="/"
             className="-m-2 p-2"
-            aria-label="WCS, Westmeath Cladding Supplies: home"
+            aria-label={`${site.name}: home`}
           >
             <Wordmark />
           </Link>
@@ -122,7 +122,7 @@ export function SiteHeader() {
             <a
               href={telHref}
               className="tabular mr-2 hidden items-center gap-2 text-[0.9375rem] font-semibold xl:flex"
-              aria-label={`Call WCS on ${site.contact.phoneDisplay}`}
+              aria-label={`Call ${site.shortName} on ${site.contact.phoneDisplay}`}
             >
               {site.contact.phoneDisplay}
             </a>
@@ -144,7 +144,7 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonClasses("whatsapp", "sm")}
-                aria-label="WhatsApp WCS (opens WhatsApp)"
+                aria-label={`WhatsApp ${site.shortName} (opens WhatsApp)`}
               >
                 <WhatsAppIcon className="size-[1.15rem]" />
                 WhatsApp
@@ -185,7 +185,7 @@ export function SiteHeader() {
               href="/"
               onClick={closeMenu}
               className="-m-2 p-2"
-              aria-label="WCS: home"
+              aria-label={`${site.name}: home`}
             >
               <Wordmark />
             </Link>

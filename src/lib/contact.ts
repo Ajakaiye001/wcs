@@ -40,7 +40,7 @@ export function productEnquiryMessage({
   notes,
 }: ProductMessageInput) {
   const lines = [
-    `Hello WCS, I'm interested in ${productName}. Could you provide more information and pricing?`,
+    `Hello ${site.shortName}, I'm interested in ${productName}. Could you provide more information and pricing?`,
   ];
   const details: string[] = [];
   if (size?.trim()) details.push(`Size / length: ${size.trim()}`);
@@ -53,7 +53,7 @@ export function productEnquiryMessage({
 }
 
 export const generalEnquiryMessage =
-  "Hello WCS, I have a project in mind and would like some advice on materials and pricing.";
+  `Hello ${site.shortName}, I have a project in mind and would like some advice on materials and pricing.`;
 
 export type EnquiryFields = {
   name: string;
@@ -66,13 +66,13 @@ export type EnquiryFields = {
 
 /** The contact form's enquiry, laid out so it reads well in WhatsApp or an email. */
 export function formEnquiryMessage(f: EnquiryFields) {
-  const lines = ["Hello WCS, I'd like to make an enquiry.", ""];
+  const lines = [`Hello ${site.shortName}, I'd like to make an enquiry.`, ""];
   lines.push(`Name: ${f.name.trim()}`);
   if (f.phone.trim()) lines.push(`Phone: ${f.phone.trim()}`);
   if (f.email.trim()) lines.push(`Email: ${f.email.trim()}`);
   if (f.product.trim()) lines.push(`Product / service: ${f.product.trim()}`);
   if (f.requirements.trim()) lines.push("", "Project requirements:", f.requirements.trim());
   if (f.message.trim()) lines.push("", "Message:", f.message.trim());
-  lines.push("", "(Sent from the enquiry form on the WCS website)");
+  lines.push("", `(Sent from the enquiry form on the ${site.shortName} website)`);
   return lines.join("\n");
 }

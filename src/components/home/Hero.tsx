@@ -90,7 +90,7 @@ export function Hero() {
           <ul
             className="fade-up mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/20 pt-5 text-small text-paper/75 lg:mt-14"
             style={{ "--d": "760ms" } as CSSProperties}
-            aria-label="About WCS"
+            aria-label={`About ${site.shortName}`}
           >
             {trust.map((t) => (
               <li key={t} className="flex items-center gap-2.5">

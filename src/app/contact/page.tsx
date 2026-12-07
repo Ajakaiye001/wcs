@@ -10,10 +10,10 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ogBase } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "Contact WCS: Call or WhatsApp for Prices | Athlone" },
-  description: `Call ${site.contact.phoneDisplay} or WhatsApp WCS in Athlone, Co. Westmeath, for roof cladding and sheeting prices, cut lists and orders. Or send an enquiry online.`,
+  title: { absolute: `Contact ${site.shortName}: Call or WhatsApp for Prices` },
+  description: `Call ${site.contact.phoneDisplay} or WhatsApp ${site.shortName} in Athlone, Co. Westmeath, for roof cladding and sheeting prices, cut lists and orders. Or send an enquiry online.`,
   alternates: { canonical: "/contact" },
-  openGraph: { ...ogBase, url: "/contact", title: "Contact WCS | Westmeath Cladding Supplies" },
+  openGraph: { ...ogBase, url: "/contact", title: `Contact | ${site.name}` },
 };
 
 const toHand = [
@@ -65,7 +65,7 @@ export default function ContactPage() {
                   label="Call"
                   value={contact.phoneDisplay}
                   note="Best for prices and cut lists"
-                  ariaLabel={`Call WCS on ${contact.phoneDisplay}`}
+                  ariaLabel={`Call ${site.shortName} on ${contact.phoneDisplay}`}
                 />
                 <Channel
                   href={whatsappHref(generalEnquiryMessage)}
@@ -74,15 +74,15 @@ export default function ContactPage() {
                   label="WhatsApp"
                   value={contact.phoneDisplay}
                   note="Send photos, drawings or a cut list"
-                  ariaLabel={`WhatsApp WCS on ${contact.phoneDisplay} (opens WhatsApp)`}
+                  ariaLabel={`WhatsApp ${site.shortName} on ${contact.phoneDisplay} (opens WhatsApp)`}
                 />
                 <Channel
-                  href={mailtoHref("Enquiry from the WCS website")}
+                  href={mailtoHref("Enquiry from the website")}
                   icon={<Mail aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />}
                   label="Email"
                   value={contact.email}
                   note="For plans, drawings and paperwork"
-                  ariaLabel={`Email WCS at ${contact.email}`}
+                  ariaLabel={`Email ${site.shortName} at ${contact.email}`}
                   small
                 />
               </ul>
@@ -174,7 +174,7 @@ export default function ContactPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact Westmeath Cladding Supplies",
+          name: `Contact ${site.name}`,
           url: `${site.url}/contact`,
         }}
       />

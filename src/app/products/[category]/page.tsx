@@ -7,7 +7,7 @@ import { ogBase } from "@/lib/seo";
 import { site } from "@/config/site";
 import type { CategorySlug } from "@/data/types";
 
-/** Title suffixes, only where they are true of the category (cut to order is a WCS claim to confirm). */
+/** Title suffixes, only where they are true of the category (cut to order is a business claim to confirm). */
 const titleSuffix: Partial<Record<CategorySlug, string>> = {
   "roof-cladding": site.claims.cutToOrder.show ? "Cut to Order" : "",
   "corrugated-sheeting": site.claims.cutToOrder.show ? "Cut to Order" : "",
@@ -34,12 +34,12 @@ export async function generateMetadata({
   const img = images[category.image];
   return {
     title: [category.name, titleSuffix[category.slug]].filter(Boolean).join(", "),
-    description: `${category.intro} Call or WhatsApp WCS to order.`,
+    description: `${category.intro} Call or WhatsApp ${site.shortName} to order.`,
     alternates: { canonical: `/products/${category.slug}` },
     openGraph: {
       ...ogBase,
       url: `/products/${category.slug}`,
-      title: `${category.name} | WCS Westmeath Cladding Supplies`,
+      title: `${category.name} | ${site.name}`,
       images: [
         { url: img.src, width: img.width, height: img.height, alt: img.alt },
       ],

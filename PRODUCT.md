@@ -12,11 +12,11 @@ People buying roofing and cladding materials in Ireland, mostly on a phone:
 - Self-builders and homeowners doing garages, garden sheds, outhouses, pergolas and lean-tos.
 - Builders and fabricators ordering by the cut list for commercial and industrial jobs.
 
-Typical moment: standing in a yard or sitting in the van on an overcast day, phone in hand, checking whether WCS does the profile they need before ringing. They know roughly what they want (box profile or corrugated, a length, a colour) and want to talk to a person, not fill in a checkout.
+Typical moment: standing in a yard or sitting in the van on an overcast day, phone in hand, checking whether Leinster Cladding does the profile they need before ringing. They know roughly what they want (box profile or corrugated, a length, a colour) and want to talk to a person, not fill in a checkout.
 
 ## Product Purpose
 
-The site exists to move people along one path: **discover a product, contact WCS, place an order.** There is no cart, no accounts and no online payment. Every product leads to two actions: call to order, or WhatsApp to order with the product already named in the message.
+The site exists to move people along one path: **discover a product, contact the business, place an order.** There is no cart, no accounts and no online payment. Every product leads to two actions: call to order, or WhatsApp to order with the product already named in the message.
 
 Success: more calls and WhatsApp enquiries that arrive with the product, sizes and quantities already stated.
 
@@ -35,7 +35,7 @@ Plain-spoken, exact, dependable. A long-established Midlands supplier that cuts 
 
 1. **The order is the product.** Call and WhatsApp are never more than one tap away; every page ends in a way to order.
 2. **Show the material.** Profiles, sheets and steel are the hero: real photography and precise drawings, not decoration.
-3. **Say only what's true.** No invented prices, specs, testimonials or guarantees. Unknowns are marked as placeholders until WCS confirms them.
+3. **Say only what's true.** No invented prices, specs, testimonials or guarantees. Unknowns are marked as placeholders until the business confirms them.
 4. **Engineered calm.** A visible grid, exact alignment and restrained motion signal a supplier that measures twice.
 5. **Built for the yard.** Large tap targets, high contrast in daylight, fast on a weak mobile signal.
 

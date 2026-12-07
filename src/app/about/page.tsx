@@ -15,14 +15,14 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ogBase } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "About WCS: Roof Cladding Supplier in Athlone, Co. Westmeath" },
+  title: { absolute: `About Us | ${site.name}, Athlone` },
   description:
-    "Westmeath Cladding Supplies is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Call or WhatsApp to order.",
+    `${site.name} is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Call or WhatsApp to order.`,
   alternates: { canonical: "/about" },
   openGraph: {
     ...ogBase,
     url: "/about",
-    title: "About WCS | Westmeath Cladding Supplies",
+    title: `About us | ${site.name}`,
   },
 };
 
@@ -119,7 +119,7 @@ export default function AboutPage() {
       >
         <div className="container-wcs pt-[calc(var(--header-h)+clamp(2.5rem,1rem+6vw,7rem))] text-paper">
           <Eyebrow tone="light" className="fade-up">
-            About WCS
+            About us
           </Eyebrow>
           <h1
             id="about-title"

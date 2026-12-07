@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   WCS design tokens. See DESIGN.md for the rationale.
+   Design tokens. See DESIGN.md for the rationale.
    ────────────────────────────────────────────────────────────── */
 @theme {
   --color-paper: oklch(0.972 0.004 255);

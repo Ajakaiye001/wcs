@@ -1,0 +1,84 @@
+/**
+ * WCS business configuration: the ONE place for contact details and business facts.
+ *
+ * Every component reads from here. To change the phone number, WhatsApp number,
+ * email or address, edit this file only. See README.md "Changing contact details".
+ *
+ * Status flags:
+ *   confirmed: false  -> taken from the current public website, awaiting confirmation by WCS
+ *   confirmed: true   -> confirmed by WCS for the new site
+ */
+
+export const site = {
+  /** Public-facing name. CONFIRM: "WCS" vs "Westmeath Cladding Supplies". */
+  name: "Westmeath Cladding Supplies",
+  shortName: "WCS",
+  tagline: "Roof cladding, sheeting and accessories, cut to order in Athlone.",
+
+  /** Canonical production URL (no trailing slash). Used for canonical tags, sitemap and Open Graph. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://westmeathcladdingsupplies.ie",
+
+  contact: {
+    /** How the number is shown to people. */
+    phoneDisplay: "085 761 7871",
+    /** International format, shown where space allows. */
+    phoneInternational: "+353 85 761 7871",
+    /** Used in tel: links. E.164, no spaces. */
+    phoneE164: "+353857617871",
+    /**
+     * WhatsApp number in international format, digits only, no "+" or leading zero.
+     * Used to build https://wa.me/<number>?text=<message>
+     */
+    whatsappNumber: "353857617871",
+    email: "info@westmeathcladdingsupplies.ie",
+    confirmed: false,
+  },
+
+  location: {
+    locality: "Athlone",
+    county: "Westmeath",
+    countyDisplay: "Co. Westmeath",
+    country: "Ireland",
+    countryCode: "IE",
+    /** Full street address and Eircode are not yet supplied. */
+    streetAddress: null as string | null,
+    eircode: null as string | null,
+    /** Athlone town centre. Replace with the yard's exact coordinates once confirmed. */
+    geo: { lat: 53.4239, lng: -7.9407, precise: false },
+    confirmed: false,
+  },
+
+  /**
+   * Opening hours are not yet supplied. When confirmed, set e.g.
+   * [{ days: "Mon to Fri", hours: "8:00 to 17:30" }, { days: "Sat", hours: "9:00 to 13:00" }]
+   */
+  openingHours: null as { days: string; hours: string }[] | null,
+
+  social: {
+    facebook: null as string | null,
+    instagram: null as string | null,
+  },
+
+  /**
+   * Business claims shown on the site. Each is taken from the current public website
+   * and must be confirmed by WCS before launch. Set `show: false` to hide one.
+   */
+  claims: {
+    cutToOrder: { show: true, confirmed: false, source: "current website: 'we specialize in cutting all roof boxing and cladding to order'" },
+    nationwideDelivery: { show: true, confirmed: false, source: "current website: 'fast and reliable nationwide delivery'" },
+    steelOrigin: { show: true, confirmed: false, source: "current website: 'highest quality British and Swedish steel'" },
+    experience: { show: true, confirmed: false, years: 40, source: "current website: 'over 40 years of industry experience'" },
+  },
+
+  /** How the contact form sends enquiries. "whatsapp" needs no server or email service. */
+  enquiryMode: "whatsapp",
+} as const;
+
+export const nav = [
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export type Site = typeof site;

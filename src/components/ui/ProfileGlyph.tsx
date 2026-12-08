@@ -65,6 +65,22 @@ const paths: Record<ProfileKind, { d: string[]; faint?: string[] }> = {
     faint: ["M100 20 C 104 20, 106 26, 112 26"],
   },
   zpurlin: { d: ["M88 13 L86.5 6 H62 V34 H36.5 L35 27"] },
+  led: {
+    d: ["M60 3 V10", "M50 10 H70 L86 25 H34 Z", "M40 25 V28 H80 V25"],
+    faint: ["M46 32 L40 38", "M60 32 V38", "M74 32 L80 38"],
+  },
+  beam: {
+    d: ["M38 6 H82", "M60 6 V34", "M38 34 H82"],
+    faint: ["M38 6 V9 M82 6 V9 M38 34 V31 M82 34 V31"],
+  },
+  paint: {
+    d: ["M40 12 H80 L77 35 H43 Z", "M40 12 C 44 3, 76 3, 80 12"],
+    faint: ["M44 20 H76"],
+  },
+  agri: {
+    d: ["M14 6 V35", "M106 6 V35", "M14 10 H106", "M14 18 H106", "M14 26 H106", "M14 34 H106"],
+    faint: ["M14 34 L60 10"],
+  },
   timber: {
     d: ["M38 6 H82 V34 H38 Z"],
     faint: [

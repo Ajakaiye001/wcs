@@ -15,8 +15,8 @@ export function Hero() {
   const img = images.heroRoof;
   const { claims } = site;
   const trust = [
-    claims.cutToOrder.show && "Cut to order",
-    "Order by phone or WhatsApp",
+    "Buy online or request a quote",
+    claims.cutToOrder.show && "Sheeting cut to order",
     `Based in ${site.location.locality}, ${site.location.countyDisplay}`,
     claims.nationwideDelivery.show && "Delivery nationwide",
   ].filter(Boolean) as string[];
@@ -47,12 +47,12 @@ export function Hero() {
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45 md:hidden" />
       </div>
 
-      <div className="container-wcs flex min-h-[max(42rem,calc(100svh-var(--action-bar-h)))] flex-col pt-[calc(var(--header-h)+2rem)] pb-[calc(var(--section)*0.42+1.5rem)]">
+      <div className="container-wcs flex min-h-[max(38rem,calc(86svh-var(--action-bar-h)))] flex-col pt-[calc(var(--header-h)+2rem)] pb-[calc(var(--section)*0.42+1.5rem)]">
         <div className="fade-up flex items-start justify-between gap-6 text-small text-paper/80" style={{ "--d": "700ms" } as CSSProperties}>
           <p className="font-label tabular">
             {site.location.locality} · 53.42° N, 7.94° W
           </p>
-          <p className="font-label hidden text-right sm:block">Roof cladding · Sheeting · Accessories</p>
+          <p className="font-label hidden text-right sm:block">Cladding · Timber · LED lighting · Agri</p>
         </div>
 
         <div className="mt-auto">
@@ -71,18 +71,18 @@ export function Hero() {
               className="fade-up max-w-[46ch] text-body-l text-paper/85 lg:col-span-5"
               style={{ "--d": "520ms" } as CSSProperties}
             >
-              Your trusted source for roof cladding, sheeting and building accessories. Explore our product range
-              and speak directly with our team about your requirements.
+              Roof sheeting and flashings, timber and galvanised purlins, LED industrial lighting and agri supplies.
+              Buy smaller items online, or send us your list for a quote.
             </p>
             <div
               className="fade-up flex flex-col gap-3 xs:flex-row lg:col-span-7 lg:justify-end"
               style={{ "--d": "620ms" } as CSSProperties}
             >
-              <ButtonLink href="/products" variant="light" size="lg" arrow>
-                Explore products
+              <ButtonLink href="/shop" variant="light" size="lg" arrow>
+                Shop now
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline-light" size="lg">
-                Get in touch
+                Get a quote
               </ButtonLink>
             </div>
           </div>

@@ -40,7 +40,7 @@ export function WhyWcs() {
       <div className="container-wcs">
         <div className="grid-12 gap-y-8">
           <div className="col-span-12 lg:col-span-8">
-            <Eyebrow index="02" tone="light">
+            <Eyebrow index="03" tone="light">
               Why {site.shortName}
             </Eyebrow>
             <h2 id="why-title" className="font-display mt-6 text-display-l" data-reveal>

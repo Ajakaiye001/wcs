@@ -5,11 +5,14 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { images } from "@/config/images";
 import { site } from "@/config/site";
-import { categoryBySlug } from "@/data/categories";
-import { getProduct, getProducts, getRelatedProducts, productHref } from "@/lib/catalogue";
+import { categoriesInShop, categoryBySlug } from "@/data/categories";
+import { getShop, shopBySlug } from "@/data/shops";
+import type { Category, Product } from "@/data/types";
+import { allPrices, formatPrice, fromPrice, getProduct, getProducts, getRelatedProducts, productHref, shopOf } from "@/lib/catalogue";
 import { ProductMedia } from "@/components/products/ProductMedia";
 import { ProductCard } from "@/components/products/ProductCard";
-import { OrderBuilder } from "@/components/products/OrderBuilder";
+import { PurchasePanel } from "@/components/products/PurchasePanel";
+import { CataloguePage } from "@/components/products/CataloguePage";
 import { ProfileGlyph } from "@/components/ui/ProfileGlyph";
 import { Eyebrow } from "@/components/ui/misc";
 import { TextLink } from "@/components/ui/buttons";
@@ -17,87 +20,144 @@ import { JsonLd, breadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ogBase } from "@/lib/seo";
 
 /**
- * Every category/product page is prerendered from static data and depends on the URL from the
- * top down, so navigation may wait for its (cached) payload instead of streaming a skeleton.
+ * /shop/<shop>/<slug> is either a category landing page (in shops with more than one category)
+ * or a product page. Category and product slugs never clash.
  */
 export const instant = false;
 
-/**
- * Both segments are generated here: the [category] params come from a page, not a layout,
- * so they are not passed down to this route.
- */
-export function generateStaticParams() {
-  const list = getProducts().map((p) => ({ category: p.category, product: p.slug }));
-  // Cache Components needs at least one param; a placeholder resolves to 404 below.
-  return list.length ? list : [{ category: "roof-cladding", product: "__none__" }];
+/** Categories get their own page only when their shop has more than one. */
+function categoryPage(shop: string, slug: string): Category | undefined {
+  const c = categoryBySlug[slug as Category["slug"]];
+  return c && c.shop === shop && categoriesInShop(c.shop).length > 1 ? c : undefined;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/products/[category]/[product]">): Promise<Metadata> {
-  const { category, product: slug } = await params;
-  const product = getProduct(category, slug);
+/** Title suffixes, only where they are true of the category (cut to order is a business claim to confirm). */
+const titleSuffix: Partial<Record<Category["slug"], string>> = {
+  "roof-cladding": site.claims.cutToOrder.show ? "Cut to Order" : "",
+  "corrugated-sheeting": site.claims.cutToOrder.show ? "Cut to Order" : "",
+  "box-profile-sheeting": site.claims.cutToOrder.show ? "Cut to Order" : "",
+  "trims-flashings": "Made to Match",
+};
+
+export function generateStaticParams() {
+  const cats = Object.values(categoryBySlug)
+    .filter((c) => categoriesInShop(c.shop).length > 1)
+    .map((c) => ({ shop: c.shop, slug: c.slug }));
+  const prods = getProducts().map((p) => ({ shop: shopOf(p), slug: p.slug }));
+  return [...cats, ...prods];
+}
+
+export async function generateMetadata({ params }: PageProps<"/shop/[shop]/[slug]">): Promise<Metadata> {
+  const { shop, slug } = await params;
+  const category = categoryPage(shop, slug);
+  if (category) {
+    const img = images[category.image];
+    const path = `/shop/${shop}/${category.slug}`;
+    return {
+      title: [category.name, titleSuffix[category.slug]].filter(Boolean).join(", "),
+      description: `${category.intro} Order online or request a quote from ${site.shortName}, Athlone.`,
+      alternates: { canonical: path },
+      openGraph: {
+        ...ogBase,
+        url: path,
+        title: `${category.name} | ${site.name}`,
+        images: [{ url: img.src, width: img.width, height: img.height, alt: img.alt }],
+      },
+    };
+  }
+
+  const product = getProduct(shop, slug);
   if (!product) return {};
   const img = product.image ? images[product.image] : null;
   const path = productHref(product);
   // Add the category only while the full title (with the " | shortName" suffix) stays within ~60 characters.
   const withCategory = `${product.name} | ${categoryBySlug[product.category].shortName}`;
   const fits = `${withCategory} | ${site.shortName}`.length <= 60;
+  const priceText =
+    product.sale.mode === "buy"
+      ? `${allPrices(product.sale).length > 1 ? "From " : ""}${formatPrice(fromPrice(product.sale))} ${product.sale.unit} incl. VAT. Buy online`
+      : "Request a quote online, by phone or WhatsApp";
   return {
     title: fits ? withCategory : product.name,
-    description: `${product.summary} Call or WhatsApp ${site.shortName} in Athlone to order.`,
+    description: `${product.summary} ${priceText} from ${site.shortName}, Athlone.`,
     alternates: { canonical: path },
     openGraph: {
       ...ogBase,
       url: path,
       title: `${product.name} | ${site.name}`,
       description: product.summary,
-      ...(img
-        ? {
-            images: [
-              {
-                url: img.src,
-                width: img.width,
-                height: img.height,
-                alt: img.alt,
-              },
-            ],
-          }
-        : {}),
+      ...(img ? { images: [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] } : {}),
     },
     robots: product.published ? undefined : { index: false, follow: false },
   };
 }
 
-export default async function ProductPage({
-  params,
-}: PageProps<"/products/[category]/[product]">) {
-  const { category: categorySlug, product: slug } = await params;
-  const product = getProduct(categorySlug, slug);
-  if (!product) notFound();
+function productJsonLd(product: Product) {
+  const img = product.image ? images[product.image] : null;
+  const url = `${site.url}${productHref(product)}`;
+  const data: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.summary,
+    sku: product.id,
+    url,
+    category: categoryBySlug[product.category].name,
+    brand: { "@type": "Brand", name: site.name },
+    ...(img ? { image: `${site.url}${img.src}` } : {}),
+  };
+  // Only items with a real, supplied price get an Offer. Quote items carry no price.
+  if (product.sale.mode === "buy") {
+    const prices = allPrices(product.sale);
+    const availability =
+      product.inStock === false ? "https://schema.org/OutOfStock" : product.inStock === true ? "https://schema.org/InStock" : undefined;
+    const seller = { "@type": "Organization", name: site.name };
+    data.offers =
+      prices.length > 1 && Math.min(...prices) !== Math.max(...prices)
+        ? { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: Math.min(...prices).toFixed(2), highPrice: Math.max(...prices).toFixed(2), offerCount: prices.length, url, seller, ...(availability ? { availability } : {}) }
+        : { "@type": "Offer", priceCurrency: "EUR", price: prices[0].toFixed(2), url, seller, ...(availability ? { availability } : {}) };
+  }
+  return data;
+}
 
+export default async function ShopSlugPage({ params }: PageProps<"/shop/[shop]/[slug]">) {
+  const { shop: shopSlug, slug } = await params;
+  if (!getShop(shopSlug)) notFound();
+  const category = categoryPage(shopSlug, slug);
+  if (category) return <CataloguePage shop={category.shop} active={category.slug} />;
+
+  const product = getProduct(shopSlug, slug);
+  if (!product) notFound();
+  return <ProductDetail product={product} />;
+}
+
+function ProductDetail({ product }: { product: Product }) {
   const category = categoryBySlug[product.category];
+  const shop = shopBySlug[category.shop];
+  const shopPath = `/shop/${shop.slug}`;
+  const categoryPath = categoriesInShop(shop.slug).length > 1 ? `${shopPath}/${category.slug}` : shopPath;
   const related = getRelatedProducts(product, 3);
   const paragraphs = product.description.split(/\n\s*\n/);
   const gallery = product.gallery.map((k) => images[k]);
   const delivery = site.claims.nationwideDelivery.show;
+  const isBuy = product.sale.mode === "buy";
 
-  const steps = [
-    {
-      title: "Tell us what you need",
-      body: "Call or WhatsApp with the product, your lengths and quantities. A rough cut list is fine.",
-    },
-    {
-      title: "We confirm the price",
-      body: "We check stock, go through the cut list with you and give you a price. No payment online.",
-    },
-    {
-      title: delivery ? "Delivered to your site" : "We arrange the rest",
-      body: delivery
-        ? "We arrange delivery and let you know when to expect it."
-        : "We agree delivery or collection with you directly.",
-    },
-  ];
+  const steps = isBuy
+    ? [
+        { title: "Add to basket", body: "Choose the quantity and any options, then add it to your basket." },
+        { title: "Pay securely", body: "Check out with your card on Stripe's secure payment page. You get an emailed receipt." },
+        { title: "Delivery or collection", body: "We contact you to arrange delivery or collection of your order." },
+      ]
+    : [
+        { title: "Add to your quote", body: "Add the product with your lengths and quantities. A rough cut list is fine." },
+        { title: "Send the request", body: "Send your quote list from the basket by WhatsApp or email, or just call us." },
+        {
+          title: delivery ? "We price and deliver" : "We price it for you",
+          body: delivery
+            ? "We check stock, confirm the price with you and arrange delivery."
+            : "We check stock, confirm the price with you and agree delivery or collection.",
+        },
+      ];
 
   return (
     <>
@@ -106,19 +166,20 @@ export default async function ProductPage({
           <nav aria-label="Breadcrumb" className="font-label text-muted">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/products" className="hover:text-ink">
-                  Products
+                <Link href={shopPath} className="hover:text-ink">
+                  {shop.shortName}
                 </Link>
               </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href={`/products/${category.slug}`}
-                  className="hover:text-ink"
-                >
-                  {category.shortName}
-                </Link>
-              </li>
+              {categoryPath !== shopPath && (
+                <>
+                  <li aria-hidden="true">/</li>
+                  <li>
+                    <Link href={categoryPath} className="hover:text-ink">
+                      {category.shortName}
+                    </Link>
+                  </li>
+                </>
+              )}
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-ink">
                 {product.name}
@@ -135,15 +196,9 @@ export default async function ProductPage({
                 className="aspect-[4/3]"
               />
               {gallery.length > 0 && (
-                <ul
-                  className="mt-4 grid grid-cols-2 gap-4"
-                  aria-label="More photos"
-                >
+                <ul className="mt-4 grid grid-cols-2 gap-4" aria-label="More photos">
                   {gallery.slice(0, 2).map((g) => (
-                    <li
-                      key={g.src}
-                      className="relative aspect-[4/3] overflow-hidden bg-paper-3"
-                    >
+                    <li key={g.src} className="relative aspect-[4/3] overflow-hidden bg-paper-3">
                       <Image
                         src={g.src}
                         alt={g.alt}
@@ -160,46 +215,26 @@ export default async function ProductPage({
 
             <div className="col-span-12 lg:col-span-5 lg:pl-4 xl:pl-8">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
-                <Link
-                  href={`/products/${category.slug}`}
-                  className="font-label inline-flex items-center gap-3 text-muted hover:text-ink"
-                >
-                  <ProfileGlyph
-                    kind={product.profile}
-                    className="h-5 w-12 text-cobalt"
-                    strokeWidth={1.6}
-                  />
+                <Link href={categoryPath} className="font-label inline-flex items-center gap-3 text-muted hover:text-ink">
+                  <ProfileGlyph kind={product.profile} className="h-5 w-12 text-cobalt" strokeWidth={1.6} />
                   {category.name}
                 </Link>
                 <h1 className="font-display mt-5 text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)] leading-[0.98]">
                   {product.name}
                 </h1>
-                <p className="mt-5 max-w-[46ch] text-body-l text-muted">
-                  {product.summary}
-                </p>
-
-                <dl className="mt-7 flex items-baseline justify-between gap-4 border-y border-line py-4">
-                  <dt className="font-label text-muted">Price</dt>
-                  <dd className="text-right">
-                    {product.price ? (
-                      <span className="tabular font-semibold">
-                        €{product.price.amount.toFixed(2)} {product.price.unit}
-                      </span>
-                    ) : (
-                      <>
-                        <span className="font-semibold">On request</span>
-                        <span className="block text-small text-muted">
-                          Call or WhatsApp for today&apos;s price
-                        </span>
-                      </>
-                    )}
-                  </dd>
-                </dl>
+                <p className="mt-5 max-w-[46ch] text-body-l text-muted">{product.summary}</p>
 
                 <div className="mt-7">
-                  <OrderBuilder
-                    productName={product.name}
-                    orderHint={product.orderHint}
+                  <PurchasePanel
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                      sale: product.sale,
+                      orderHint: product.orderHint,
+                      inStock: product.inStock,
+                      href: productHref(product),
+                      image: product.image ? images[product.image].src : undefined,
+                    }}
                   />
                 </div>
               </div>
@@ -333,7 +368,7 @@ export default async function ProductPage({
         <div className="container-wcs">
           <Eyebrow index="03">Ordering</Eyebrow>
           <h2 id="how-title" className="font-display mt-6 text-display-m">
-            How ordering works
+            {isBuy ? "How buying online works" : "How quotes work"}
           </h2>
           <ol className="mt-12 grid gap-x-8 border-t border-ink md:grid-cols-3">
             {steps.map((s, i) => (
@@ -369,7 +404,7 @@ export default async function ProductPage({
                   Often ordered together
                 </h2>
               </div>
-              <TextLink href="/products">All products</TextLink>
+              <TextLink href={shopPath}>All {shop.shortName}</TextLink>
             </div>
             <ul className="mt-12 grid gap-x-[clamp(1rem,0.5rem+1.6vw,2rem)] gap-y-16 sm:grid-cols-2 xl:grid-cols-3">
               {related.map((p) => (
@@ -384,11 +419,12 @@ export default async function ProductPage({
 
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Products", path: "/products" },
-          { name: category.name, path: `/products/${category.slug}` },
+          { name: shop.name, path: shopPath },
+          ...(categoryPath !== shopPath ? [{ name: category.name, path: categoryPath }] : []),
           { name: product.name, path: productHref(product) },
         ])}
       />
+      <JsonLd data={productJsonLd(product)} />
     </>
   );
 }

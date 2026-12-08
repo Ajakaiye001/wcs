@@ -78,12 +78,28 @@ export const site = {
 
   /** How the contact form sends enquiries. "whatsapp" needs no server or email service. */
   enquiryMode: "whatsapp",
+
+  /**
+   * Online shop settings. Card payments go through Stripe when STRIPE_SECRET_KEY is set
+   * (see README "Online payments"). All prices in products.ts are euro INCLUDING VAT.
+   */
+  shop: {
+    /**
+     * CONFIRM: delivery charge for online orders, in euro incl. VAT, added at checkout.
+     * null = not set yet: checkout tells the customer delivery is arranged and charged separately.
+     */
+    deliveryFlatRate: null as number | null,
+    /** Countries Stripe will accept a delivery address for (ISO codes). */
+    deliveryCountries: ["IE"],
+  },
 } as const;
 
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "Products", href: "/products" },
-  { label: "About Us", href: "/about" },
+  { label: "Cladding & Roofing", href: "/shop/cladding-roofing" },
+  { label: "Timber & Purlins", href: "/shop/timber-purlins" },
+  { label: "LED Lighting", href: "/shop/led-lighting" },
+  { label: "Agri Store", href: "/shop/agri-store" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

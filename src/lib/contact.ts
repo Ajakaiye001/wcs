@@ -76,3 +76,28 @@ export function formEnquiryMessage(f: EnquiryFields) {
   lines.push("", `(Sent from the enquiry form on the ${site.shortName} website)`);
   return lines.join("\n");
 }
+
+type MessageLine = { name: string; quantity: number; choice?: string; details?: string };
+
+function describe(l: MessageLine) {
+  return `- ${l.quantity} × ${l.name}${l.choice ? ` (${l.choice})` : ""}${l.details ? `. ${l.details}` : ""}`;
+}
+
+export type QuoteContact = { name: string; phone: string; email: string; location: string; notes: string };
+
+/** The basket's quote request, laid out for WhatsApp or email. */
+export function quoteRequestMessage(lines: MessageLine[], c: QuoteContact) {
+  const out = [`Hello ${site.shortName}, could you price the following for me?`, "", ...lines.map(describe), ""];
+  out.push(`Name: ${c.name.trim()}`);
+  if (c.phone.trim()) out.push(`Phone: ${c.phone.trim()}`);
+  if (c.email.trim()) out.push(`Email: ${c.email.trim()}`);
+  if (c.location.trim()) out.push(`Delivery to: ${c.location.trim()}`);
+  if (c.notes.trim()) out.push("", "Notes:", c.notes.trim());
+  out.push("", `(Quote request from the ${site.shortName} website)`);
+  return out.join("\n");
+}
+
+/** Used when online payment is unavailable: the buy lines as an order message instead. */
+export function basketOrderMessage(lines: MessageLine[]) {
+  return [`Hello ${site.shortName}, I'd like to order:`, "", ...lines.map(describe), "", "Could you confirm the total and how to pay?"].join("\n");
+}

@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { categories } from "@/data/categories";
+import { shops } from "@/data/shops";
 
 /** Renders a JSON-LD block. `<` is escaped so content can never close the script tag. */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -38,11 +38,11 @@ export function localBusinessJsonLd() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Cladding and roofing supplies",
-      itemListElement: categories.map((c) => ({
+      name: "Shop",
+      itemListElement: shops.map((s) => ({
         "@type": "OfferCatalog",
-        name: c.name,
-        url: `${site.url}/products/${c.slug}`,
+        name: s.name,
+        url: `${site.url}/shop/${s.slug}`,
       })),
     },
   };

@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useDeferredValue, useId, useMemo, useSyncExternalStore, ViewTransition } from "react";
 import { Search, X } from "lucide-react";
-import type { Category, CategorySlug, Product } from "@/data/types";
+import type { Category, CategorySlug, Product, Shop } from "@/data/types";
 import { whatsappHref } from "@/lib/contact";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { ProductCard } from "./ProductCard";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
-/* Search text survives switching category (each category is its own static page). */
+/* Search text survives switching category within a shop (each category is its own static page). */
 let storedQuery = "";
 const listeners = new Set<() => void>();
 function setStoredQuery(q: string) {
@@ -49,14 +49,17 @@ function matches(index: string, query: string) {
 type CategoryWithCount = Category & { count: number };
 
 export function Catalogue({
+  shop,
   products,
   categories,
   active,
 }: {
+  shop: Pick<Shop, "slug" | "shortName">;
   products: Product[];
   categories: CategoryWithCount[];
   active: CategorySlug | "all";
 }) {
+  const shopHref = `/shop/${shop.slug}`;
   const query = useStoredQuery();
   const deferredQuery = useDeferredValue(query);
   const inputId = useId();
@@ -77,19 +80,20 @@ export function Catalogue({
       : 0;
 
   const activeCategory = active === "all" ? null : categories.find((c) => c.slug === active);
-  const scopeLabel = activeCategory ? activeCategory.shortName.toLowerCase() : "all categories";
+  const scopeLabel = activeCategory ? activeCategory.shortName.toLowerCase() : shop.shortName;
 
   return (
     <div>
       <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <nav aria-label="Product categories" className="-mx-(--gutter) min-w-0 lg:mx-0">
+        {categories.length > 1 ? (
+        <nav aria-label={`${shop.shortName} categories`} className="-mx-(--gutter) min-w-0 lg:mx-0">
           <ul className="flex gap-2 overflow-x-auto px-(--gutter) pb-1 [scrollbar-width:none] lg:flex-wrap lg:px-0 lg:pb-0">
-            {[{ slug: "all" as const, shortName: "All products", count: products.length }, ...categories].map((c) => {
+            {[{ slug: "all" as const, shortName: `All ${shop.shortName}`, count: products.length }, ...categories].map((c) => {
               const isActive = c.slug === active;
               return (
                 <li key={c.slug} className="shrink-0">
                   <Link
-                    href={c.slug === "all" ? "/products" : `/products/${c.slug}`}
+                    href={c.slug === "all" ? shopHref : `${shopHref}/${c.slug}`}
                     scroll={false}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
@@ -107,10 +111,13 @@ export function Catalogue({
             })}
           </ul>
         </nav>
+        ) : (
+          <p className="font-label text-muted">{shop.shortName}</p>
+        )}
 
         <search className="relative w-full shrink-0 lg:w-[22rem]">
           <label htmlFor={inputId} className="sr-only">
-            Search products
+            Search {shop.shortName}
           </label>
           <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-[1.1rem] -translate-y-1/2 text-muted" />
           <input
@@ -118,7 +125,7 @@ export function Catalogue({
             type="search"
             value={query}
             onChange={(e) => setStoredQuery(e.target.value)}
-            placeholder="Search, e.g. box profile, screws"
+            placeholder={`Search ${shop.shortName.toLowerCase()}`}
             autoComplete="off"
             aria-describedby={statusId}
             className="h-13 w-full rounded-xs border border-line-strong bg-paper pr-12 pl-11 text-base text-ink placeholder:text-muted/80 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt [&::-webkit-search-cancel-button]:hidden"
@@ -149,8 +156,8 @@ export function Catalogue({
           )}
         </p>
         {elsewhere > 0 && (
-          <Link href="/products" scroll={false} className="text-small font-semibold text-cobalt underline underline-offset-4">
-            {elsewhere} more {elsewhere === 1 ? "match" : "matches"} in other categories
+          <Link href={shopHref} scroll={false} className="text-small font-semibold text-cobalt underline underline-offset-4">
+            {elsewhere} more {elsewhere === 1 ? "match" : "matches"} in {shop.shortName}
           </Link>
         )}
       </div>
@@ -181,14 +188,14 @@ function EmptyState({ query, scopeLabel, onClear }: { query: string; scopeLabel:
   return (
     <div className="mt-10 grid gap-8 border border-dashed border-line-strong p-8 sm:p-12 lg:grid-cols-12">
       <div className="lg:col-span-7">
-        <p className="font-display text-display-m">Nothing listed yet.</p>
+        <p className="font-display text-display-m">{query ? "No matches." : "Products are on the way."}</p>
         <p className="mt-4 max-w-[48ch] text-body-l text-muted">
           {query ? (
             <>
               No products match &ldquo;{query}&rdquo; in {scopeLabel}.{" "}
             </>
           ) : null}
-          Not everything we supply is on the website yet. Ask us and we will tell you straight away.
+          Not everything we supply is online yet. Ask us and we will tell you what we have.
         </p>
       </div>
       <div className="flex flex-col items-start justify-end gap-3 lg:col-span-5 lg:items-end">

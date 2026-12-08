@@ -19,11 +19,11 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Roof Cladding & Sheeting, Athlone`,
+    default: `${site.name} | Cladding, Timber, LED & Agri`,
     template: `%s | ${site.shortName}`,
   },
   description:
-    `Roof cladding, box profile and corrugated sheeting, polycarbonate, trims, fixings, Z purlins and timber from ${site.name} in Athlone. Call or WhatsApp to order.`,
+    `Roof sheeting, cladding and flashings, timber and galvanised purlins, LED industrial lighting and agri supplies from ${site.name}, Athlone. Buy online or request a quote.`,
   applicationName: site.name,
   openGraph: { ...ogBase },
   twitter: { card: "summary_large_image" },

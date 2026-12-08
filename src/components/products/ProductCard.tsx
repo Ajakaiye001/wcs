@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { categoryBySlug } from "@/data/categories";
 import type { Product } from "@/data/types";
-import { productEnquiryMessage, whatsappHref } from "@/lib/contact";
-import { productHref } from "@/lib/catalogue";
+import { images } from "@/config/images";
+import { allPrices, fixedChoice, formatPrice, fromPrice, needsChoice, productHref } from "@/lib/catalogue";
 import { cn } from "@/lib/cn";
 import { ProductMedia } from "./ProductMedia";
 import { ProfileGlyph } from "@/components/ui/ProfileGlyph";
-import { ArrowRight, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRight } from "@/components/ui/Icons";
+import { QuickAdd } from "./QuickAdd";
 
 /** Short, factual chips pulled from supplied specs only. */
 export function specChips(product: Product, max = 3) {
@@ -42,7 +43,14 @@ export function ProductCard({
   const href = productHref(product);
   const chips = specChips(product);
   const Heading = headingLevel;
-  const message = productEnquiryMessage({ productName: product.name });
+  const sale = product.sale;
+  const mustChoose = needsChoice(sale);
+  const price =
+    sale.mode === "buy"
+      ? { label: (fromPrice(sale) !== Math.max(...allPrices(sale)) ? "From " : "") + formatPrice(fromPrice(sale)), unit: sale.unit }
+      : sale.guidePrice
+        ? { label: `From ${formatPrice(sale.guidePrice.from)}`, unit: sale.guidePrice.unit }
+        : null;
 
   const media = (
     <div className={cn("relative", variant === "row" ? "w-[38%] shrink-0 sm:w-[44%]" : "w-full")}>
@@ -106,26 +114,38 @@ export function ProductCard({
           </ul>
         )}
 
-        <div className={cn("relative z-[2] mt-auto flex flex-wrap items-center gap-x-5 gap-y-3", variant === "row" ? "pt-3" : "pt-6")}>
-          <Link
+        <div className={cn("mt-auto flex flex-wrap items-end justify-between gap-x-5 gap-y-3 border-t border-line", variant === "row" ? "mt-3 pt-3" : "mt-5 pt-4")}>
+          <p className="min-w-0">
+            {price ? (
+              <>
+                <span className="font-display tabular block text-[1.5rem] leading-none">{price.label}</span>
+                <span className="mt-1 block text-small text-muted">
+                  {price.unit}
+                  {sale.mode === "buy" && " · incl. VAT"}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="font-wide block font-semibold">Price on quote</span>
+                <span className="mt-1 flex items-center gap-1.5 text-small text-muted">
+                  View details
+                  <ArrowRight className="h-2 w-3.5 transition-transform duration-300 ease-(--ease-out-quart) group-hover:translate-x-[3px]" />
+                </span>
+              </>
+            )}
+          </p>
+          <QuickAdd
+            productId={product.id}
+            name={product.name}
             href={href}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="inline-flex h-11 items-center gap-2.5 font-wide text-[0.9375rem] font-semibold text-ink"
-          >
-            View details
-            <ArrowRight className="h-2.5 w-4 transition-transform duration-300 ease-(--ease-out-quart) group-hover:translate-x-[3px]" />
-          </Link>
-          <a
-            href={whatsappHref(message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`WhatsApp to enquire about ${product.name} (opens WhatsApp)`}
-            className="inline-flex h-11 items-center gap-2 rounded-xs bg-whatsapp px-4 font-wide text-[0.875rem] font-semibold text-ink transition-colors duration-300 hover:bg-whatsapp-deep"
-          >
-            <WhatsAppIcon className="size-[1.1rem]" />
-            {variant === "row" ? "Enquire" : "WhatsApp to enquire"}
-          </a>
+            image={product.image ? images[product.image].src : undefined}
+            mode={sale.mode}
+            needsChoice={mustChoose}
+            choice={fixedChoice(sale)}
+            unitPrice={sale.mode === "buy" ? fromPrice(sale) : undefined}
+            unit={sale.mode === "buy" ? sale.unit : undefined}
+            disabled={product.inStock === false}
+          />
         </div>
       </div>
     </article>

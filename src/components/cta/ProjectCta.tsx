@@ -48,7 +48,7 @@ export function ProjectCta({
                 {site.contact.phoneDisplay}
               </a>
               <p className="mt-4 text-small text-paper/75">
-                No online checkout. We confirm prices, stock and delivery with you directly.
+                Big or made-to-order job? We price it with you and confirm stock and delivery directly.
               </p>
             </div>
           </div>

@@ -13,13 +13,13 @@ export function FeaturedProducts({ products }: { products: Product[] }) {
       <div className="container-wcs">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Eyebrow index="03">Featured products</Eyebrow>
+            <Eyebrow index="02">Featured products</Eyebrow>
             <h2 id="featured-title" className="font-display mt-6 max-w-[16ch] text-display-m" data-reveal>
-              The sheets and supports most jobs start with.
+              Ready to order.
             </h2>
           </div>
-          <TextLink href="/products" className="shrink-0">
-            See all products
+          <TextLink href="/shop" className="shrink-0">
+            Shop everything
           </TextLink>
         </div>
 

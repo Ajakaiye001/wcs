@@ -10,7 +10,31 @@ export type ProfileKind =
   | "fixings"
   | "sealant"
   | "zpurlin"
-  | "timber";
+  | "timber"
+  | "led"
+  | "agri"
+  | "beam"
+  | "paint";
+
+/** The four shops. Every category belongs to one shop; product URLs are /shop/<shop>/<product>. */
+export type ShopSlug = "cladding-roofing" | "timber-purlins" | "led-lighting" | "agri-store";
+
+export type Shop = {
+  slug: ShopSlug;
+  name: string;
+  /** Header and chip label. */
+  shortName: string;
+  /** One line for tiles and menus. */
+  summary: string;
+  /** Two or three sentences for the shop page intro. */
+  intro: string;
+  /** Page title (the " | site name" suffix is added). Written for search. */
+  seoTitle: string;
+  seoDescription: string;
+  image: ImageKey;
+  profile: ProfileKind;
+  order: number;
+};
 
 export type CategorySlug =
   | "roof-cladding"
@@ -19,10 +43,16 @@ export type CategorySlug =
   | "polycarbonate-corrugated-sheeting"
   | "trims-flashings"
   | "fixings-accessories"
-  | "z-purlins-timber";
+  | "galvanised-purlins"
+  | "timber"
+  | "steel-beams"
+  | "led-lighting"
+  | "paints-coatings"
+  | "agri-products";
 
 export type Category = {
   slug: CategorySlug;
+  shop: ShopSlug;
   name: string;
   /** Short label for filter chips. */
   shortName: string;
@@ -43,17 +73,40 @@ export type Specification = {
   confirmed: boolean;
 };
 
-export type Price = {
-  amount: number;
-  currency: "EUR";
-  /** e.g. "per sheet", "per linear foot" */
-  unit: string;
-  note?: string;
-};
+/** A choice that changes the item, e.g. length or wattage. A choice may carry its own price. */
+export type SaleChoice = { value: string; price?: number };
+
+/**
+ * One set of choices, e.g. { label: "Length", choices: [...] }. A product can have several
+ * (length and colour). Only ONE group should carry prices; the others leave `price` out.
+ */
+export type SaleOptionGroup = { label: string; choices: SaleChoice[] };
+
+/**
+ * How a product is sold. Prices are in euro INCLUDING VAT, e.g. 12.5 = €12.50.
+ * Never invent a price: a product without a supplied price must be "quote".
+ *
+ * - "buy":   small items paid for online (basket, then Stripe card checkout).
+ * - "quote": large or made-to-order items. Added to a quote request; the business replies with a price.
+ */
+export type Sale =
+  | {
+      mode: "buy";
+      price: number;
+      /** e.g. "each", "per sheet" */
+      unit: string;
+      /** Optional choices the customer must make, e.g. length then colour. */
+      options?: SaleOptionGroup[];
+    }
+  | {
+      mode: "quote";
+      /** Optional guide price supplied by the business, shown as "from €X". */
+      guidePrice?: { from: number; unit: string };
+    };
 
 export type Product = {
   id: string;
-  /** URL segment: /products/<category>/<slug> */
+  /** URL segment: /shop/<shop>/<slug>. Must be unique across the whole catalogue. */
   slug: string;
   name: string;
   category: CategorySlug;
@@ -74,8 +127,9 @@ export type Product = {
   /** Named colours offered. Empty = not yet supplied. */
   availableColours: string[];
   colourNote?: string;
-  /** null = price on request. Never invent a price. */
-  price: Price | null;
+  sale: Sale;
+  /** true / false once the business says; leave out when stock is not tracked. */
+  inStock?: boolean;
   /** Labels for the order builder on the product page. */
   orderHint: {
     sizeLabel: string;

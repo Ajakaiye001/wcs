@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { nav, site } from "@/config/site";
-import { categories } from "@/data/categories";
+import { shops } from "@/data/shops";
 import { mailtoHref, telHref, whatsappHref, generalEnquiryMessage } from "@/lib/contact";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { ProfileLine } from "@/components/ui/ProfileGlyph";
@@ -17,8 +17,7 @@ export function SiteFooter() {
               <Wordmark />
             </Link>
             <p className="mt-6 max-w-[34ch] text-body-l text-on-ink-muted">
-              Roof cladding, sheeting, trims and fixings, cut to order in {site.location.locality}. No checkout:
-              ring us or send a WhatsApp and we&apos;ll sort the rest.
+              Cladding and roof sheeting, timber and purlins, LED lighting and agri supplies from {site.location.locality}. Buy smaller items online, or send us a quote list.
             </p>
           </div>
 
@@ -35,13 +34,13 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Product categories" className="col-span-6 sm:col-span-4 lg:col-span-3">
-            <h2 className="font-label text-on-ink-muted">Products</h2>
+          <nav aria-label="Shops" className="col-span-6 sm:col-span-4 lg:col-span-3">
+            <h2 className="font-label text-on-ink-muted">Shop</h2>
             <ul className="mt-5 space-y-1">
-              {categories.map((c) => (
+              {shops.map((c) => (
                 <li key={c.slug}>
                   <Link
-                    href={`/products/${c.slug}`}
+                    href={`/shop/${c.slug}`}
                     className="flex min-h-10 items-center text-paper/85 transition-colors hover:text-paper"
                   >
                     {c.name}

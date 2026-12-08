@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { ProfileGlyph } from "@/components/ui/ProfileGlyph";
 import { ArrowRight } from "@/components/ui/Icons";
 
-type Item = Category & { count: number };
+type Item = Pick<Category, "name" | "summary" | "image" | "profile" | "order"> & { slug: string; count: number; href: string };
 
 /**
  * The product range as an index. On desktop, hovering or focusing a row wipes its
@@ -83,7 +83,7 @@ export function CategoryIndex({ items }: { items: Item[] }) {
           return (
             <li key={item.slug} className="border-b border-line" data-reveal>
               <Link
-                href={`/products/${item.slug}`}
+                href={item.href}
                 onMouseEnter={() => activate(item.slug)}
                 onFocus={() => activate(item.slug)}
                 className="group relative isolate flex items-center gap-4 py-5 sm:gap-6 sm:py-7 lg:py-8"
@@ -125,7 +125,7 @@ export function CategoryIndex({ items }: { items: Item[] }) {
                     strokeWidth={1.5}
                   />
                   <span className="font-label inline-flex items-center gap-2 text-ink">
-                    Explore
+                    {item.count > 0 ? `Shop ${item.count}` : "Explore"}
                     <ArrowRight className="h-2.5 w-4 transition-transform duration-300 group-hover:translate-x-[3px]" />
                   </span>
                 </span>

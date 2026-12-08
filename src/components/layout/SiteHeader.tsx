@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Phone } from "lucide-react";
 import { nav, site } from "@/config/site";
-import { categories } from "@/data/categories";
 import { telHref, whatsappHref, generalEnquiryMessage } from "@/lib/contact";
 import { cn } from "@/lib/cn";
 import { useActionMessage } from "@/lib/action-message";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { buttonClasses } from "@/components/ui/buttons";
+import { BasketButton } from "@/components/basket/BasketButton";
 
 /** Routes that open with a full-bleed dark hero, where the header starts transparent. */
 const OVERLAY_ROUTES = new Set(["/", "/about"]);
@@ -80,7 +80,7 @@ export function SiteHeader() {
           hidden && !menuOpen && "-translate-y-full",
         )}
       >
-        <div className="container-wcs flex h-full items-center justify-between gap-6">
+        <div className="container-wcs flex h-full items-center justify-between gap-4 xl:gap-6">
           <Link
             href="/"
             className="-m-2 p-2"
@@ -90,7 +90,7 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center">
               {nav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -99,7 +99,7 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative flex h-11 items-center px-4 text-[0.9375rem] font-medium transition-opacity duration-300",
+                        "relative flex h-11 items-center px-2.5 text-[0.875rem] font-medium whitespace-nowrap transition-opacity duration-300 xl:px-3.5 xl:text-[0.9375rem]",
                         active ? "opacity-100" : "opacity-75 hover:opacity-100",
                       )}
                     >
@@ -107,7 +107,7 @@ export function SiteHeader() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-4 bottom-1.5 h-[2px] origin-left bg-current transition-transform duration-500 ease-(--ease-out-expo)",
+                          "absolute inset-x-2.5 bottom-1.5 h-[2px] xl:inset-x-3.5 origin-left bg-current transition-transform duration-500 ease-(--ease-out-expo)",
                           active ? "scale-x-100" : "scale-x-0",
                         )}
                       />
@@ -121,13 +121,13 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <a
               href={telHref}
-              className="tabular mr-2 hidden items-center gap-2 text-[0.9375rem] font-semibold xl:flex"
+              className="tabular mr-1 hidden items-center gap-2 text-[0.9375rem] font-semibold whitespace-nowrap xl:flex"
               aria-label={`Call ${site.shortName} on ${site.contact.phoneDisplay}`}
             >
               {site.contact.phoneDisplay}
             </a>
             {/* Wrapped: buttonClasses sets its own display, which would beat a "hidden" class. */}
-            <div className="hidden items-center gap-2 md:flex">
+            <div className="hidden items-center gap-2 md:flex lg:hidden 2xl:flex">
               <a
                 href={telHref}
                 className={buttonClasses(
@@ -150,6 +150,7 @@ export function SiteHeader() {
                 WhatsApp
               </a>
             </div>
+            <BasketButton />
             <button
               ref={toggleRef}
               type="button"
@@ -159,7 +160,7 @@ export function SiteHeader() {
               aria-controls="site-menu"
               className="-mr-2 flex h-11 items-center gap-3 px-2 text-[0.9375rem] font-semibold lg:hidden"
             >
-              <span>Menu</span>
+              <span className="sr-only xs:not-sr-only">Menu</span>
               <span aria-hidden="true" className="flex w-6 flex-col gap-[5px]">
                 <span className="h-[2px] w-full bg-current" />
                 <span className="h-[2px] w-2/3 self-end bg-current" />
@@ -221,7 +222,7 @@ export function SiteHeader() {
                     <span className="font-label tabular text-cobalt-bright">
                       0{i + 1}
                     </span>
-                    <span className="font-display text-[clamp(2.25rem,9vw,3.5rem)] leading-none group-aria-[current=page]:text-cobalt-bright">
+                    <span className="font-display text-[clamp(1.875rem,7.5vw,3rem)] leading-none group-aria-[current=page]:text-cobalt-bright">
                       {item.label}
                     </span>
                   </Link>
@@ -229,20 +230,7 @@ export function SiteHeader() {
               ))}
             </ul>
 
-            <p className="font-label mt-8 text-on-ink-muted">Products</p>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/products/${c.slug}`}
-                    onClick={closeMenu}
-                    className="flex min-h-11 items-center text-[0.9375rem] text-paper/85 hover:text-paper"
-                  >
-                    {c.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <BasketButton onNavigate={closeMenu} className="mt-6 -ml-2 text-paper" />
           </nav>
 
           <div className="container-wcs shrink-0 pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">

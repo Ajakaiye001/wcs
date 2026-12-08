@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { categories } from "@/data/categories";
+import { shops } from "@/data/shops";
 import { site } from "@/config/site";
 import { ButtonLink, CallButton, WhatsAppButton } from "@/components/ui/buttons";
 import { Eyebrow } from "@/components/ui/misc";
@@ -26,7 +26,7 @@ export default function NotFound() {
               product range, or ring us and we will point you to what you need.
             </p>
             <div className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-              <ButtonLink href="/products" variant="ink" size="lg" arrow>
+              <ButtonLink href="/shop" variant="ink" size="lg" arrow>
                 Browse products
               </ButtonLink>
               <CallButton variant="outline" size="lg" label="Call us" />
@@ -34,13 +34,13 @@ export default function NotFound() {
             </div>
           </div>
 
-          <nav aria-label="Product categories" className="col-span-12 lg:col-span-4 lg:col-start-9">
+          <nav aria-label="Shops" className="col-span-12 lg:col-span-4 lg:col-start-9">
             <p className="font-label border-b border-ink pb-3 text-muted">Or go straight to</p>
             <ul>
-              {categories.map((c) => (
+              {shops.map((c) => (
                 <li key={c.slug}>
                   <Link
-                    href={`/products/${c.slug}`}
+                    href={`/shop/${c.slug}`}
                     className="group flex items-center justify-between gap-4 border-b border-line py-3.5 font-medium hover:text-cobalt"
                   >
                     {c.name}

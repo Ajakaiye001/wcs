@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { categoryHref } from "@/lib/catalogue";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -17,7 +18,7 @@ import { ogBase } from "@/lib/seo";
 export const metadata: Metadata = {
   title: { absolute: `About Us | ${site.name}, Athlone` },
   description:
-    `${site.name} is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Call or WhatsApp to order.`,
+    `${site.name} is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Buy online or request a quote.`,
   alternates: { canonical: "/about" },
   openGraph: {
     ...ogBase,
@@ -39,7 +40,7 @@ const audiences: {
     categories: [
       "box-profile-sheeting",
       "polycarbonate-corrugated-sheeting",
-      "z-purlins-timber",
+      "galvanised-purlins",
     ],
   },
   {
@@ -76,31 +77,43 @@ export default function AboutPage() {
       label: "Roof and wall sheeting",
       value: "Box profile and corrugated",
       profile: "box",
-      href: "/products/box-profile-sheeting",
+      href: categoryHref("box-profile-sheeting"),
     },
     {
       label: "Rooflights",
       value: "Clear corrugated polycarbonate",
       profile: "polycarbonate",
-      href: "/products/polycarbonate-corrugated-sheeting",
+      href: categoryHref("polycarbonate-corrugated-sheeting"),
     },
     {
       label: "Finishing",
       value: "Trims and flashings made to match",
       profile: "flashing",
-      href: "/products/trims-flashings",
+      href: categoryHref("trims-flashings"),
     },
     {
       label: "Fixing",
       value: "Screws, bolts, washers and sealants",
       profile: "fixings",
-      href: "/products/fixings-accessories",
+      href: categoryHref("fixings-accessories"),
     },
     {
       label: "Structure",
-      value: "Z purlins and treated timber",
+      value: "Galvanised purlins, timber and RSJ beams",
       profile: "zpurlin",
-      href: "/products/z-purlins-timber",
+      href: "/shop/timber-purlins",
+    },
+    {
+      label: "Lighting",
+      value: "LED high bay and solar street lights",
+      profile: "led",
+      href: "/shop/led-lighting",
+    },
+    {
+      label: "Agri store",
+      value: "Oxide and floor paint, fencing, ratchet straps",
+      profile: "agri",
+      href: "/shop/agri-store",
     },
   ];
 
@@ -234,11 +247,11 @@ export default function AboutPage() {
                   for that job.
                 </p>
                 <p>
-                  There is no online checkout on this website, and that is on
-                  purpose. Cladding is rarely a standard order. Lengths, gauge,
-                  colour and fixings all depend on the building, and it is
-                  quicker to get that right in a two-minute conversation than in
-                  a shopping cart.
+                  Smaller items can be bought online and paid for by card. Cladding
+                  is rarely a standard order, though: lengths, gauge, colour and
+                  fixings all depend on the building. So sheeting and other
+                  made-to-order items go on a quote request, and we price the job
+                  with you.
                 </p>
               </div>
             </div>
@@ -280,7 +293,7 @@ export default function AboutPage() {
                 )}
               </div>
               <div className="mt-10" data-reveal>
-                <ButtonLink href="/products" variant="ink" size="md" arrow>
+                <ButtonLink href="/shop" variant="ink" size="md" arrow>
                   Browse the range
                 </ButtonLink>
               </div>
@@ -384,7 +397,7 @@ export default function AboutPage() {
                     {a.categories.map((slug) => (
                       <li key={slug}>
                         <Link
-                          href={`/products/${slug}`}
+                          href={categoryHref(slug)}
                           className="inline-flex h-9 items-center rounded-xs border border-line px-3 text-small font-medium hover:border-ink"
                         >
                           {categoryBySlug[slug].shortName}

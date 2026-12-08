@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { categoryHref } from "@/lib/catalogue";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { images, type ImageKey } from "@/config/images";
@@ -21,7 +22,7 @@ const applications: Application[] = [
     title: "Agricultural buildings",
     body: "Cattle sheds, hay barns, slatted houses and machinery stores.",
     image: "agriHayShed",
-    suits: ["box-profile-sheeting", "corrugated-sheeting", "z-purlins-timber"],
+    suits: ["box-profile-sheeting", "corrugated-sheeting", "galvanised-purlins"],
     span: "lg:col-span-7 lg:row-span-2",
     aspect: "aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:h-full",
   },
@@ -45,7 +46,7 @@ const applications: Application[] = [
     title: "Warehouses",
     body: "Storage and distribution buildings with long spans.",
     image: "industrialSteel",
-    suits: ["box-profile-sheeting", "z-purlins-timber"],
+    suits: ["box-profile-sheeting", "galvanised-purlins"],
     span: "lg:col-span-4",
     aspect: "aspect-[4/5] sm:aspect-[4/3]",
   },
@@ -123,7 +124,7 @@ export function Applications() {
                       {app.suits.map((slug) => (
                         <li key={slug}>
                           <Link
-                            href={`/products/${slug}`}
+                            href={categoryHref(slug)}
                             className="inline-flex min-h-9 items-center rounded-xs border border-paper/30 bg-ink/40 px-3 text-[0.8125rem] font-medium text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink"
                           >
                             {categoryBySlug[slug].shortName}

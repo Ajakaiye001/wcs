@@ -41,7 +41,7 @@ export function Eyebrow({
         className,
       )}
     >
-      {index && <span className={cn("tabular", tone === "light" ? "text-cobalt-bright" : "text-cobalt")}>{index}</span>}
+      {index && <span className={cn("tabular", tone === "light" ? "text-forest-bright" : "text-forest")}>{index}</span>}
       <span>{children}</span>
       <span aria-hidden="true" className="h-px w-10 bg-current opacity-50" />
     </p>

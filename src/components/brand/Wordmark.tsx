@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { site } from "@/config/site";
 
 /**
- * The Midlands Agri & Roofing Store logo, from the client's own artwork (brand/LOGO.png).
+ * The Midlands Agri & Roofing Store logo, from the client's own artwork (brand/logo/LOGO.png).
  * public/brand/ holds transparent versions cut from it: horizontal, stacked and symbol, in green and white.
  *
  * tone="color": green, for light backgrounds. tone="light": white, for dark backgrounds.

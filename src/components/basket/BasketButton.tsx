@@ -18,7 +18,7 @@ export function BasketButton({ className, onNavigate }: { className?: string; on
       <ShoppingBag aria-hidden="true" className="size-[1.35rem]" strokeWidth={1.9} />
       <span className="hidden sm:inline">Basket</span>
       {count > 0 && (
-        <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-cobalt px-1.5 text-[0.75rem] leading-none font-bold text-paper">
+        <span className="tabular grid h-5 min-w-5 place-items-center rounded-full bg-forest px-1.5 text-[0.75rem] leading-none font-bold text-paper">
           {count > 99 ? "99+" : count}
         </span>
       )}

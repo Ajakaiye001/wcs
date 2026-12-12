@@ -42,7 +42,7 @@ export function FloatingActions() {
       <div className="fixed inset-x-0 bottom-0 z-40 grid h-(--action-bar-h) grid-cols-2 border-t border-ink/10 bg-paper pb-[env(safe-area-inset-bottom)] md:hidden">
         <a
           href={telHref}
-          className="flex items-center justify-center gap-2.5 bg-cobalt font-wide text-[0.9375rem] font-semibold text-paper active:bg-cobalt-deep"
+          className="flex items-center justify-center gap-2.5 bg-forest font-wide text-[0.9375rem] font-semibold text-paper active:bg-forest-deep"
           aria-label={`Call ${site.shortName} on ${site.contact.phoneDisplay}`}
         >
           <Phone aria-hidden="true" className="size-[1.1rem]" strokeWidth={2.1} />
@@ -68,7 +68,7 @@ export function FloatingActions() {
         aria-label={`WhatsApp ${site.shortName} (opens WhatsApp)`}
         tabIndex={visible ? undefined : -1}
         className={cn(
-          "group fixed right-6 bottom-6 z-40 hidden h-14 items-center overflow-hidden rounded-full bg-whatsapp text-ink shadow-[0_10px_30px_-10px_oklch(0.19_0.018_262/0.45),0_2px_6px_oklch(0.19_0.018_262/0.15)] md:flex",
+          "group fixed right-6 bottom-6 z-40 hidden h-14 items-center overflow-hidden rounded-full bg-whatsapp text-ink shadow-[0_10px_30px_-10px_oklch(0.205_0.022_165/0.45),0_2px_6px_oklch(0.205_0.022_165/0.15)] md:flex",
           "transition-[opacity,translate,background-color] duration-500 ease-(--ease-out-expo) hover:bg-whatsapp-deep",
           visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
         )}

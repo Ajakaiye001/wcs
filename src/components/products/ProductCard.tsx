@@ -70,7 +70,7 @@ export function ProductCard({
       />
       {variant !== "row" && (
         <span className="pointer-events-none absolute top-0 left-0 flex items-center gap-2 bg-paper py-2 pr-3 pl-0 text-ink">
-          <ProfileGlyph kind={product.profile} className="h-4 w-10 text-cobalt" strokeWidth={1.6} />
+          <ProfileGlyph kind={product.profile} className="h-4 w-10 text-forest" strokeWidth={1.6} />
           <span className="font-label text-[0.625rem]">{category.shortName}</span>
         </span>
       )}
@@ -82,13 +82,13 @@ export function ProductCard({
       className={cn(
         "group relative flex",
         variant === "row" ? "flex-row items-stretch gap-5 sm:gap-7" : "flex-col",
-        product.published ? "" : "outline-2 outline-offset-4 outline-dashed outline-cobalt/50",
+        product.published ? "" : "outline-2 outline-offset-4 outline-dashed outline-forest/50",
         className,
       )}
     >
       {media}
       <div className={cn("flex min-w-0 flex-1 flex-col", variant === "row" ? "py-1" : "pt-5")}>
-        {!product.published && <p className="font-label mb-2 text-cobalt">Sample record: not published</p>}
+        {!product.published && <p className="font-label mb-2 text-forest">Sample record: not published</p>}
         {variant === "row" && <p className="font-label text-muted">{category.shortName}</p>}
         <Heading
           className={cn(
@@ -96,7 +96,7 @@ export function ProductCard({
             variant === "feature" ? "text-h3 sm:text-[2.125rem] sm:leading-[1.05]" : variant === "row" ? "mt-1.5 text-[1.1875rem] leading-tight sm:text-h3" : "text-h3",
           )}
         >
-          <Link href={href} className="after:absolute after:inset-0 after:z-[1] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-cobalt">
+          <Link href={href} className="after:absolute after:inset-0 after:z-[1] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-forest">
             {product.name}
           </Link>
         </Heading>

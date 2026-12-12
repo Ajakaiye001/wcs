@@ -319,7 +319,7 @@ export default function AboutPage() {
                     >
                       <ProfileGlyph
                         kind={r.profile}
-                        className="h-6 w-full text-cobalt transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1"
+                        className="h-6 w-full text-forest transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1"
                         strokeWidth={1.6}
                       />
                       <span>
@@ -385,7 +385,7 @@ export default function AboutPage() {
                       style={{ objectPosition: img.focus }}
                     />
                   </div>
-                  <p className="font-label tabular mt-5 text-cobalt">
+                  <p className="font-label tabular mt-5 text-forest">
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="font-wide mt-2 text-h3 font-semibold tracking-[-0.01em]">

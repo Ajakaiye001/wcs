@@ -1,15 +1,12 @@
 # Midlands Agri & Roofing Store: brand files
 
-Final logo: **Field & Roof**, a shed gable whose wall is a ploughed field. Chosen by the client on 12 December 2026.
+The logo is the client's own artwork: a gable roof over a ploughed field, with MIDLANDS and AGRI & ROOFING STORE beneath.
 
 | Folder | Contents |
 |---|---|
-| [`final/svg`](final/svg) | Vector masters: symbol, small-size symbol, horizontal, stacked, wordmark; each in `color`, `black`, `white`, `green` |
-| [`exports/pdf`](exports/pdf) | Vector PDFs for printers (horizontal, stacked, symbol) |
-| [`exports/png`](exports/png) | Transparent PNGs of every version |
-| [`exports/web-icons`](exports/web-icons) | `favicon.ico`, `favicon.svg`, PNG icons, `apple-touch-icon.png`, `site.webmanifest`, `head-snippet.html` |
-| [`guidelines`](guidelines) | [Brand guidelines PDF](guidelines/brand-guidelines.pdf), [text version](guidelines/brand-guidelines.md), [colour values](guidelines/brand-colours.json) |
-| [`mockups`](mockups) | Final logo in use (`final-applications.png`), the concept sheets shown to the client |
-| [`concepts`](concepts) | The three first-round concepts (A Field & Roof, B MAR monogram, C profile wordmark), kept for reference |
+| [`logo`](logo) | The client's `LOGO.png` (1024 px) and Canva PDF, plus transparent PNGs cut from it: `logo-stacked-*`, `logo-horizontal-*`, `logo-symbol-*`, each in `green` (light backgrounds) and `white` (dark backgrounds) |
+| [`guidelines`](guidelines) | [Brand identity guide (PDF)](guidelines/brand-guidelines.pdf), [text version](guidelines/brand-guidelines.md), [colour values](guidelines/brand-colours.json) |
+| [`mockups`](mockups) | The identity applied on the website |
+| [`archive/field-roof-concept`](archive/field-roof-concept) | The earlier Field & Roof concept kit (vector concepts, guidelines and mockups). Kept for reference; it is not the final logo |
 
-All logo SVGs are outlined paths (no live text, no embedded images, no strokes or masks), with transparent backgrounds. Lettering is drawn from Archivo (SIL Open Font License 1.1).
+**Still needed:** a vector version of the logo (SVG, PDF, AI or EPS) for signs, vans, workwear and large print.

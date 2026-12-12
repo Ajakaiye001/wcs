@@ -65,10 +65,10 @@ export function CataloguePage({ shop: shopSlug, active }: { shop: ShopSlug; acti
                     aria-current={s.slug === shop.slug ? "page" : undefined}
                     className={cn(
                       "flex h-11 items-center gap-2.5 border-b-2 px-3 text-[0.9375rem] font-medium transition-colors",
-                      s.slug === shop.slug ? "border-cobalt text-ink" : "border-transparent text-muted hover:text-ink",
+                      s.slug === shop.slug ? "border-forest text-ink" : "border-transparent text-muted hover:text-ink",
                     )}
                   >
-                    <ProfileGlyph kind={s.profile} className="h-4 w-9 text-cobalt" strokeWidth={1.6} />
+                    <ProfileGlyph kind={s.profile} className="h-4 w-9 text-forest" strokeWidth={1.6} />
                     {s.shortName}
                   </Link>
                 </li>

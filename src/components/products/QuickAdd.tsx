@@ -50,7 +50,7 @@ export function QuickAdd({ productId, name, href, image, mode, needsChoice, choi
       aria-label={`${mode === "buy" ? "Add to basket" : "Add to quote"}: ${name}`}
       className={cn(
         btn,
-        mode === "buy" ? "bg-cobalt text-paper hover:bg-cobalt-deep" : "border border-ink/80 text-ink hover:bg-ink hover:text-paper",
+        mode === "buy" ? "bg-forest text-paper hover:bg-forest-deep" : "border border-ink/80 text-ink hover:bg-ink hover:text-paper",
         "disabled:opacity-50",
       )}
     >

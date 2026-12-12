@@ -77,7 +77,7 @@ export function WhyWcs() {
                 data-reveal
                 style={{ "--reveal-delay": `${i * 60}ms` } as CSSProperties}
               >
-                <span className="font-label tabular pt-1.5 text-cobalt-bright">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-label tabular pt-1.5 text-forest-bright">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-wide text-h3 font-semibold tracking-[-0.01em]">{r.title}</h3>
                   <p className="mt-3 max-w-[46ch] text-on-ink-muted">{r.body}</p>

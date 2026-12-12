@@ -216,7 +216,7 @@ function ProductDetail({ product }: { product: Product }) {
             <div className="col-span-12 lg:col-span-5 lg:pl-4 xl:pl-8">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
                 <Link href={categoryPath} className="font-label inline-flex items-center gap-3 text-muted hover:text-ink">
-                  <ProfileGlyph kind={product.profile} className="h-5 w-12 text-cobalt" strokeWidth={1.6} />
+                  <ProfileGlyph kind={product.profile} className="h-5 w-12 text-forest" strokeWidth={1.6} />
                   {category.name}
                 </Link>
                 <h1 className="font-display mt-5 text-[clamp(2.25rem,1.6rem+2.4vw,3.75rem)] leading-[0.98]">
@@ -270,7 +270,7 @@ function ProductDetail({ product }: { product: Product }) {
                       >
                         <span
                           aria-hidden="true"
-                          className="size-1.5 shrink-0 bg-cobalt"
+                          className="size-1.5 shrink-0 bg-forest"
                         />
                         {u}
                       </li>
@@ -378,7 +378,7 @@ function ProductDetail({ product }: { product: Product }) {
                 data-reveal
                 style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
               >
-                <p className="font-display tabular text-[3rem] leading-none text-cobalt">
+                <p className="font-display tabular text-[3rem] leading-none text-forest">
                   {i + 1}
                 </p>
                 <h3 className="mt-5 font-wide text-h3 font-semibold">

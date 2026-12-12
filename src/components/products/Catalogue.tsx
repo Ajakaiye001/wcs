@@ -128,7 +128,7 @@ export function Catalogue({
             placeholder={`Search ${shop.shortName.toLowerCase()}`}
             autoComplete="off"
             aria-describedby={statusId}
-            className="h-13 w-full rounded-xs border border-line-strong bg-paper pr-12 pl-11 text-base text-ink placeholder:text-muted/80 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt [&::-webkit-search-cancel-button]:hidden"
+            className="h-13 w-full rounded-xs border border-line-strong bg-paper pr-12 pl-11 text-base text-ink placeholder:text-muted/80 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -156,7 +156,7 @@ export function Catalogue({
           )}
         </p>
         {elsewhere > 0 && (
-          <Link href={shopHref} scroll={false} className="text-small font-semibold text-cobalt underline underline-offset-4">
+          <Link href={shopHref} scroll={false} className="text-small font-semibold text-forest underline underline-offset-4">
             {elsewhere} more {elsewhere === 1 ? "match" : "matches"} in {shop.shortName}
           </Link>
         )}

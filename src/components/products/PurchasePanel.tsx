@@ -20,7 +20,7 @@ export type PurchaseProduct = Pick<Product, "id" | "name" | "sale" | "orderHint"
 };
 
 const field =
-  "h-12 w-full rounded-xs border border-line-strong bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+  "h-12 w-full rounded-xs border border-line-strong bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest";
 
 function QuantityStepper({ id, value, onChange }: { id: string; value: number; onChange: (n: number) => void }) {
   const set = (n: number) => onChange(Math.max(1, Math.min(999, n)));
@@ -57,12 +57,12 @@ function QuantityStepper({ id, value, onChange }: { id: string; value: number; o
 
 function Added({ label }: { label: string }) {
   return (
-    <p role="status" className="flex flex-wrap items-center justify-between gap-3 border border-cobalt/30 bg-cobalt-wash px-4 py-3 text-small">
+    <p role="status" className="flex flex-wrap items-center justify-between gap-3 border border-forest/30 bg-forest-wash px-4 py-3 text-small">
       <span className="flex items-center gap-2 font-medium text-ink">
-        <Check aria-hidden="true" className="size-4 text-cobalt" strokeWidth={2.5} />
+        <Check aria-hidden="true" className="size-4 text-forest" strokeWidth={2.5} />
         {label}
       </span>
-      <Link href="/basket" className="font-semibold text-cobalt underline underline-offset-4">
+      <Link href="/basket" className="font-semibold text-forest underline underline-offset-4">
         View basket
       </Link>
     </p>
@@ -130,7 +130,7 @@ function BuyPanel({ product }: { product: PurchaseProduct }) {
                 <label
                   key={c.value}
                   className={cn(
-                    "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xs border px-4 text-[0.9375rem] font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-cobalt",
+                    "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xs border px-4 text-[0.9375rem] font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest",
                     on ? "border-ink bg-ink text-paper" : "border-line-strong bg-paper hover:border-ink",
                   )}
                 >
@@ -160,7 +160,7 @@ function BuyPanel({ product }: { product: PurchaseProduct }) {
           </label>
           <QuantityStepper id={`${id}-qty`} value={quantity} onChange={setQty} />
         </div>
-        <button type="button" onClick={add} disabled={outOfStock} className={buttonClasses("cobalt", "lg", "min-w-0 flex-1 disabled:opacity-50")}>
+        <button type="button" onClick={add} disabled={outOfStock} className={buttonClasses("forest", "lg", "min-w-0 flex-1 disabled:opacity-50")}>
           <ShoppingBag aria-hidden="true" className="size-[1.1rem]" strokeWidth={2} />
           Add to basket
         </button>
@@ -222,7 +222,7 @@ function QuotePanel({ product }: { product: PurchaseProduct }) {
             "Priced to your job"
           )}
         </p>
-        <p className="font-label text-cobalt">Quote item</p>
+        <p className="font-label text-forest">Quote item</p>
       </div>
       <p className="mt-3 text-small text-muted">
         Add it to your quote with your lengths and quantity. We reply with a price.
@@ -266,7 +266,7 @@ function QuotePanel({ product }: { product: PurchaseProduct }) {
       </div>
 
       <div className="mt-6 grid gap-3">
-        <button type="button" onClick={add} className={buttonClasses("cobalt", "lg", "w-full")}>
+        <button type="button" onClick={add} className={buttonClasses("forest", "lg", "w-full")}>
           <Plus aria-hidden="true" className="size-[1.1rem]" strokeWidth={2.25} />
           Add to quote
         </button>

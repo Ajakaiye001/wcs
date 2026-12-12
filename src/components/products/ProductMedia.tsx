@@ -61,7 +61,7 @@ function ProfilePlate({ product, className, label }: { product: Product; classNa
       className={cn("relative overflow-hidden bg-paper-2 text-ink", className)}
       style={{
         backgroundImage:
-          "linear-gradient(to right, oklch(0.19 0.018 262 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.19 0.018 262 / 0.06) 1px, transparent 1px)",
+          "linear-gradient(to right, oklch(0.205 0.022 165 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.205 0.022 165 / 0.06) 1px, transparent 1px)",
         backgroundSize: "24px 24px",
         backgroundPosition: "-1px -1px",
       }}

@@ -333,7 +333,7 @@ function Field({
         "aria-invalid": invalid ? true : undefined,
         "aria-describedby": describedBy,
         className: cn(
-          "h-12 w-full rounded-xs border bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt",
+          "h-12 w-full rounded-xs border bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest",
           invalid ? "border-danger" : "border-line-strong",
         ),
       })}

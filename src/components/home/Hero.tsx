@@ -40,7 +40,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, oklch(0.19 0.018 262 / 0.62) 0%, oklch(0.19 0.018 262 / 0.08) 26%, oklch(0.19 0.018 262 / 0.18) 52%, oklch(0.19 0.018 262 / 0.88) 100%)",
+              "linear-gradient(180deg, oklch(0.205 0.022 165 / 0.62) 0%, oklch(0.205 0.022 165 / 0.08) 26%, oklch(0.205 0.022 165 / 0.18) 52%, oklch(0.205 0.022 165 / 0.88) 100%)",
           }}
         />
         {/* On narrow screens the headline rises into the pale sky, so darken evenly as well. */}
@@ -94,7 +94,7 @@ export function Hero() {
           >
             {trust.map((t) => (
               <li key={t} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="size-1.5 bg-cobalt-bright" />
+                <span aria-hidden="true" className="size-1.5 bg-forest-bright" />
                 {t}
               </li>
             ))}

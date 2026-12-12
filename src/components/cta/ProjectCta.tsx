@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/config/site";
 import { generalEnquiryMessage, telHref } from "@/lib/contact";
 import { CallButton, WhatsAppButton } from "@/components/ui/buttons";
@@ -15,14 +16,25 @@ export function ProjectCta({
 }) {
   return (
     <section aria-labelledby="cta-title" className="on-dark relative isolate">
-      <div aria-hidden="true" className="edge-corrugated bg-cobalt" />
-      <div className="relative overflow-hidden bg-cobalt text-paper">
+      <div aria-hidden="true" className="edge-corrugated bg-forest" />
+      <div className="relative isolate overflow-hidden bg-forest text-paper">
         {/* Faint repeated profile lines, like a sheet seen from above */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 flex flex-col justify-around opacity-[0.13]">
           {Array.from({ length: 7 }).map((_, i) => (
             <ProfileLine key={i} periods={28} className="h-6 w-full text-paper" />
           ))}
         </div>
+
+        {/* The logo's gable and furrows, large and faint: the brand mark as a surface, not a badge */}
+        <Image
+          src="/brand/logo-symbol-white.png"
+          alt=""
+          aria-hidden="true"
+          width={422}
+          height={296}
+          sizes="(min-width: 1024px) 44rem, 90vw"
+          className="pointer-events-none absolute -right-[12%] -bottom-[8%] -z-10 w-[min(90vw,44rem)] opacity-[0.07] select-none lg:right-[-4%]"
+        />
 
         <div className="container-wcs py-section">
           <div className="grid-12 gap-y-12">

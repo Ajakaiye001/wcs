@@ -117,7 +117,7 @@ export function Applications() {
                     className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/30 to-ink/0"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <p className="font-label tabular text-cobalt-bright">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="font-label tabular text-forest-bright">{String(i + 1).padStart(2, "0")}</p>
                     <h3 className="mt-2 font-wide text-h3 font-semibold">{app.title}</h3>
                     <p className="mt-2 max-w-[38ch] text-small text-paper/80">{app.body}</p>
                     <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Suits ${app.title.toLowerCase()}`}>

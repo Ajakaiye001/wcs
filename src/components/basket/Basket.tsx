@@ -124,7 +124,7 @@ function SectionHead({ id, index, title, body }: { id: string; index: string; ti
   return (
     <div className="flex flex-col gap-3 border-b border-ink pb-5 sm:flex-row sm:items-end sm:justify-between">
       <h2 id={id} className="font-display text-display-m">
-        <span className="tabular mr-3 text-cobalt">{index}</span>
+        <span className="tabular mr-3 text-forest">{index}</span>
         {title}
       </h2>
       <p className="max-w-[44ch] text-small text-muted sm:text-right">{body}</p>
@@ -190,7 +190,7 @@ function PayOnline({ lines }: { lines: BasketLine[] }) {
             type="button"
             onClick={checkout}
             disabled={state.status === "loading"}
-            className={buttonClasses("cobalt", "lg", "mt-4 w-full")}
+            className={buttonClasses("forest", "lg", "mt-4 w-full")}
           >
             <Lock aria-hidden="true" className="size-[1.05rem]" strokeWidth={2.25} />
             {state.status === "loading" ? "Opening secure checkout…" : "Checkout securely"}
@@ -264,7 +264,7 @@ function QuoteRequest({ lines }: { lines: BasketLine[] }) {
   };
 
   const field =
-    "w-full rounded-xs border bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+    "w-full rounded-xs border bg-paper px-3.5 text-base text-ink placeholder:text-muted/70 focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest";
   const errorList = Object.values(errors);
 
   return (

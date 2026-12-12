@@ -131,7 +131,7 @@ export function SiteHeader() {
               <a
                 href={telHref}
                 className={buttonClasses(
-                  transparent ? "light" : "cobalt",
+                  transparent ? "light" : "forest",
                   "sm",
                 )}
                 aria-label={`Call us: ${site.contact.phoneDisplay}`}
@@ -219,10 +219,10 @@ export function SiteHeader() {
                     }
                     className="group flex items-baseline gap-4 py-4"
                   >
-                    <span className="font-label tabular text-cobalt-bright">
+                    <span className="font-label tabular text-forest-bright">
                       0{i + 1}
                     </span>
-                    <span className="font-display text-[clamp(1.875rem,7.5vw,3rem)] leading-none group-aria-[current=page]:text-cobalt-bright">
+                    <span className="font-display text-[clamp(1.875rem,7.5vw,3rem)] leading-none group-aria-[current=page]:text-forest-bright">
                       {item.label}
                     </span>
                   </Link>
@@ -237,7 +237,7 @@ export function SiteHeader() {
             <div className="grid grid-cols-2 gap-3">
               <a
                 href={telHref}
-                className={buttonClasses("cobalt", "md", "w-full")}
+                className={buttonClasses("forest", "md", "w-full")}
               >
                 <Phone aria-hidden="true" className="size-4" strokeWidth={2} />
                 Call

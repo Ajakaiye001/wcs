@@ -161,7 +161,7 @@ export default function ContactPage() {
                 data-reveal
                 style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
               >
-                <p className="font-label tabular text-cobalt">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-label tabular text-forest">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-wide mt-3 text-h3 font-semibold tracking-[-0.01em]">{t.title}</h3>
                 <p className="mt-2 max-w-[32ch] text-muted">{t.body}</p>
               </li>
@@ -212,7 +212,7 @@ function Channel({
       >
         <span className="min-w-0">
           <span className="font-label flex items-center gap-2 text-muted">
-            <span className="text-cobalt">{icon}</span>
+            <span className="text-forest">{icon}</span>
             {label}
           </span>
           <span

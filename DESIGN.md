@@ -8,19 +8,23 @@
 
 ## Colour (OKLCH, Committed strategy)
 
-The cobalt comes from the old WCS (Westmeath Cladding Supplies) logo and is pushed deeper and richer. It carries large surfaces (the order rail, the enquiry block) rather than being sprinkled as an accent. Neutrals are tinted toward the cobalt hue, like galvanised steel.
+The palette comes from the client's logo (`brand/logo/LOGO.png`), which is a single green. **Forest** is that green exactly (#1D4A3C) and carries large surfaces (the enquiry block, primary buttons, the order rail) rather than being sprinkled as an accent. **Sage** is the logo's lighter sub-line green. Light neutrals are a warm stone; darks are green-black, so the green reads as the only colour. Full rules: `brand/guidelines/brand-guidelines.md`.
 
 | Token | Value | Role |
 |---|---|---|
-| `paper` | `oklch(0.972 0.004 255)` | Page background |
-| `paper-2` | `oklch(0.945 0.006 255)` | Panels, alternate sections |
-| `line` | `oklch(0.86 0.008 255)` | Hairlines, borders |
-| `muted` | `oklch(0.47 0.015 260)` | Secondary text (5.3:1 on paper) |
-| `ink` | `oklch(0.19 0.018 262)` | Text, dark sections, footer |
-| `cobalt` | `oklch(0.42 0.19 263)` | Brand surfaces, Call buttons (7:1 with white) |
-| `cobalt-deep` | `oklch(0.33 0.16 264)` | Hover / pressed |
-| `cobalt-bright` | `oklch(0.66 0.16 258)` | Focus rings and rules on dark |
+| `paper` | `oklch(0.973 0.007 100)` #F7F6F1 | Page background (Stone) |
+| `paper-2` | `oklch(0.948 0.009 105)` | Panels, alternate sections |
+| `line` | `oklch(0.865 0.011 115)` | Hairlines, borders |
+| `muted` | `oklch(0.47 0.016 150)` | Secondary text (6.3:1 on paper) |
+| `ink` | `oklch(0.205 0.022 165)` #0D1A15 | Text, dark sections, footer |
+| `forest` | `oklch(0.373 0.056 170)` #1D4A3C | Brand surfaces, primary buttons (9.25:1 with paper) |
+| `forest-deep` | `oklch(0.305 0.048 170)` | Hover / pressed |
+| `forest-bright` | `oklch(0.8 0.085 155)` | Focus rings, markers and rules on dark (9.85:1 on ink) |
+| `forest-wash` | `oklch(0.94 0.022 160)` | Confirmation message background |
+| `sage` | `oklch(0.46 0.033 172)` #455E56 | Secondary accents on light (6.5:1 on paper) |
 | `whatsapp` | `oklch(0.77 0.19 150)` | WhatsApp buttons only, always with ink text |
+
+Never put forest on ink (1.78:1).
 
 ## Typography
 
@@ -36,12 +40,12 @@ Fluid scale (`clamp`), ratio at least 1.25 between steps: display-xl, display-l,
 ## Layout
 
 - Container max 1440px; gutters `clamp(1.25rem, 3vw, 3rem)`.
-- Section rhythm varies: hero, then a tight paper section, a dark section, an open product section, a drenched cobalt CTA, the ink footer.
+- Section rhythm varies: hero, then a tight paper section, a dark section, an open product section, a drenched forest CTA with the logo symbol as a faint watermark, the ink footer.
 - Media has square corners. Controls use a 2px radius. No rounded cards.
 
 ## Components
 
-- **Buttons:** 52px tall (48 min on dense rows). Cobalt solid (Call), WhatsApp green with ink text, ink outline, and text-link with an arrow. Hover shifts tone and nudges the arrow 3px; focus is a 2px cobalt-bright ring offset 3px.
+- **Buttons:** 52px tall (48 min on dense rows). Forest solid (Call), WhatsApp green with ink text, ink outline, and text-link with an arrow. Hover shifts tone and nudges the arrow 3px; focus is a 2px forest-bright ring offset 3px.
 - **Profile glyphs:** single-stroke SVG cross-sections per category, used as category marks, dividers and as the product image fallback.
 - **Placeholder tag:** dashed outline chip that reads "To confirm: ..." for any business detail the business has not supplied yet.
 

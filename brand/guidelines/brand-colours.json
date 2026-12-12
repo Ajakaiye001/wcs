@@ -1,7 +1,208 @@
 {
-  "forestGreen": { "hex": "#183C2B", "rgb": [24, 60, 43], "cmykStartingPoint": [60, 0, 28, 76], "role": "primary: symbol, vans, signs, uniforms, buttons" },
-  "charcoal": { "hex": "#252B29", "rgb": [37, 43, 41], "cmykStartingPoint": [14, 0, 5, 83], "role": "name in the full-colour logo, text, sign boards" },
-  "fieldOffWhite": { "hex": "#F4F2EA", "rgb": [244, 242, 234], "cmykStartingPoint": [0, 1, 4, 4], "role": "backgrounds; logo on dark colours" },
-  "mutedFieldGreen": { "hex": "#71866A", "rgb": [113, 134, 106], "cmykStartingPoint": [16, 0, 21, 47], "role": "support only: dividers, patterns, large graphics; not for the logo or small text" },
-  "_note": "CMYK values are straight conversions from screen colour, not print-matched. Ask the printer for a proof and a Pantone match before large runs."
+  "note": "Colour values for the Midlands Agri & Roofing Store brand. Forest and Sage are measured from the client's logo. CMYK figures are a simple conversion, a starting point only: confirm with a printer's proof and match a Pantone before printing in volume.",
+  "colours": [
+    {
+      "name": "Forest",
+      "token": "forest",
+      "hex": "#1D4A3C",
+      "rgb": [
+        29,
+        74,
+        60
+      ],
+      "cmyk_start": [
+        61,
+        0,
+        19,
+        71
+      ],
+      "oklch": "oklch(0.373 0.056 170)",
+      "use": "Primary. The logo green. Logo, primary buttons, the enquiry block, prices' accents."
+    },
+    {
+      "name": "Sage",
+      "token": "sage",
+      "hex": "#455E56",
+      "rgb": [
+        69,
+        94,
+        86
+      ],
+      "cmyk_start": [
+        27,
+        0,
+        9,
+        63
+      ],
+      "oklch": "oklch(0.46 0.033 172)",
+      "use": "The logo's sub-line green. Secondary text and small accents on light backgrounds."
+    },
+    {
+      "name": "Stone",
+      "token": "paper",
+      "hex": "#F7F6F1",
+      "rgb": [
+        247,
+        246,
+        241
+      ],
+      "cmyk_start": [
+        0,
+        0,
+        2,
+        3
+      ],
+      "oklch": "oklch(0.973 0.007 100)",
+      "use": "Page background. Warm off-white, never pure white."
+    },
+    {
+      "name": "Stone 2",
+      "token": "paper-2",
+      "hex": "#EEEEE7",
+      "rgb": [
+        238,
+        238,
+        231
+      ],
+      "cmyk_start": [
+        0,
+        0,
+        3,
+        7
+      ],
+      "oklch": "oklch(0.948 0.009 105)",
+      "use": "Panels and alternate sections."
+    },
+    {
+      "name": "Ink",
+      "token": "ink",
+      "hex": "#0D1A15",
+      "rgb": [
+        13,
+        26,
+        21
+      ],
+      "cmyk_start": [
+        50,
+        0,
+        19,
+        90
+      ],
+      "oklch": "oklch(0.205 0.022 165)",
+      "use": "Text, dark sections and the footer. A green-black, never pure black."
+    },
+    {
+      "name": "Line",
+      "token": "line",
+      "hex": "#D2D4CB",
+      "rgb": [
+        210,
+        212,
+        203
+      ],
+      "cmyk_start": [
+        1,
+        0,
+        4,
+        17
+      ],
+      "oklch": "oklch(0.865 0.011 115)",
+      "use": "Hairlines and borders on light backgrounds."
+    },
+    {
+      "name": "Muted",
+      "token": "muted",
+      "hex": "#555D56",
+      "rgb": [
+        85,
+        93,
+        86
+      ],
+      "cmyk_start": [
+        9,
+        0,
+        8,
+        64
+      ],
+      "oklch": "oklch(0.47 0.016 150)",
+      "use": "Secondary text on light backgrounds."
+    },
+    {
+      "name": "Forest bright",
+      "token": "forest-bright",
+      "hex": "#91CEA6",
+      "rgb": [
+        145,
+        206,
+        166
+      ],
+      "cmyk_start": [
+        30,
+        0,
+        19,
+        19
+      ],
+      "oklch": "oklch(0.8 0.085 155)",
+      "use": "On dark backgrounds only: focus rings, small markers and rules."
+    },
+    {
+      "name": "Forest deep",
+      "token": "forest-deep",
+      "hex": "#11372B",
+      "rgb": [
+        17,
+        55,
+        43
+      ],
+      "cmyk_start": [
+        69,
+        0,
+        22,
+        78
+      ],
+      "oklch": "oklch(0.305 0.048 170)",
+      "use": "Hover and pressed state of Forest."
+    },
+    {
+      "name": "Forest wash",
+      "token": "forest-wash",
+      "hex": "#DFF0E6",
+      "rgb": [
+        223,
+        240,
+        230
+      ],
+      "cmyk_start": [
+        7,
+        0,
+        4,
+        6
+      ],
+      "oklch": "oklch(0.94 0.022 160)",
+      "use": "Light tint behind confirmation messages."
+    }
+  ],
+  "functional": [
+    {
+      "name": "WhatsApp green",
+      "token": "whatsapp",
+      "oklch": "oklch(0.77 0.19 150)",
+      "use": "WhatsApp buttons only, always with Ink text."
+    },
+    {
+      "name": "Danger",
+      "token": "danger",
+      "oklch": "oklch(0.48 0.17 28)",
+      "use": "Form errors only."
+    }
+  ],
+  "contrast": {
+    "Forest on Stone": 9.25,
+    "Stone on Forest": 9.25,
+    "Sage on Stone": 6.49,
+    "Muted on Stone": 6.29,
+    "Ink on Stone": 16.51,
+    "Forest bright on Ink": 9.85,
+    "Forest on Ink": 1.78
+  }
 }

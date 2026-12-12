@@ -1,88 +1,94 @@
-# Midlands Agri & Roofing Store: brand guidelines
+# Midlands Agri & Roofing Store: brand identity
 
-The illustrated version is [brand-guidelines.pdf](brand-guidelines.pdf). This is the same content as plain text.
+Built around the client's own logo ([`../logo/LOGO.png`](../logo/LOGO.png)). The PDF version of this guide is [`brand-guidelines.pdf`](brand-guidelines.pdf).
 
 ## 1. The logo
 
-A shed gable whose wall is a ploughed field. The furrows run up to the ridge of the roof, the way field rows meet the horizon. One shape carries both halves of the business: the roof and cladding, and the land under it. The furrows also read as the ribs of a clad wall.
+A gable roof over a ploughed field. The roof stands for the roofing and cladding side of the business, and the furrows running to the horizon stand for the agri side. Under it, **MIDLANDS** in heavy capitals and **AGRI & ROOFING STORE** in spaced capitals.
 
-Construction: 256-unit grid, symbol 208 × 204 units, 30° roof pitch. Every furrow line points at the apex and stops 10 units under the eave, so the roof stays one solid band.
-
-| Version | File | Use it for |
+| Version | File | Use |
 |---|---|---|
-| Horizontal (primary) | `final/svg/midlands-horizontal-*.svg` | Website header, van sides, signs, letterheads, invoices |
-| Stacked | `final/svg/midlands-stacked-*.svg` | Square spaces: social posts, packaging fronts, the back of a jacket |
-| Symbol | `final/svg/midlands-symbol-*.svg` | Chest embroidery, stamps, labels, social avatars |
-| Small-size symbol | `final/svg/midlands-symbol-small-*.svg` | Below 48 px or 12 mm: favicons, app icons, small embroidery |
-| Wordmark | `final/svg/midlands-wordmark-*.svg` | Only where the symbol already appears on the same item |
+| Stacked (master) | `logo/logo-stacked-green.png`, `-white.png` | Square spaces: social profile pictures, signs, the van door, print |
+| Horizontal | `logo/logo-horizontal-green.png`, `-white.png` | Wide, short spaces: the website header, email signatures, letterheads |
+| Symbol | `logo/logo-symbol-green.png`, `-white.png` | Where the name is already shown, or there is no room: app icons, favicons, small phone headers, watermarks |
 
-Every version comes in `color` (green symbol, charcoal name), `black`, `white` and `green` (all forest green). The white versions have their furrows cut 1.5 units wider so they don't fill in when light-on-dark.
+The horizontal version is the client's symbol placed beside the client's lettering. Neither part was redrawn.
 
-## 2. Clear space
+**Colour versions.** Use the green logo on Stone, white or light photos. Use the white logo on Forest, Ink and dark photos. Nothing else: no black logo on colour, no green on Ink (1.78:1, it disappears), no other colours, gradients, outlines or shadows.
 
-Keep a clear zone of **x** on every side, where **x** is the height of the roof (eave to apex) at the size you are using. That is 29% of the symbol's height. Nothing else (text, edges, other logos) goes inside it.
+## 2. Clear space and minimum size
 
-## 3. Minimum size
+Keep a clear margin on every side equal to **x**, the height of the capitals in MIDLANDS. Nothing else (text, edges, other logos) goes inside it.
 
-| Version | Screen | Print |
+| Version | Smallest on screen | Smallest in print |
 |---|---|---|
-| Horizontal | 200 px wide | 40 mm wide |
-| Stacked | 150 px wide | 30 mm wide |
-| Wordmark | 150 px wide | 30 mm wide |
-| Symbol | 48 px | 12 mm |
-| Small-size symbol | 16 px | 6 mm |
+| Horizontal | 180 px wide | 45 mm wide |
+| Stacked | 120 px wide | 30 mm wide |
+| Symbol | 24 px | 8 mm |
 
-These keep "AGRI & ROOFING STORE" at least 6 px (1.2 mm) tall. Below them, use the symbol on its own. For embroidery, ask for a sew-out at the intended size before ordering in bulk.
+Below these sizes AGRI & ROOFING STORE stops being readable; switch to the symbol.
 
-## 4. Colour
+**Don't:** stretch or squash it, rotate it, rearrange the parts, retype the name in another font, put it on a busy photo without a dark overlay, or put it in a box or badge.
 
-| Name | HEX | RGB | CMYK (starting point) | Use |
+## 3. Colour
+
+The logo is one green. The palette keeps it that way: Forest does the brand work, and everything else is a warm neutral or a green-black.
+
+| Name | Hex | RGB | CMYK (starting point) | Use |
 |---|---|---|---|---|
-| Forest green | `#183C2B` | 24 60 43 | 60 0 28 76 | Primary: symbol, vans, signs, uniforms, buttons |
-| Charcoal | `#252B29` | 37 43 41 | 14 0 5 83 | The name in the full-colour logo, text, sign boards |
-| Field off-white | `#F4F2EA` | 244 242 234 | 0 1 4 4 | Backgrounds; the logo on dark colours |
-| Muted field green | `#71866A` | 113 134 106 | 16 0 21 47 | Support only: dividers, patterns, large graphics |
+| **Forest** | `#1D4A3C` | 29 74 60 | 61 0 19 71 | The logo green. Logo, main buttons, the enquiry block |
+| **Sage** | `#455E56` | 69 94 86 | 27 0 9 63 | The logo's sub-line green. Secondary text and small accents |
+| **Stone** | `#F7F6F1` | 247 246 241 | 0 0 2 3 | Page background. Warm off-white, not pure white |
+| **Ink** | `#0D1A15` | 13 26 21 | 50 0 19 90 | Text, dark sections, footer. Green-black, not pure black |
+| Stone 2 | `#EEEEE7` | 238 238 231 | 0 0 3 7 | Panels, alternate sections |
+| Line | `#D2D4CB` | 210 212 203 | 1 0 4 17 | Hairlines and borders |
+| Muted | `#555D56` | 85 93 86 | 9 0 8 64 | Secondary text |
+| Forest bright | `#91CEA6` | 145 206 166 | 30 0 19 19 | Dark backgrounds only: focus rings, small markers |
 
-CMYK values are straight conversions from the screen colours, not print-matched. Ask the printer for a proof, and for a Pantone (spot colour) match for signs and vans, before the first big run. No Pantone references are given because none have been matched on a physical swatch.
+Roughly: 60% Stone, 25% Ink, 15% Forest. WhatsApp green is used on WhatsApp buttons only, and brick red for form errors only.
 
-Contrast (WCAG): forest green on white 12.2:1, on off-white 10.9:1; charcoal on off-white 12.9:1; muted green on white 3.95:1 (large graphics only, not small text). Forest green on charcoal is 1.2:1: never put the green logo on charcoal; use the white version.
+CMYK figures are a straight conversion. Before printing signs or stationery in volume, get a printer's proof and match a Pantone to Forest.
 
-Approved pairs: full colour on white or off-white · white on forest green · white on charcoal · black for one-colour print · all-green for one-colour print in the brand colour.
+**Contrast (WCAG):** Forest on Stone 9.25:1, Sage on Stone 6.49:1, Muted on Stone 6.29:1, Ink on Stone 16.5:1, Forest bright on Ink 9.85:1. All pass AA for body text; Forest and Ink pass AAA.
 
-Machine-readable values: [brand-colours.json](brand-colours.json).
+Machine-readable values: [`brand-colours.json`](brand-colours.json). Website tokens: `src/app/globals.css`.
 
-## 5. Typography
+## 4. Typography
 
-One family: **Archivo** (Omnibus-Type, SIL Open Font License 1.1, free for logo and commercial use; on Google Fonts). The website already uses it.
+One family: **Archivo** (Omnibus-Type, SIL Open Font License, free on Google Fonts). It is a variable font with a width axis, so one family covers heavy, wide headlines and plain body text.
 
 | Role | Setting |
 |---|---|
-| Logo name, MIDLANDS | Archivo, weight 850, width 125 (Expanded), tracking 0 |
-| Logo sub-line, AGRI & ROOFING STORE | Archivo, weight 650, width 112, tracking +200 (0.2 em) |
-| Headings | Archivo, weight 800, width 112–125 |
-| Body | Archivo, weight 400–500, normal width |
-| Fallback | Arial, Helvetica, sans-serif |
+| Headlines | Weight 790, width 116, tracking −3%, tight leading. Echoes the heavy, wide capitals of MIDLANDS |
+| Labels | Weight 620, width 110, uppercase, tracking 14%. Echoes the spaced AGRI & ROOFING STORE line |
+| Body | Weight 400, width 100, 16 px / 1.6, lines no longer than about 70 characters |
+| Prices and specs | Tabular figures so columns line up |
 
-The logo lettering is converted to outlines, so the logo files work without the font installed. Never retype the name in place of the artwork.
+The logo lettering is artwork. Never retype the name in Archivo to stand in for the logo.
 
-## 6. Please don't
+## 5. Graphic language
 
-Stretch or squash it · rotate it · recolour it outside the palette · add shadows, outlines, gradients or effects · rearrange or resize its parts · retype the name in another font · place it on busy backgrounds without a solid panel behind it · use the muted green for the symbol · put the green logo on charcoal.
+- **Profile edges.** Section boundaries are cut in the shape of a roof sheet seen end-on: a corrugated wave or a box-profile step.
+- **The gable and furrows.** The symbol, large and faint (about 7% white on Forest), as a surface texture behind the enquiry block. Never cropped through the roof apex.
+- **Profile drawings.** Thin single-line cross-sections of each sheet type, used as category marks and as the stand-in when a product has no photo.
+- **Grid and hairlines.** A visible 12-column grid, 1 px rules, square photo corners and 2 px button corners. No rounded cards, no drop shadows on content.
+- **Photography.** Real sheds, roofs and yards under natural, overcast light. No stock handshakes or hard hats. Darken photos under white text.
+
+## 6. Voice
+
+Plain, direct and practical, like the person behind the counter. Short sentences, real measurements, no hype.
+
+- Say what it is and what it costs: "Box profile steel sheets for roofs and side walls, 1m wide."
+- Tell people the next step: "Ring us and we will talk it through before you order."
+- Don't invent claims, awards, guarantees or slogans. There is no tagline; the name does the work.
 
 ## 7. Files
 
-| Folder | What it is | Use it for |
-|---|---|---|
-| `final/svg` | Vector masters (SVG), all versions | Website, sign makers, vinyl cutting, editing |
-| `exports/pdf` | Vector PDFs (RGB) of the horizontal, stacked and symbol versions | Printers, van and sign makers who ask for PDF |
-| `exports/png` | Transparent PNGs | Word, email signatures, social posts |
-| `exports/web-icons` | `favicon.ico`, `favicon.svg` (switches to off-white in dark mode), app icons, `site.webmanifest` | The website |
-| `mockups` | The logo on a van, sign, jacket, website and card | Showing people, not printing |
+| Folder | Contents |
+|---|---|
+| `brand/logo` | The client's `LOGO.png` and Canva PDF, plus transparent green and white PNGs: stacked, horizontal, symbol |
+| `brand/guidelines` | This guide (PDF and Markdown) and `brand-colours.json` |
+| `brand/mockups` | The identity on the website |
+| `brand/archive/field-roof-concept` | The earlier Field & Roof concept kit (vector, not the final logo), kept for reference |
 
-Never enlarge a PNG for a sign or van: send the SVG or PDF.
-
-## 8. Before printing in volume
-
-- Get a professional trademark search before registering the logo or printing in volume. These guidelines don't confirm it is free to register.
-- Ask printers for a colour proof and a Pantone match.
-- Cutters, plotters and embroidery software are happiest with single merged outlines; the SVG masters are already merged paths with no strokes, masks or embedded images.
+**Still needed:** a vector version of the logo (SVG, PDF, AI or EPS) for signs, vans, workwear and large print. The PNG is 1024 px, fine on screen, too small for print.

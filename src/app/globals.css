@@ -4,23 +4,26 @@
    Design tokens. See DESIGN.md for the rationale.
    ────────────────────────────────────────────────────────────── */
 @theme {
-  --color-paper: oklch(0.972 0.004 255);
-  --color-paper-2: oklch(0.945 0.006 255);
-  --color-paper-3: oklch(0.915 0.008 255);
-  --color-line: oklch(0.86 0.008 255);
-  --color-line-strong: oklch(0.74 0.01 258);
-  --color-muted: oklch(0.47 0.015 260);
-  --color-ink: oklch(0.19 0.018 262);
-  --color-ink-2: oklch(0.25 0.022 262);
-  --color-ink-3: oklch(0.32 0.024 262);
-  --color-on-ink-muted: oklch(0.76 0.012 258);
-  --color-cobalt: oklch(0.41 0.178 263);
-  --color-cobalt-deep: oklch(0.34 0.165 264);
-  --color-cobalt-bright: oklch(0.66 0.16 258);
-  --color-cobalt-wash: oklch(0.93 0.03 262);
+  /* Neutrals: warm stone off-whites against green-black inks, so the logo green reads as the only colour. */
+  --color-paper: oklch(0.973 0.007 100);
+  --color-paper-2: oklch(0.948 0.009 105);
+  --color-paper-3: oklch(0.918 0.011 110);
+  --color-line: oklch(0.865 0.011 115);
+  --color-line-strong: oklch(0.745 0.014 130);
+  --color-muted: oklch(0.47 0.016 150);
+  --color-ink: oklch(0.205 0.022 165);
+  --color-ink-2: oklch(0.255 0.026 165);
+  --color-ink-3: oklch(0.32 0.028 165);
+  --color-on-ink-muted: oklch(0.78 0.014 140);
+  /* Forest is the logo green exactly (#1D4A3C); sage is the logo's lighter sub-line green (#455E56). */
+  --color-forest: oklch(0.373 0.056 170);
+  --color-forest-deep: oklch(0.305 0.048 170);
+  --color-forest-bright: oklch(0.8 0.085 155);
+  --color-forest-wash: oklch(0.94 0.022 160);
+  --color-sage: oklch(0.46 0.033 172);
   --color-whatsapp: oklch(0.77 0.19 150);
   --color-whatsapp-deep: oklch(0.7 0.18 150);
-  /* Form errors: a brick red, tinted to sit with the cool neutrals. */
+  /* Form errors: a brick red, the one warm hue, kept for errors only. */
   --color-danger: oklch(0.48 0.17 28);
   --color-danger-wash: oklch(0.97 0.02 28);
 
@@ -89,19 +92,19 @@
   }
 
   ::selection {
-    background: var(--color-cobalt);
+    background: var(--color-forest);
     color: var(--color-paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--color-forest);
     outline-offset: 3px;
     border-radius: 1px;
   }
 
   .on-dark :focus-visible,
   [data-theme="dark"] :focus-visible {
-    outline-color: var(--color-cobalt-bright);
+    outline-color: var(--color-forest-bright);
   }
 
   h1,

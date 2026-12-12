@@ -119,8 +119,8 @@ export function CategoryIndex({ items }: { items: Item[] }) {
                     kind={item.profile}
                     className={cn(
                       "h-7 w-20 transition-colors duration-500",
-                      isActive ? "lg:text-cobalt" : "text-ink/45",
-                      "group-hover:text-cobalt",
+                      isActive ? "lg:text-forest" : "text-ink/45",
+                      "group-hover:text-forest",
                     )}
                     strokeWidth={1.5}
                   />

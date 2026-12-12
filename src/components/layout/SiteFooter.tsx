@@ -55,7 +55,7 @@ export function SiteFooter() {
             <address className="mt-5 space-y-4 not-italic">
               <p>
                 <span className="block text-small text-on-ink-muted">Telephone</span>
-                <a href={telHref} className="tabular text-lg font-semibold hover:text-cobalt-bright">
+                <a href={telHref} className="tabular text-lg font-semibold hover:text-forest-bright">
                   {site.contact.phoneInternational}
                 </a>
               </p>
@@ -65,14 +65,14 @@ export function SiteFooter() {
                   href={whatsappHref(generalEnquiryMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tabular text-lg font-semibold hover:text-cobalt-bright"
+                  className="tabular text-lg font-semibold hover:text-forest-bright"
                 >
                   {site.contact.phoneDisplay}
                 </a>
               </p>
               <p>
                 <span className="block text-small text-on-ink-muted">Email</span>
-                <a href={mailtoHref()} className="break-all hover:text-cobalt-bright">
+                <a href={mailtoHref()} className="break-all hover:text-forest-bright">
                   {site.contact.email}
                 </a>
               </p>

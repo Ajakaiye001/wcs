@@ -72,7 +72,7 @@ One basket holds both kinds. There are no customer accounts.
 
 **Design**
 
-- A light, technical-catalogue look built on a deep cobalt blue (taken from the old WCS logo), with Archivo as the single typeface.
+- A light, technical-catalogue look in the logo's forest green on warm stone, with green-black dark sections and Archivo as the single typeface (see `brand/guidelines`).
 - The recurring motif is the **profile edge**: section boundaries and dividers are cut like a corrugated or box-profile sheet seen end-on, and each product type has a drawn cross-section.
 - Products without a photo show a labelled cross-section drawing ("Photo to follow") instead of a broken or fake image.
 - Motion is limited to reveals on scroll, the headline rising in, and a shared-element transition when a product card opens its page. Everything respects the "reduce motion" setting.
@@ -142,7 +142,7 @@ Set `name` (full name: titles, footer, search data) and `shortName` (button labe
 
 Three things show the name as artwork rather than text, so they need changing by hand:
 
-- the logo images in [`public/brand/`](public/brand), made from the client's `brand/LOGO.png` (a new name needs new logo artwork);
+- the logo images in [`public/brand/`](public/brand), made from the client's `brand/logo/LOGO.png` (a new name needs new logo artwork);
 - the large faint word at the foot of [`src/components/layout/SiteFooter.tsx`](src/components/layout/SiteFooter.tsx) (its font size is divided by the word's width in ems, so adjust that number for a different word);
 - the sharing image `public/images/og/og-default.jpg`.
 
@@ -281,15 +281,15 @@ Next.js resizes and serves modern formats automatically, so there's no need to m
 
 ### Logo
 
-The site uses the client's own logo artwork, [`brand/LOGO.png`](brand/LOGO.png) (stacked, green on white, 1024 × 1024). Transparent versions cut from it are in [`public/brand/`](public/brand): `logo-horizontal-*`, `logo-stacked-*` and `logo-symbol-*`, each in `green` (light backgrounds) and `white` (dark backgrounds). The horizontal version places the client's symbol beside their lettering so it fits the header.
+The site uses the client's own logo artwork, [`brand/logo/LOGO.png`](brand/logo/LOGO.png) (stacked, green on white, 1024 × 1024). Transparent versions cut from it are in [`public/brand/`](public/brand): `logo-horizontal-*`, `logo-stacked-*` and `logo-symbol-*`, each in `green` (light backgrounds) and `white` (dark backgrounds). The horizontal version places the client's symbol beside their lettering so it fits the header.
 
 [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx) shows it: `tone="color"` for the green version, the default `tone="light"` for white. The header, mobile menu and footer use it; below 360 px the header shows the symbol alone.
 
-The logo is a raster image (PNG), so it's sharp on screens at these sizes but not suitable for signs, vans or embroidery. For those, it needs redrawing as vector artwork (SVG/PDF). The earlier vector kit in [`brand/`](brand/README.md) is the Field & Roof concept it was based on, not this exact artwork.
+The logo is a raster image (PNG), so it's sharp on screens at these sizes but not suitable for signs, vans or embroidery. For those, it needs redrawing as vector artwork (SVG/PDF). The brand identity built on it (colours, type, logo rules, voice) is in [`brand/guidelines`](brand/guidelines/brand-guidelines.md). The earlier vector kit in `brand/archive/field-roof-concept` is the concept it was based on, not this exact artwork.
 
 ### Icons and the sharing image
 
-- `src/app/icon.png`, `src/app/favicon.ico`, `src/app/apple-icon.png`: the client's symbol in white on a forest-green tile, made from `brand/LOGO.png`. At 16 px its seven furrows blur together; a simplified vector version would read better in browser tabs.
+- `src/app/icon.png`, `src/app/favicon.ico`, `src/app/apple-icon.png`: the client's symbol in white on a forest-green tile, made from `brand/logo/LOGO.png`. At 16 px its seven furrows blur together; a simplified vector version would read better in browser tabs.
 - `public/images/og/og-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. It carries the real logo; regenerate it when real photography replaces the stand-in hero photo.
 
 ---
@@ -366,7 +366,6 @@ Checked against the production build (`npm run build` then `npm run start`):
 
 - **Business details are provisional.** See [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md). Gaps are marked on the site with dashed "To confirm" labels; search the code for `<ToConfirm` to find them all.
 - **Some photos are still stand-ins** (hero, about page, older products) and some aren't Irish scenes (the roof-cladding category photo has mountains in the background). Replace them with the business's own photos of their sheets, yard and finished jobs.
-- **Site colours don't match the logo yet:** the site uses a cobalt accent; the brand palette is forest green, charcoal and off-white (see `brand/guidelines`).
 - **Product range is growing:** 21 published products (14 supplied by the business on 8 December 2026, with its own photos in `public/images/products/`), plus 6 unpublished samples. Open questions on prices and specs are in CLIENT-CHECKLIST.md.
 - **Online payment is off** until a Stripe key is added, and delivery charges are not set.
 - **No form delivery service:** enquiries go through WhatsApp or the customer's email app.

@@ -41,10 +41,10 @@ export default function NotFound() {
                 <li key={c.slug}>
                   <Link
                     href={`/shop/${c.slug}`}
-                    className="group flex items-center justify-between gap-4 border-b border-line py-3.5 font-medium hover:text-cobalt"
+                    className="group flex items-center justify-between gap-4 border-b border-line py-3.5 font-medium hover:text-forest"
                   >
                     {c.name}
-                    <ProfileGlyph kind={c.profile} className="h-4 w-10 shrink-0 text-muted group-hover:text-cobalt" strokeWidth={1.5} />
+                    <ProfileGlyph kind={c.profile} className="h-4 w-10 shrink-0 text-muted group-hover:text-forest" strokeWidth={1.5} />
                   </Link>
                 </li>
               ))}

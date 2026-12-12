@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { ArrowRight, WhatsAppIcon } from "./Icons";
 
 export type ButtonVariant =
-  | "cobalt"
+  | "forest"
   | "whatsapp"
   | "ink"
   | "outline"
@@ -21,7 +21,7 @@ const base =
   "active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  cobalt: "bg-cobalt text-paper hover:bg-cobalt-deep shadow-[inset_0_-2px_0_oklch(0_0_0/0.18)]",
+  forest: "bg-forest text-paper hover:bg-forest-deep shadow-[inset_0_-2px_0_oklch(0_0_0/0.18)]",
   whatsapp: "bg-whatsapp text-ink hover:bg-whatsapp-deep shadow-[inset_0_-2px_0_oklch(0_0_0/0.12)]",
   ink: "bg-ink text-paper hover:bg-ink-3",
   outline: "border border-ink/80 text-ink hover:bg-ink hover:text-paper",
@@ -35,7 +35,7 @@ const sizes: Record<ButtonSize, string> = {
   lg: "h-15 px-7 text-base sm:h-16 sm:px-8 sm:text-[1.0625rem]",
 };
 
-export function buttonClasses(variant: ButtonVariant = "cobalt", size: ButtonSize = "md", className?: string) {
+export function buttonClasses(variant: ButtonVariant = "forest", size: ButtonSize = "md", className?: string) {
   return cn(base, variants[variant], sizes[size], className);
 }
 
@@ -68,7 +68,7 @@ export function ButtonLink({
 
 /** Tap to call the business. Number comes from the central config. */
 export function CallButton({
-  variant = "cobalt",
+  variant = "forest",
   size = "md",
   className,
   label = "Call to order",
@@ -122,10 +122,10 @@ export function TextLink({
   href: string;
   children: ReactNode;
   className?: string;
-  tone?: "ink" | "light" | "cobalt";
+  tone?: "ink" | "light" | "forest";
 }) {
   const toneClass =
-    tone === "light" ? "text-paper decoration-paper/40" : tone === "cobalt" ? "text-cobalt decoration-cobalt/40" : "text-ink decoration-ink/30";
+    tone === "light" ? "text-paper decoration-paper/40" : tone === "forest" ? "text-forest decoration-forest/40" : "text-ink decoration-ink/30";
   return (
     <Link
       href={href}

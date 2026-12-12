@@ -119,7 +119,7 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 | --- | --- | --- |
 | [ ] | **Real photos** | Every photo on the site is a free-licence stand-in from Unsplash. Not one of them shows the business, its yard or its work, and one (roof cladding) has mountains in the background. Most wanted: the yard, sheets being cut, a delivery, finished farm buildings, and close-ups of each profile and colour. Phone photos are fine if they're sharp and well lit. |
 | [ ] | **Permission for photos** | For any photo of a customer's building, confirm that the customer is happy for it to be used. |
-| [x] | **Logo** | Done: the Field & Roof logo, chosen 12 December 2026, is on the site. Files and guidelines are in `brand/`. Before registering it or printing in volume, get a trademark search, a printer's colour proof and a Pantone match. |
+| [ ] | **Logo** | On the site: the client's `LOGO.png`. It's a PNG only. For signs, vans, workwear and print, send a vector version (SVG, PDF, AI or EPS) if one exists, or have it redrawn as vector. Before registering it, get a trademark search. |
 | [ ] | **Brand colour** | The site uses a deep cobalt blue taken from the old WCS logo. Does the new name come with its own colours (signage, vans, invoices)? If so, tell us. |
 
 ## 6. Decisions only you can make

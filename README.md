@@ -142,7 +142,7 @@ Set `name` (full name: titles, footer, search data) and `shortName` (button labe
 
 Three things show the name as artwork rather than text, so they need changing by hand:
 
-- the logo, whose lettering is outlined artwork in [`src/components/brand/logo-paths.ts`](src/components/brand/logo-paths.ts) (it comes from the brand masters in [`brand/`](brand/README.md), so a new name needs new logo artwork);
+- the logo images in [`public/brand/`](public/brand), made from the client's `brand/LOGO.png` (a new name needs new logo artwork);
 - the large faint word at the foot of [`src/components/layout/SiteFooter.tsx`](src/components/layout/SiteFooter.tsx) (its font size is divided by the word's width in ems, so adjust that number for a different word);
 - the sharing image `public/images/og/og-default.jpg`.
 
@@ -281,13 +281,15 @@ Next.js resizes and serves modern formats automatically, so there's no need to m
 
 ### Logo
 
-The logo is the **Field & Roof** mark chosen by the client on 12 December 2026. All logo files, the guidelines and the reasoning are in [`brand/`](brand/README.md).
+The site uses the client's own logo artwork, [`brand/LOGO.png`](brand/LOGO.png) (stacked, green on white, 1024 × 1024). Transparent versions cut from it are in [`public/brand/`](public/brand): `logo-horizontal-*`, `logo-stacked-*` and `logo-symbol-*`, each in `green` (light backgrounds) and `white` (dark backgrounds). The horizontal version places the client's symbol beside their lettering so it fits the header.
 
-[`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx) draws the horizontal lockup inline from the path data in [`logo-paths.ts`](src/components/brand/logo-paths.ts), generated from `brand/final/svg/midlands-horizontal-*.svg`. Use `tone="color"` on light backgrounds (green symbol, charcoal name) and the default `tone="light"` on dark ones (one colour, reversed symbol). Size it by height; per the guidelines keep it at least 200 px wide. The header, mobile menu and footer use it.
+[`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx) shows it: `tone="color"` for the green version, the default `tone="light"` for white. The header, mobile menu and footer use it; below 360 px the header shows the symbol alone.
+
+The logo is a raster image (PNG), so it's sharp on screens at these sizes but not suitable for signs, vans or embroidery. For those, it needs redrawing as vector artwork (SVG/PDF). The earlier vector kit in [`brand/`](brand/README.md) is the Field & Roof concept it was based on, not this exact artwork.
 
 ### Icons and the sharing image
 
-- `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`: the logo's small-size symbol, copied from `brand/exports/web-icons/`. `icon.svg` switches to off-white in dark-mode browser tabs.
+- `src/app/icon.png`, `src/app/favicon.ico`, `src/app/apple-icon.png`: the client's symbol in white on a forest-green tile, made from `brand/LOGO.png`. At 16 px its seven furrows blur together; a simplified vector version would read better in browser tabs.
 - `public/images/og/og-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. It carries the real logo; regenerate it when real photography replaces the stand-in hero photo.
 
 ---

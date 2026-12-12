@@ -86,7 +86,7 @@ export function SiteHeader() {
             className="-m-2 p-2"
             aria-label={`${site.name}: home`}
           >
-            <Wordmark tone={transparent ? "light" : "color"} symbolOnlyOnSmallPhones className="h-[38px] sm:h-10" />
+            <Wordmark tone={transparent ? "light" : "color"} symbolOnlyOnSmallPhones priority className="h-[38px] sm:h-10" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">

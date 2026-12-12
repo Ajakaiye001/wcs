@@ -1,49 +1,50 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { site } from "@/config/site";
-import { LOGO_NAME, LOGO_SYMBOL, LOGO_SYMBOL_REVERSED, LOGO_VIEWBOX } from "./logo-paths";
-
-const FOREST_GREEN = "#183C2B";
-const CHARCOAL = "#252B29";
-/** The symbol's share of the horizontal lockup: x 0 to 154.56 of 801. */
-const SYMBOL_VIEWBOX = "0 0 154.56 152";
 
 /**
- * The Midlands Agri & Roofing Store logo (horizontal lockup), from the masters in brand/final/svg.
+ * The Midlands Agri & Roofing Store logo, from the client's own artwork (brand/LOGO.png).
+ * public/brand/ holds transparent versions cut from it: horizontal, stacked and symbol, in green and white.
  *
- * tone="color": green symbol and charcoal name, for light backgrounds.
- * tone="light": one colour in currentColor, for dark backgrounds; uses the reversed symbol with wider furrows.
- * Size it by height with className (e.g. "h-10"); the width follows. The brand guidelines set a 200px minimum
- * width for the full lockup, so symbolOnlyOnSmallPhones swaps to the symbol alone below 360px.
+ * tone="color": green, for light backgrounds. tone="light": white, for dark backgrounds.
+ * Size it by height with className (e.g. "h-10"); the width follows.
+ * symbolOnlyOnSmallPhones swaps to the symbol alone below 360px, where the full logo doesn't fit the header.
  */
+const HORIZONTAL = { width: 1324, height: 270 };
+const SYMBOL = { width: 422, height: 296 };
+
 export function Wordmark({
   className,
   tone = "light",
   symbolOnlyOnSmallPhones = false,
+  priority = false,
 }: {
   className?: string;
   tone?: "color" | "light";
   symbolOnlyOnSmallPhones?: boolean;
+  priority?: boolean;
 }) {
-  const color = tone === "color";
-  const symbol = (
-    <path d={color ? LOGO_SYMBOL : LOGO_SYMBOL_REVERSED} fill={color ? FOREST_GREEN : "currentColor"} />
-  );
+  const shade = tone === "color" ? "green" : "white";
   return (
     <span className={cn("inline-flex leading-none", className)}>
       {symbolOnlyOnSmallPhones && (
-        <svg viewBox={SYMBOL_VIEWBOX} aria-hidden="true" focusable="false" className="block h-full w-auto min-[360px]:hidden">
-          {symbol}
-        </svg>
+        <Image
+          src={`/brand/logo-symbol-${shade}.png`}
+          alt=""
+          {...SYMBOL}
+          priority={priority}
+          sizes="60px"
+          className="block h-full w-auto min-[360px]:hidden"
+        />
       )}
-      <svg
-        viewBox={LOGO_VIEWBOX}
-        aria-hidden="true"
-        focusable="false"
+      <Image
+        src={`/brand/logo-horizontal-${shade}.png`}
+        alt=""
+        {...HORIZONTAL}
+        priority={priority}
+        sizes="(min-width: 640px) 240px, 200px"
         className={cn("block h-full w-auto", symbolOnlyOnSmallPhones && "max-[359px]:hidden")}
-      >
-        {symbol}
-        <path d={LOGO_NAME} fill={color ? CHARCOAL : "currentColor"} />
-      </svg>
+      />
       <span className="sr-only">{site.name}</span>
     </span>
   );

@@ -1,6 +1,6 @@
-# Leinster Cladding & Agri Store: what we need from you before launch
+# Midlands Agri & Roofing Store: what we need from you before launch
 
-The new site is built and working under the name **Leinster Cladding & Agri Store**. Some business details were copied from the current Westmeath Cladding Supplies website as a starting point, and some were never published anywhere. Nothing below has been guessed: where we didn't have a fact, the site either leaves it out or shows a dashed **"To confirm"** label.
+The new site is built and working under the name **Midlands Agri & Roofing Store**. Some business details were copied from the current Westmeath Cladding Supplies website as a starting point, and some were never published anywhere. Nothing below has been guessed: where we didn't have a fact, the site either leaves it out or shows a dashed **"To confirm"** label.
 
 Go through this list with the business. Tick each item, write the answer next to it, and send it back. Every answer goes into one of two files:
 
@@ -13,8 +13,8 @@ Go through this list with the business. Tick each item, write the answer next to
 
 | | Item | Currently on the site | Answer |
 | --- | --- | --- | --- |
-| [x] | Public business name | Leinster Cladding & Agri Store | Confirmed |
-| [ ] | Short form, used on buttons and in WhatsApp greetings ("Hello Leinster Cladding, …"). Is "Leinster Cladding" right? | Leinster Cladding | |
+| [x] | Public business name | Midlands Agri & Roofing Store | Confirmed |
+| [ ] | Short form, used on buttons and in WhatsApp greetings ("Hello Midlands Agri & Roofing, …"). Is "Midlands Agri & Roofing" right? | Midlands Agri & Roofing | |
 | [ ] | Phone number for calls. Still the same under the new name? | 085 761 7871 | |
 | [ ] | WhatsApp number. Is it the same as the phone? Is it a WhatsApp Business account? | 085 761 7871 | |
 | [ ] | Email address for enquiries. Is there a new address for the new name? | info@westmeathcladdingsupplies.ie (old name) | |
@@ -119,7 +119,7 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 | --- | --- | --- |
 | [ ] | **Real photos** | Every photo on the site is a free-licence stand-in from Unsplash. Not one of them shows the business, its yard or its work, and one (roof cladding) has mountains in the background. Most wanted: the yard, sheets being cut, a delivery, finished farm buildings, and close-ups of each profile and colour. Phone photos are fine if they're sharp and well lit. |
 | [ ] | **Permission for photos** | For any photo of a customer's building, confirm that the customer is happy for it to be used. |
-| [ ] | **Logo** | The "LEINSTER" wordmark and the blue box-profile icon are temporary. We did not design a final logo. Send the real logo as SVG (best) or a large PNG if one exists. |
+| [x] | **Logo** | Done: the Field & Roof logo, chosen 12 December 2026, is on the site. Files and guidelines are in `brand/`. Before registering it or printing in volume, get a trademark search, a printer's colour proof and a Pantone match. |
 | [ ] | **Brand colour** | The site uses a deep cobalt blue taken from the old WCS logo. Does the new name come with its own colours (signage, vans, invoices)? If so, tell us. |
 
 ## 6. Decisions only you can make

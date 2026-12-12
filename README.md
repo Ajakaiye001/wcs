@@ -1,6 +1,6 @@
-# Leinster Cladding & Agri Store: website
+# Midlands Agri & Roofing Store: website
 
-The website for Leinster Cladding & Agri Store, a roof cladding and sheeting supplier in Athlone, Co. Westmeath.
+The website for Midlands Agri & Roofing Store, a roof cladding and sheeting supplier in Athlone, Co. Westmeath.
 
 The site was first built under the name Westmeath Cladding Supplies (WCS). Its domain and email address still use that name until the new ones are confirmed, and the repository and some internal identifiers (`container-wcs`, product ids `wcs-001`) keep it too. Those are never shown to visitors.
 
@@ -38,7 +38,7 @@ One basket holds both kinds. There are no customer accounts.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Hero, the four shops, featured products (buy-online items first), why Leinster Cladding, applications, quote CTA |
+| `/` | Hero, the four shops, featured products (buy-online items first), why Midlands Agri & Roofing, applications, quote CTA |
 | `/shop` | The four shops |
 | `/shop/[shop]` | One shop: banner, category chips, instant search, product grid with prices and add buttons |
 | `/shop/[shop]/[category]` | A category inside a shop. Only exists in shops with more than one category (today: Cladding & Roofing, Timber & Purlins) |
@@ -61,13 +61,13 @@ One basket holds both kinds. There are no customer accounts.
 - On phones, a fixed **Call / WhatsApp bar** at the bottom of the screen. The page reserves space for it, so it never covers content.
 - On desktop, a floating WhatsApp button (on the homepage it appears once you scroll past the hero).
 - WhatsApp links use `https://wa.me/<number>?text=<message>`, which opens the WhatsApp app on phones and WhatsApp Web or Desktop on computers.
-- The standard message is: *"Hello Leinster Cladding, I'm interested in [Product Name]. Could you provide more information and pricing?"* The quote request in the basket lists every quote item with its lengths, quantity and colour, plus the customer's name, phone or email and delivery town.
+- The standard message is: *"Hello Midlands Agri & Roofing, I'm interested in [Product Name]. Could you provide more information and pricing?"* The quote request in the basket lists every quote item with its lengths, quantity and colour, plus the customer's name, phone or email and delivery town.
 
 **Catalogue**
 
 - Search matches product names, descriptions, uses, categories and specs. It updates as you type, with no page reload, and the search text stays as you switch category.
 - If a search finds nothing in the current category but finds matches elsewhere, it says so and links to them.
-- If nothing matches at all, an "Ask on WhatsApp" button sends *"Hello Leinster Cladding, do you supply [search]? I couldn't find it on the website."*
+- If nothing matches at all, an "Ask on WhatsApp" button sends *"Hello Midlands Agri & Roofing, do you supply [search]? I couldn't find it on the website."*
 - Category filters are real links (`/shop/cladding-roofing/box-profile-sheeting`), so each category can be shared and indexed.
 
 **Design**
@@ -142,7 +142,7 @@ Set `name` (full name: titles, footer, search data) and `shortName` (button labe
 
 Three things show the name as artwork rather than text, so they need changing by hand:
 
-- the wordmark in [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx);
+- the logo, whose lettering is outlined artwork in [`src/components/brand/logo-paths.ts`](src/components/brand/logo-paths.ts) (it comes from the brand masters in [`brand/`](brand/README.md), so a new name needs new logo artwork);
 - the large faint word at the foot of [`src/components/layout/SiteFooter.tsx`](src/components/layout/SiteFooter.tsx) (its font size is divided by the word's width in ems, so adjust that number for a different word);
 - the sharing image `public/images/og/og-default.jpg`.
 
@@ -281,12 +281,14 @@ Next.js resizes and serves modern formats automatically, so there's no need to m
 
 ### Logo
 
-There is no final logo file yet, so the site uses a **temporary text wordmark** ("LEINSTER" plus "Cladding & / Agri Store") in [`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx). When a logo is supplied, replace the contents of that component with the logo SVG; the header and footer both use it.
+The logo is the **Field & Roof** mark chosen by the client on 12 December 2026. All logo files, the guidelines and the reasoning are in [`brand/`](brand/README.md).
+
+[`src/components/brand/Wordmark.tsx`](src/components/brand/Wordmark.tsx) draws the horizontal lockup inline from the path data in [`logo-paths.ts`](src/components/brand/logo-paths.ts), generated from `brand/final/svg/midlands-horizontal-*.svg`. Use `tone="color"` on light backgrounds (green symbol, charcoal name) and the default `tone="light"` on dark ones (one colour, reversed symbol). Size it by height; per the guidelines keep it at least 200 px wide. The header, mobile menu and footer use it.
 
 ### Icons and the sharing image
 
-- `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`: a **temporary** icon (a white box-profile line on cobalt). Replace these three files with versions of the real logo mark.
-- `public/images/og/og-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. Replace it with a branded version once the logo and real photography exist.
+- `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`: the logo's small-size symbol, copied from `brand/exports/web-icons/`. `icon.svg` switches to off-white in dark-mode browser tabs.
+- `public/images/og/og-default.jpg` (1200 × 630): the image shown when the site is shared on WhatsApp, Facebook, LinkedIn and so on. Product and category pages use their own photo instead. It carries the real logo; regenerate it when real photography replaces the stand-in hero photo.
 
 ---
 
@@ -362,7 +364,7 @@ Checked against the production build (`npm run build` then `npm run start`):
 
 - **Business details are provisional.** See [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md). Gaps are marked on the site with dashed "To confirm" labels; search the code for `<ToConfirm` to find them all.
 - **Some photos are still stand-ins** (hero, about page, older products) and some aren't Irish scenes (the roof-cladding category photo has mountains in the background). Replace them with the business's own photos of their sheets, yard and finished jobs.
-- **Logo and icons are temporary.**
+- **Site colours don't match the logo yet:** the site uses a cobalt accent; the brand palette is forest green, charcoal and off-white (see `brand/guidelines`).
 - **Product range is growing:** 21 published products (14 supplied by the business on 8 December 2026, with its own photos in `public/images/products/`), plus 6 unpublished samples. Open questions on prices and specs are in CLIENT-CHECKLIST.md.
 - **Online payment is off** until a Stripe key is added, and delivery charges are not set.
 - **No form delivery service:** enquiries go through WhatsApp or the customer's email app.
@@ -378,7 +380,7 @@ Photos in `public/images/products/` were supplied by the business. All other pho
 | Used for | Photographer |
 | --- | --- |
 | Homepage hero (dark roof) | Ryunosuke Kikuno |
-| Why Leinster Cladding (hay shed with telehandler) | Viktor Friesen |
+| Why Midlands Agri & Roofing (hay shed with telehandler) | Viktor Friesen |
 | Agricultural buildings (hay shed and tractor) | Andy Carne |
 | Roof cladding (red roof) | Valentin Gerardi |
 | About hero (white barn) | Roger Starnes Sr |

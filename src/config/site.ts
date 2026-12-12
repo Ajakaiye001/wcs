@@ -11,9 +11,9 @@
 
 export const site = {
   /** Full public name: titles, footer, search data. */
-  name: "Leinster Cladding & Agri Store",
+  name: "Midlands Agri & Roofing Store",
   /** Short form where space is tight: button labels, WhatsApp greetings, page-title suffix. */
-  shortName: "Leinster Cladding",
+  shortName: "Midlands Agri & Roofing",
   tagline: "Roof cladding, sheeting and accessories, cut to order in Athlone.",
 
   /**

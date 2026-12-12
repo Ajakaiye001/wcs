@@ -1,0 +1,7 @@
+{
+  "forestGreen": { "hex": "#183C2B", "rgb": [24, 60, 43], "cmykStartingPoint": [60, 0, 28, 76], "role": "primary: symbol, vans, signs, uniforms, buttons" },
+  "charcoal": { "hex": "#252B29", "rgb": [37, 43, 41], "cmykStartingPoint": [14, 0, 5, 83], "role": "name in the full-colour logo, text, sign boards" },
+  "fieldOffWhite": { "hex": "#F4F2EA", "rgb": [244, 242, 234], "cmykStartingPoint": [0, 1, 4, 4], "role": "backgrounds; logo on dark colours" },
+  "mutedFieldGreen": { "hex": "#71866A", "rgb": [113, 134, 106], "cmykStartingPoint": [16, 0, 21, 47], "role": "support only: dividers, patterns, large graphics; not for the logo or small text" },
+  "_note": "CMYK values are straight conversions from screen colour, not print-matched. Ask the printer for a proof and a Pantone match before large runs."
+}

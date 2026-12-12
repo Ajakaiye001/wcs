@@ -1,26 +1,49 @@
 import { cn } from "@/lib/cn";
 import { site } from "@/config/site";
+import { LOGO_NAME, LOGO_SYMBOL, LOGO_SYMBOL_REVERSED, LOGO_VIEWBOX } from "./logo-paths";
+
+const FOREST_GREEN = "#183C2B";
+const CHARCOAL = "#252B29";
+/** The symbol's share of the horizontal lockup: x 0 to 154.56 of 801. */
+const SYMBOL_VIEWBOX = "0 0 154.56 152";
 
 /**
- * TEMPORARY text-based brand treatment. Replace with the approved logo when supplied:
- * drop the SVG into /public/brand/ and swap this component's contents for an <Image>.
+ * The Midlands Agri & Roofing Store logo (horizontal lockup), from the masters in brand/final/svg.
+ *
+ * tone="color": green symbol and charcoal name, for light backgrounds.
+ * tone="light": one colour in currentColor, for dark backgrounds; uses the reversed symbol with wider furrows.
+ * Size it by height with className (e.g. "h-10"); the width follows. The brand guidelines set a 200px minimum
+ * width for the full lockup, so symbolOnlyOnSmallPhones swaps to the symbol alone below 360px.
  */
-export function Wordmark({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function Wordmark({
+  className,
+  tone = "light",
+  symbolOnlyOnSmallPhones = false,
+}: {
+  className?: string;
+  tone?: "color" | "light";
+  symbolOnlyOnSmallPhones?: boolean;
+}) {
+  const color = tone === "color";
+  const symbol = (
+    <path d={color ? LOGO_SYMBOL : LOGO_SYMBOL_REVERSED} fill={color ? FOREST_GREEN : "currentColor"} />
+  );
   return (
-    <span className={cn("inline-flex items-center gap-2.5 leading-none sm:gap-3", className)}>
-      <span
-        aria-hidden="true"
-        className="font-display text-[1.3rem] uppercase tracking-[-0.03em] sm:text-[1.55rem]"
-        style={{ fontVariationSettings: '"wdth" 125', fontWeight: 880 }}
-      >
-        Leinster
-      </span>
-      {!compact && (
-        <span aria-hidden="true" className="flex flex-col gap-[3px] border-l border-current/30 pl-2.5 sm:pl-3">
-          <span className="font-label text-[0.625rem] tracking-[0.16em]">Cladding &amp;</span>
-          <span className="font-label text-[0.625rem] tracking-[0.16em] opacity-70">Agri Store</span>
-        </span>
+    <span className={cn("inline-flex leading-none", className)}>
+      {symbolOnlyOnSmallPhones && (
+        <svg viewBox={SYMBOL_VIEWBOX} aria-hidden="true" focusable="false" className="block h-full w-auto min-[360px]:hidden">
+          {symbol}
+        </svg>
       )}
+      <svg
+        viewBox={LOGO_VIEWBOX}
+        aria-hidden="true"
+        focusable="false"
+        className={cn("block h-full w-auto", symbolOnlyOnSmallPhones && "max-[359px]:hidden")}
+      >
+        {symbol}
+        <path d={LOGO_NAME} fill={color ? CHARCOAL : "currentColor"} />
+      </svg>
       <span className="sr-only">{site.name}</span>
     </span>
   );

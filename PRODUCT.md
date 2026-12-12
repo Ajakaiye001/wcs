@@ -12,7 +12,7 @@ People buying roofing and cladding materials in Ireland, mostly on a phone:
 - Self-builders and homeowners doing garages, garden sheds, outhouses, pergolas and lean-tos.
 - Builders and fabricators ordering by the cut list for commercial and industrial jobs.
 
-Typical moment: standing in a yard or sitting in the van on an overcast day, phone in hand, checking whether Leinster Cladding does the profile they need before ringing. They know roughly what they want (box profile or corrugated, a length, a colour) and want to talk to a person, not fill in a checkout.
+Typical moment: standing in a yard or sitting in the van on an overcast day, phone in hand, checking whether Midlands Agri & Roofing does the profile they need before ringing. They know roughly what they want (box profile or corrugated, a length, a colour) and want to talk to a person, not fill in a checkout.
 
 ## Product Purpose
 

@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 lg:col-span-4">
             <Link href="/" className="-m-2 inline-block p-2" aria-label={`${site.name}: home`}>
-              <Wordmark />
+              <Wordmark className="h-12" />
             </Link>
             <p className="mt-6 max-w-[34ch] text-body-l text-on-ink-muted">
               Cladding and roof sheeting, timber and purlins, LED lighting and agri supplies from {site.location.locality}. Buy smaller items online, or send us a quote list.
@@ -94,14 +94,14 @@ export function SiteFooter() {
         <ProfileLine kind="box" periods={20} className="h-6 w-full text-paper/25" />
         <p
           className="font-display -mt-[0.06em] select-none text-center uppercase leading-[0.78] text-paper/[0.06]"
-          // Sized so the word spans the container exactly: "LEINSTER" renders about 6.35em wide at this width axis and tracking.
+          // Sized so the word spans the container exactly: "MIDLANDS" renders about 6.81em wide at this width axis and tracking.
           style={{
-            fontSize: "calc((min(100vw, 90rem) - 2 * var(--gutter)) / 6.38)",
+            fontSize: "calc((min(100vw, 90rem) - 2 * var(--gutter)) / 6.84)",
             fontVariationSettings: '"wdth" 125',
             fontWeight: 900,
           }}
         >
-          Leinster
+          Midlands
         </p>
       </div>
 

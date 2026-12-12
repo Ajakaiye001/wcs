@@ -1,4 +1,4 @@
-# Design system: Leinster Cladding & Agri Store
+# Design system: Midlands Agri & Roofing Store
 
 ## Visual theme
 

@@ -157,13 +157,14 @@ contact: {
   phoneDisplay: "085 761 7871",        // how the number is shown to people
   phoneInternational: "+353 85 761 7871",
   phoneE164: "+353857617871",          // used in tel: links: + then digits, no spaces
-  whatsappNumber: "353857617871",      // digits only, country code first, no + and no leading 0
+  whatsappNumber: "353851176774",      // digits only, country code first, no + and no leading 0
+  whatsappDisplay: "085 117 6774",     // how the WhatsApp number is shown
   email: "info@westmeathcladdingsupplies.ie",
   confirmed: false,                     // set to true once the business confirms
 },
 ```
 
-**WhatsApp number format:** take the mobile number, drop the leading `0` and put `353` in front. `085 761 7871` becomes `353857617871`. If the business uses a separate WhatsApp Business number, put that here; it can differ from the phone number.
+**WhatsApp number format:** take the mobile number, drop the leading `0` and put `353` in front. `085 117 6774` becomes `353851176774`. The business uses a separate WhatsApp number from the phone number for calls, so change `whatsappNumber` and `whatsappDisplay` together.
 
 In the same file:
 

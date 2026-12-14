@@ -67,7 +67,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="tabular text-lg font-semibold hover:text-forest-bright"
                 >
-                  {site.contact.phoneDisplay}
+                  {site.contact.whatsappDisplay}
                 </a>
               </p>
               <p>

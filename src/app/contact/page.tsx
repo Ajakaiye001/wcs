@@ -72,9 +72,9 @@ export default function ContactPage() {
                   external
                   icon={<WhatsAppIcon className="size-[1.1rem]" />}
                   label="WhatsApp"
-                  value={contact.phoneDisplay}
+                  value={contact.whatsappDisplay}
                   note="Send photos, drawings or a cut list"
-                  ariaLabel={`WhatsApp ${site.shortName} on ${contact.phoneDisplay} (opens WhatsApp)`}
+                  ariaLabel={`WhatsApp ${site.shortName} on ${contact.whatsappDisplay} (opens WhatsApp)`}
                 />
                 <Channel
                   href={mailtoHref("Enquiry from the website")}

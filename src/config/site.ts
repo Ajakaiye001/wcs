@@ -34,7 +34,9 @@ export const site = {
      * WhatsApp number in international format, digits only, no "+" or leading zero.
      * Used to build https://wa.me/<number>?text=<message>
      */
-    whatsappNumber: "353857617871",
+    whatsappNumber: "353851176774",
+    /** How the WhatsApp number is shown to people. Separate from the phone number for calls. */
+    whatsappDisplay: "085 117 6774",
     /** CONFIRM: still the old Westmeath Cladding Supplies address. Replace if the new name has its own. */
     email: "info@westmeathcladdingsupplies.ie",
     confirmed: false,

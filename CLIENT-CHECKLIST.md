@@ -16,7 +16,7 @@ Go through this list with the business. Tick each item, write the answer next to
 | [x] | Public business name | Midlands Agri & Roofing Store | Confirmed |
 | [ ] | Short form, used on buttons and in WhatsApp greetings ("Hello Midlands Agri & Roofing, …"). Is "Midlands Agri & Roofing" right? | Midlands Agri & Roofing | |
 | [ ] | Phone number for calls. Still the same under the new name? | 085 761 7871 | |
-| [ ] | WhatsApp number. Is it the same as the phone? Is it a WhatsApp Business account? | 085 761 7871 | |
+| [x] | WhatsApp number. Separate from the phone number for calls. Is it a WhatsApp Business account? | 085 117 6774 | Supplied 14 Dec 2026 |
 | [ ] | Email address for enquiries. Is there a new address for the new name? | info@westmeathcladdingsupplies.ie (old name) | |
 | [ ] | Website address (domain) the site will run on. Has a domain been registered for the new name? | westmeathcladdingsupplies.ie (old name) | |
 | [ ] | Does anything about the old name need to stay, such as "formerly Westmeath Cladding Supplies" so existing customers recognise you? | Old name not shown | |

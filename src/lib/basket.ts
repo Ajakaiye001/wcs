@@ -4,8 +4,7 @@ import { useSyncExternalStore } from "react";
 
 /**
  * The basket, kept in this browser only (localStorage). It holds two kinds of line:
- * - "buy" lines, paid for online through Stripe. The price here is for display only:
- *   the checkout route recalculates every price from the catalogue on the server.
+ * - "buy" lines, at a fixed price. The customer calls to place and pay for the order.
  * - "quote" lines, sent to the business as a quote request.
  */
 export type BasketLine = {

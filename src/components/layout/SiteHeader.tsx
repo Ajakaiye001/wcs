@@ -230,7 +230,12 @@ export function SiteHeader() {
               ))}
             </ul>
 
-            <BasketButton onNavigate={closeMenu} className="mt-6 -ml-2 text-paper" />
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <BasketButton onNavigate={closeMenu} className="-ml-2 text-paper" />
+              <Link href="/quote" onClick={closeMenu} className={buttonClasses("outline-light", "md")}>
+                Get a quote
+              </Link>
+            </div>
           </nav>
 
           <div className="container-wcs shrink-0 pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">

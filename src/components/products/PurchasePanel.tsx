@@ -55,15 +55,15 @@ function QuantityStepper({ id, value, onChange }: { id: string; value: number; o
   );
 }
 
-function Added({ label }: { label: string }) {
+function Added({ label, href = "/basket", linkLabel = "View basket" }: { label: string; href?: string; linkLabel?: string }) {
   return (
     <p role="status" className="flex flex-wrap items-center justify-between gap-3 border border-forest/30 bg-forest-wash px-4 py-3 text-small">
       <span className="flex items-center gap-2 font-medium text-ink">
         <Check aria-hidden="true" className="size-4 text-forest" strokeWidth={2.5} />
         {label}
       </span>
-      <Link href="/basket" className="font-semibold text-forest underline underline-offset-4">
-        View basket
+      <Link href={href} className="font-semibold text-forest underline underline-offset-4">
+        {linkLabel}
       </Link>
     </p>
   );
@@ -112,7 +112,7 @@ function BuyPanel({ product }: { product: PurchaseProduct }) {
         Incl. VAT.{" "}
         {site.shop.deliveryFlatRate !== null
           ? `Delivery ${formatPrice(site.shop.deliveryFlatRate)} per order.`
-          : "Delivery arranged after you order."}
+          : "Delivery arranged when you call."}
         {product.inStock === true && <span className="ml-2 font-semibold text-ink">In stock</span>}
         {outOfStock && <span className="ml-2 font-semibold text-danger">Out of stock</span>}
       </p>
@@ -171,7 +171,7 @@ function BuyPanel({ product }: { product: PurchaseProduct }) {
       </div>
 
       <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-4 text-small text-muted">
-        Secure card payment at checkout.
+        Nothing to pay online. Call us to pay when your basket is ready.
         <a
           href={whatsappHref(productEnquiryMessage({ productName: product.name }))}
           target="_blank"
@@ -202,7 +202,7 @@ function QuotePanel({ product }: { product: PurchaseProduct }) {
 
   const add = () => {
     addToBasket({ productId: product.id, mode: "quote", name: product.name, href: product.href, image: product.image, details, quantity });
-    setAdded(`${product.name} added to your quote request`);
+    setAdded(`${product.name} added to your quote`);
     setSize("");
     setColour("");
     setQty(1);
@@ -270,7 +270,7 @@ function QuotePanel({ product }: { product: PurchaseProduct }) {
           <Plus aria-hidden="true" className="size-[1.1rem]" strokeWidth={2.25} />
           Add to quote
         </button>
-        <div aria-live="polite">{added && <Added label={added} />}</div>
+        <div aria-live="polite">{added && <Added label={added} href="/quote" linkLabel="Go to quote form" />}</div>
         <div className="grid gap-3 xs:grid-cols-2">
           <a
             href={whatsappHref(message)}

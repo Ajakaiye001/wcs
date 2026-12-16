@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[shop]/[slug
     const path = `/shop/${shop}/${category.slug}`;
     return {
       title: [category.name, titleSuffix[category.slug]].filter(Boolean).join(", "),
-      description: `${category.intro} Order online or request a quote from ${site.shortName}, Athlone.`,
+      description: `${category.intro} Order by phone or request a quote from ${site.shortName}, Athlone.`,
       alternates: { canonical: path },
       openGraph: {
         ...ogBase,
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[shop]/[slug
   const fits = `${withCategory} | ${site.shortName}`.length <= 60;
   const priceText =
     product.sale.mode === "buy"
-      ? `${allPrices(product.sale).length > 1 ? "From " : ""}${formatPrice(fromPrice(product.sale))} ${product.sale.unit} incl. VAT. Buy online`
+      ? `${allPrices(product.sale).length > 1 ? "From " : ""}${formatPrice(fromPrice(product.sale))} ${product.sale.unit} incl. VAT. Call to order`
       : "Request a quote online, by phone or WhatsApp";
   return {
     title: fits ? withCategory : product.name,
@@ -145,12 +145,12 @@ function ProductDetail({ product }: { product: Product }) {
   const steps = isBuy
     ? [
         { title: "Add to basket", body: "Choose the quantity and any options, then add it to your basket." },
-        { title: "Pay securely", body: "Check out with your card on Stripe's secure payment page. You get an emailed receipt." },
-        { title: "Delivery or collection", body: "We contact you to arrange delivery or collection of your order." },
+        { title: "Call to pay", body: `Ring ${site.contact.phoneDisplay} with your basket in front of you. We take the order and payment on the phone.` },
+        { title: "Delivery or collection", body: "We agree delivery or collection with you on the call." },
       ]
     : [
         { title: "Add to your quote", body: "Add the product with your lengths and quantities. A rough cut list is fine." },
-        { title: "Send the request", body: "Send your quote list from the basket by WhatsApp or email, or just call us." },
+        { title: "Send the request", body: "Fill in the quote form. It opens in WhatsApp with everything written out, ready for you to send." },
         {
           title: delivery ? "We price and deliver" : "We price it for you",
           body: delivery
@@ -368,7 +368,7 @@ function ProductDetail({ product }: { product: Product }) {
         <div className="container-wcs">
           <Eyebrow index="03">Ordering</Eyebrow>
           <h2 id="how-title" className="font-display mt-6 text-display-m">
-            {isBuy ? "How buying online works" : "How quotes work"}
+            {isBuy ? "How ordering works" : "How quotes work"}
           </h2>
           <ol className="mt-12 grid gap-x-8 border-t border-ink md:grid-cols-3">
             {steps.map((s, i) => (

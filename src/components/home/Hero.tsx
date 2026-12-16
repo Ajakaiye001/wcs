@@ -15,7 +15,7 @@ export function Hero() {
   const img = images.heroRoof;
   const { claims } = site;
   const trust = [
-    "Buy online or request a quote",
+    "Order by phone or request a quote",
     claims.cutToOrder.show && "Sheeting cut to order",
     `Based in ${site.location.locality}, ${site.location.countyDisplay}`,
     claims.nationwideDelivery.show && "Delivery nationwide",
@@ -72,7 +72,7 @@ export function Hero() {
               style={{ "--d": "520ms" } as CSSProperties}
             >
               Roof sheeting and flashings, timber and galvanised purlins, LED industrial lighting and agri supplies.
-              Buy smaller items online, or send us your list for a quote.
+              See prices and call to order, or send us your list for a quote.
             </p>
             <div
               className="fade-up flex flex-col gap-3 xs:flex-row lg:col-span-7 lg:justify-end"
@@ -81,7 +81,7 @@ export function Hero() {
               <ButtonLink href="/shop" variant="light" size="lg" arrow>
                 Shop now
               </ButtonLink>
-              <ButtonLink href="/contact" variant="outline-light" size="lg">
+              <ButtonLink href="/quote" variant="outline-light" size="lg">
                 Get a quote
               </ButtonLink>
             </div>

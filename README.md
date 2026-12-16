@@ -6,8 +6,8 @@ The site was first built under the name Westmeath Cladding Supplies (WCS). Its d
 
 It is a shop first. The range is split into **four shops** (Cladding & Roofing, Timber & Purlins, LED Lighting, Agri Store), and every product is sold one of two ways:
 
-- **Buy online:** smaller, fixed-price items go in the basket and are paid by card through **Stripe Checkout**.
-- **Request a quote:** sheeting, made-to-order and bulk items go on a quote list. The customer sends the list on WhatsApp or by email and the business replies with a price.
+- **Order by phone:** fixed-price items go in the basket, which shows the total. The customer calls to place the order and pay. **Nothing is paid on the website.**
+- **Request a quote:** the customer fills in the form at `/quote` and it opens in WhatsApp with their answers written out. They press send, and the business replies with a price.
 
 One basket holds both kinds. There are no customer accounts.
 
@@ -21,7 +21,7 @@ One basket holds both kinds. There are no customer accounts.
 2. [Running the site](#running-the-site)
 3. [Changing the phone number, WhatsApp number or email](#changing-the-phone-number-whatsapp-number-or-email)
 4. [Updating products](#updating-products)
-5. [Online payments (Stripe)](#online-payments-stripe)
+5. [Orders and quotes](#orders-and-quotes)
 6. [Replacing photos, the logo and icons](#replacing-photos-the-logo-and-icons)
 7. [The enquiry form](#the-enquiry-form)
 8. [SEO](#seo)
@@ -38,14 +38,13 @@ One basket holds both kinds. There are no customer accounts.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Hero, the four shops, featured products (buy-online items first), why Midlands Agri & Roofing, applications, quote CTA |
+| `/` | Hero, the four shops, featured products (fixed-price items first), why Midlands Agri & Roofing, applications, quote CTA |
 | `/shop` | The four shops |
 | `/shop/[shop]` | One shop: banner, category chips, instant search, product grid with prices and add buttons |
 | `/shop/[shop]/[category]` | A category inside a shop. Only exists in shops with more than one category (today: Cladding & Roofing, Timber & Purlins) |
 | `/shop/[shop]/[product]` | Product detail: photo, description, specification, then either price + "Add to basket" or "Add to quote" |
-| `/basket` | The basket: pay-online section (Stripe) and quote-request section (WhatsApp or email). `noindex` |
-| `/checkout/success` | Shown after Stripe. Checks the payment with Stripe before saying it is paid |
-| `/api/checkout` | Creates the Stripe Checkout session (server only) |
+| `/basket` | Fixed-price items with a total and a **Call to pay** button, and quote items with a link to the quote form. `noindex` |
+| `/quote` | Quote form: products, sizes, quantities and contact details, sent as a WhatsApp message |
 | `/about` | Who the business is, the trade, who they supply, where they are |
 | `/contact` | Phone, WhatsApp, email, location, opening hours, enquiry form |
 | `/sitemap.xml`, `/robots.txt` | Generated from the shop and product data |
@@ -55,13 +54,13 @@ One basket holds both kinds. There are no customer accounts.
 
 - **Basket** in the header with a live item count. It is stored in the browser (localStorage), survives reloads and stays in step across tabs.
 - Product cards show the price ("€30.00 per 16ft length · incl. VAT") or "Price on quote", with a one-click **Add to basket** / **Add to quote** button. Buy items with options (e.g. sizes at different prices) link to the product page to choose.
-- If online payment is not switched on yet (no Stripe key), "Checkout securely" falls back to **Send order on WhatsApp** with the basket written out, plus a call button.
+- The basket also offers **WhatsApp us the list first**, so the business has the order in front of them when the customer rings.
 - Old `/products/...` URLs redirect permanently (308) to their new `/shop/...` address.
 - Call and WhatsApp buttons in the header, on every product page and in the footer.
 - On phones, a fixed **Call / WhatsApp bar** at the bottom of the screen. The page reserves space for it, so it never covers content.
 - On desktop, a floating WhatsApp button (on the homepage it appears once you scroll past the hero).
 - WhatsApp links use `https://wa.me/<number>?text=<message>`, which opens the WhatsApp app on phones and WhatsApp Web or Desktop on computers.
-- The standard message is: *"Hello Midlands Agri & Roofing, I'm interested in [Product Name]. Could you provide more information and pricing?"* The quote request in the basket lists every quote item with its lengths, quantity and colour, plus the customer's name, phone or email and delivery town.
+- The standard message is: *"Hello Midlands Agri & Roofing, I'm interested in [Product Name]. Could you provide more information and pricing?"* The quote form's message lists every quote item with its lengths, quantity and colour, plus the customer's name, phone or email and delivery town.
 
 **Catalogue**
 
@@ -111,7 +110,6 @@ Built with Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeS
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The live domain. Used for canonical URLs, the sitemap and social previews. Defaults to the old `https://westmeathcladdingsupplies.ie` until the domain for the new name is confirmed, so **set this when deploying**. |
-| `STRIPE_SECRET_KEY` | Turns on online card payment. Use a **test** key (`sk_test_...`) until launch. See [Online payments](#online-payments-stripe). **Server only: never prefix it with `NEXT_PUBLIC_` and never commit it.** |
 | `NEXT_PUBLIC_SHOW_DRAFT_PRODUCTS` | Set to `true` to show the unpublished sample products while reviewing the catalogue with the business. **Never set this in production.** |
 
 ### Project structure
@@ -126,8 +124,7 @@ src/
   lib/catalogue.ts      ← lookups, prices, URLs
   lib/basket.ts         ← the basket (browser storage)
   lib/contact.ts        ← builds tel:, mailto: and WhatsApp links and messages
-  app/                  ← pages (home, shop, basket, checkout, about, contact, 404, sitemap, robots)
-  app/api/checkout/     ← creates the Stripe payment page
+  app/                  ← pages (home, shop, basket, quote, about, contact, 404, sitemap, robots)
   components/           ← UI, grouped by area (home, products, basket, contact, layout, ui)
 public/images/photos/   ← stand-in photos (Unsplash)
 public/images/products/ ← product photos supplied by the business
@@ -201,7 +198,7 @@ Products are in [`src/data/products.ts`](src/data/products.ts). Each product is 
   availableColours: [],                  // e.g. ["Juniper green", "Anthracite"], once confirmed
   colourNote: "Wide range of colours. Ask us for the current colour chart.",
   sale: { mode: "quote" },               // or { mode: "buy", price: 30, unit: "per 16ft length" }
-  inStock: true,                         // optional; false shows "Out of stock" and blocks checkout
+  inStock: true,                         // optional; false shows "Out of stock" and blocks adding to the basket
   orderHint: { sizeLabel: "Lengths needed", sizePlaceholder: "e.g. 6 × 12ft", showColour: true },
   featured: true,                        // the first four featured products show on the homepage
   published: true,                       // false hides it everywhere (and from the sitemap)
@@ -231,7 +228,7 @@ sale: { mode: "quote" }
 sale: { mode: "quote", guidePrice: { from: 12, unit: "per metre" } }
 ```
 
-Only enter prices the business has supplied. Never an estimate. The checkout always reads prices from this file on the server, so a price change takes effect on the next deploy and a customer cannot change what they pay.
+Only enter prices the business has supplied. Never an estimate. A price change takes effect on the next deploy. Baskets saved before then keep the old price, so confirm the total on the call.
 
 **Specs:** only enter values the business has supplied. Every product page notes that customers should confirm sizes, gauge and finish when ordering.
 
@@ -241,30 +238,13 @@ Only enter prices the business has supplied. Never an estimate. The checkout alw
 
 ---
 
-## Online payments (Stripe)
+## Orders and quotes
 
-Online payment uses **Stripe Checkout**: the customer is sent to a Stripe-hosted payment page, so card details never touch this website. There is no Stripe package to install; the site calls Stripe's API directly.
+**Priced items:** the basket lists them with a total, and the customer calls the phone number to pay. The site takes no payment and stores no orders. If `site.shop.deliveryFlatRate` in `site.ts` is set (e.g. `25`), it is added to the total; while it is `null`, the basket says delivery is arranged on the call.
 
-**Until a key is set, nothing is charged:** "Checkout securely" says online payment isn't switched on yet and offers WhatsApp or a call instead.
+**Quotes:** the form at `/quote` ([`QuoteForm.tsx`](src/components/quote/QuoteForm.tsx)) lists anything already added with "Add to quote", and lets the customer add more items. It needs a name, a phone number, and at least one item or a note about the job. **Send quote on WhatsApp** opens a chat with the business's WhatsApp number and the answers written out.
 
-**To switch it on (test mode first):**
-
-1. The business creates a Stripe account at stripe.com (this needs their details and bank account; we have not created one).
-2. In the Stripe dashboard, turn on **Test mode**, go to Developers → API keys, and copy the **secret key** (`sk_test_...`).
-3. Put it in `.env.local` as `STRIPE_SECRET_KEY=sk_test_...` and restart the site.
-4. Pay with Stripe's test card `4242 4242 4242 4242`, any future expiry date and any CVC. You should land on `/checkout/success` with "Your order is paid", and the payment appears in the Stripe dashboard under Test mode.
-5. When the business is ready to take real payments, set the **live** key (`sk_live_...`) in the hosting provider's environment variables (Vercel → Settings → Environment Variables). Live keys are refused outside a production build, so a developer cannot take a real payment by accident.
-
-**What the checkout does:**
-
-- Rebuilds every line from `products.ts` on the server (unknown, quote-only or out-of-stock items are rejected and the customer is asked to check the basket).
-- Collects billing address, delivery address (Ireland) and phone number.
-- Delivery: if `site.shop.deliveryFlatRate` in `site.ts` is set (e.g. `25`), that charge is added at checkout. While it is `null`, Stripe shows "We will contact you to arrange delivery or collection." **Confirm delivery charges with the business before setting this.**
-- The success page asks Stripe whether the session was actually paid before saying so, then empties the paid part of the basket. Quote items stay.
-
-**Orders and receipts:** paid orders appear in the Stripe dashboard (Payments). Turn on **email receipts to customers** and **email notifications for successful payments** in Stripe's settings, so the business hears about each order. The website stores nothing itself.
-
-**Before taking live payments** the business should have terms of sale, a returns/refund policy and a privacy notice on the site. Those are their documents to write; we have not invented any.
+**The customer has to press send in WhatsApp.** A website can't send a WhatsApp message on someone's behalf without the paid WhatsApp Business Platform.
 
 ---
 
@@ -316,7 +296,7 @@ Nothing typed into the form is stored or sent anywhere by the website.
 - Unique titles and descriptions on every page, canonical URLs, Open Graph and Twitter cards.
 - `LocalBusiness` (HomeAndConstructionBusiness) structured data on every page, built from `site.ts`. Opening hours, street address and exact coordinates are added automatically once they're filled in.
 - Breadcrumb structured data on shop, category, product, about and contact pages.
-- `Product` structured data on every product page. Buy-online products include an `Offer` with the price in EUR, so they can show a price in Google results; quote products carry no price.
+- `Product` structured data on every product page. Fixed-price products include an `Offer` with the price in EUR, so they can show a price in Google results; quote products carry no price.
 - `ItemList` structured data on shop and category pages.
 - Each shop has its own written search title and description (`src/data/shops.ts`).
 - `sitemap.xml` lists the shops, categories and published products only. `robots.txt` points to it.
@@ -329,11 +309,11 @@ After launch: add the site to Google Search Console and submit `https://<domain>
 
 ## Deploying
 
-The pages are static apart from on-demand image resizing, the checkout API and the payment-confirmation page, so it runs on any Node host. The simplest option is **Vercel**:
+The pages are static apart from on-demand image resizing, so it runs on any Node host. The simplest option is **Vercel**:
 
 1. Push the repository to GitHub (or GitLab or Bitbucket).
 2. Import it at vercel.com. The framework is detected automatically.
-3. Set `NEXT_PUBLIC_SITE_URL` to the live domain, and `STRIPE_SECRET_KEY` when payments are approved.
+3. Set `NEXT_PUBLIC_SITE_URL` to the live domain.
 4. Point the domain's DNS at Vercel and add the domain in the project settings.
 
 Any host that runs `npm run build` and `npm run start` (Node 20+) also works.
@@ -357,9 +337,9 @@ Checked against the production build (`npm run build` then `npm run start`):
 - **Metadata:** titles, canonicals, Open Graph images, sitemap, robots, icons and 404 status codes.
 - **Performance** (lab, throttled "slow 4G" plus 4× CPU on a phone profile): LCP about 1.6 to 2.1s, CLS at most 0.03, about 370 to 560 KB per page.
 
-**Shop (December 2026 restructure):** production build of 40 routes, ESLint and TypeScript clean. Old URLs return 308 to the right new pages. Checkout API: empty basket 400, quote-only item 409, valid basket 503 "not switched on" (no key). Product page shows €30.00 with a matching `Offer` in its structured data. Add 3 to basket gives "Basket, 3 items" and a €90.00 total. The WhatsApp order fallback and the quote request (errors on empty submit, correct message) work, and the basket survives a reload. No horizontal scrolling at 360, 390 and 1440px.
+**Shop (December 2026 restructure):** production build of 40 routes, ESLint and TypeScript clean. Old URLs return 308 to the right new pages. Product page shows €30.00 with a matching `Offer` in its structured data. Add 3 to basket gives "Basket, 3 items" and a €90.00 total. The basket survives a reload. No horizontal scrolling at 360, 390 and 1440px.
 
-**Not tested:** a real Stripe payment (needs the business's test key), real phones (the WhatsApp and `tel:` hand-offs were checked as links, not on a handset), screen readers other than through the accessibility tree, and Safari/Firefox (testing was in Chromium).
+**Not tested:** real phones (the WhatsApp and `tel:` hand-offs were checked as links, not on a handset), screen readers other than through the accessibility tree, and Safari/Firefox (testing was in Chromium).
 
 ---
 
@@ -368,7 +348,7 @@ Checked against the production build (`npm run build` then `npm run start`):
 - **Business details are provisional.** See [CLIENT-CHECKLIST.md](CLIENT-CHECKLIST.md). Gaps are marked on the site with dashed "To confirm" labels; search the code for `<ToConfirm` to find them all.
 - **Some photos are still stand-ins** (hero, about page, older products) and some aren't Irish scenes (the roof-cladding category photo has mountains in the background). Replace them with the business's own photos of their sheets, yard and finished jobs.
 - **Product range is growing:** 21 published products (14 supplied by the business on 8 December 2026, with its own photos in `public/images/products/`), plus 6 unpublished samples. Open questions on prices and specs are in CLIENT-CHECKLIST.md.
-- **Online payment is off** until a Stripe key is added, and delivery charges are not set.
+- **No online payment, by the client's choice (December 2026).** Orders are paid for on the phone. The earlier Stripe checkout is in the git history (before commit "Replace Stripe"). Delivery charges are not set.
 - **No form delivery service:** enquiries go through WhatsApp or the customer's email app.
 - **No map embed:** deliberately left out until the exact yard location is confirmed.
 - Test on real iPhone and Android devices before launch, especially the WhatsApp hand-off.

@@ -54,7 +54,7 @@ If a claim turns out to be wrong, switching it off in `site.ts` removes it from 
 We also need to know:
 
 - [ ] Is polycarbonate sheeting cut to length too, or sold in set lengths only?
-- [ ] Are there delivery charges or a minimum order? (The site says nothing about cost. We won't add anything you don't give us.) For online orders: is there one flat delivery charge we can add at checkout, or should delivery be arranged after each order (what the site does now)?
+- [ ] Are there delivery charges or a minimum order? (The site says nothing about cost. We won't add anything you don't give us.) Is there one flat delivery charge we can add to the basket total, or should delivery be arranged on the call (what the site does now)?
 - [ ] Roughly how long does a typical order take, for collection and for delivery?
 
 ## 4. Products
@@ -107,10 +107,10 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 
 - [ ] **Full product list.** Anything you sell that isn't above? The site is set up for up to 30 products.
 - [ ] **More LED and agri products.** Send them the same way: name, sizes, price incl. VAT (or "quote"), and a photo.
-- [ ] **Buy online or quote?** For every product, tell us whether customers can pay for it online at a fixed price, or whether it should be a quote request. Sheeting cut to length is set to quote.
+- [ ] **Fixed price or quote?** For every product, tell us whether it has a fixed price (customer calls to pay) or should be a quote request. Sheeting cut to length is set to quote.
 - [ ] **Colour chart.** Names of the colours you stock, or a photo of the chart.
 - [ ] **Prices.** Every fixed price must include VAT and come from you, product by product. Quote items can optionally show a guide price ("From €X") if you give us one.
-- [ ] **Stock.** Is anything regularly out of stock? A product can be marked out of stock, which stops it being bought online.
+- [ ] **Stock.** Is anything regularly out of stock? A product can be marked out of stock, which stops it being added to the basket.
 - [ ] **Featured products.** Which four should be on the homepage? Currently: corrugated sheeting, box profile sheeting, galvanised purlins and LED high bay lights.
 
 ## 5. Photos, logo and branding
@@ -124,16 +124,15 @@ For each one, answer **yes, with details** (and it goes live) or **no** (and we 
 
 ## 6. Decisions only you can make
 
-- [ ] **Online payments (Stripe).** Card payments go through Stripe. You need to open a Stripe account yourself (it asks for business and bank details), then send us the **test** secret key first so we can run a test order. The live key goes straight into the hosting settings, not into email or chat. Until then, the checkout offers WhatsApp or a call instead.
-- [ ] **Who gets the order emails?** Stripe can email you every paid order and send customers a receipt. Tell us which address should receive them.
-- [ ] **Terms of sale, returns and refunds.** Needed before taking real payments. Please send your own wording (or your solicitor's); we will not write legal terms for you.
-- [ ] **Collection or delivery for online orders.** What should happen after someone pays: do you phone them to arrange delivery or collection? (That's what the checkout tells them now.)
+- [x] **Payment.** Decided December 2026: no online payment. Prices stay on the site and customers call to pay.
+- [ ] **Terms of sale, returns and refunds.** Phone orders are distance sales too, so check with your solicitor what you need to tell customers. Send us your wording and we will put it on the site; we will not write legal terms for you.
+- [ ] **Collection or delivery.** The site says delivery or collection is agreed on the call. Is that right?
 
-- [ ] **Enquiry form delivery.** At the moment the form opens WhatsApp (or the customer's email app) with their message already written. The customer presses send themselves, so nothing is stored on the website and no service costs money. If you'd prefer form submissions to arrive by email automatically, that needs a paid form or email service. We won't set that up without your approval.
+- [x] **Quote form.** Customers fill in the form and it opens in WhatsApp with their answers written out. They press send themselves. Fully automatic sending would need the paid WhatsApp Business Platform.
 - [ ] **Analytics.** The site has no tracking, no cookies and no cookie banner. If you want visitor numbers, we recommend a cookie-free analytics tool, which usually avoids the need for a banner. Google Analytics sets cookies, so it would need a consent banner. Your call.
 - [ ] **Google Business Profile.** Make sure the name, phone, address and hours on Google match what you confirm above, so customers see the same details wherever they look.
 - [ ] **Hosting and domain.** Who owns the domain today, and who will look after the hosting? Nothing has been deployed or bought.
-- [ ] **Privacy notice.** Required once online payments are on, because Stripe collects customers' names, addresses and phone numbers for you. Please supply one.
+- [ ] **Privacy notice.** Customers send you their name and phone number through the forms, so you should have one. Please supply it.
 
 ---
 

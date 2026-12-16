@@ -11,7 +11,7 @@ export function joinChoices(values: string[]): string | undefined {
 
 /**
  * Price of one unit for a "buy" product and its selected options, or null when the
- * selection is not valid (missing, extra or unknown values). Used by the checkout.
+ * selection is not valid (missing, extra or unknown values).
  */
 export function unitPrice(sale: Extract<Sale, { mode: "buy" }>, choice?: string): number | null {
   const groups = sale.options ?? [];

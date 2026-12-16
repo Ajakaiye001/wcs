@@ -86,7 +86,7 @@ export type SaleOptionGroup = { label: string; choices: SaleChoice[] };
  * How a product is sold. Prices are in euro INCLUDING VAT, e.g. 12.5 = €12.50.
  * Never invent a price: a product without a supplied price must be "quote".
  *
- * - "buy":   small items paid for online (basket, then Stripe card checkout).
+ * - "buy":   fixed-price items. The customer adds them to the basket, then calls to pay.
  * - "quote": large or made-to-order items. Added to a quote request; the business replies with a price.
  */
 export type Sale =

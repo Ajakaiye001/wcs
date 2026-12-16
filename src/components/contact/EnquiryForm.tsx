@@ -286,7 +286,8 @@ type ControlProps = {
   required?: boolean;
 };
 
-function Field({
+/** Labelled form control with hint and error text. Shared with the quote form. */
+export function Field({
   id,
   label,
   hint,

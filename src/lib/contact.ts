@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { formatPrice } from "./format";
 
 /** tel: link built from the central phone number. */
 export const telHref = `tel:${site.contact.phoneE164}`;
@@ -77,17 +78,19 @@ export function formEnquiryMessage(f: EnquiryFields) {
   return lines.join("\n");
 }
 
-type MessageLine = { name: string; quantity: number; choice?: string; details?: string };
+type MessageLine = { name: string; quantity: number | string; choice?: string; details?: string; unitPrice?: number };
 
 function describe(l: MessageLine) {
-  return `- ${l.quantity} × ${l.name}${l.choice ? ` (${l.choice})` : ""}${l.details ? `. ${l.details}` : ""}`;
+  const quantity = String(l.quantity).trim();
+  return `- ${quantity ? `${quantity} × ` : ""}${l.name}${l.choice ? ` (${l.choice})` : ""}${l.details ? `. ${l.details}` : ""}`;
 }
 
 export type QuoteContact = { name: string; phone: string; email: string; location: string; notes: string };
 
-/** The basket's quote request, laid out for WhatsApp or email. */
+/** The quote form's request, laid out so it reads well in WhatsApp or an email. */
 export function quoteRequestMessage(lines: MessageLine[], c: QuoteContact) {
-  const out = [`Hello ${site.shortName}, could you price the following for me?`, "", ...lines.map(describe), ""];
+  const out = [`Hello ${site.shortName}, I'd like a quote please.`, ""];
+  if (lines.length) out.push("Items:", ...lines.map(describe), "");
   out.push(`Name: ${c.name.trim()}`);
   if (c.phone.trim()) out.push(`Phone: ${c.phone.trim()}`);
   if (c.email.trim()) out.push(`Email: ${c.email.trim()}`);
@@ -97,7 +100,16 @@ export function quoteRequestMessage(lines: MessageLine[], c: QuoteContact) {
   return out.join("\n");
 }
 
-/** Used when online payment is unavailable: the buy lines as an order message instead. */
+/** The basket's priced items, so the business has the list in front of them when the customer calls to pay. */
 export function basketOrderMessage(lines: MessageLine[]) {
-  return [`Hello ${site.shortName}, I'd like to order:`, "", ...lines.map(describe), "", "Could you confirm the total and how to pay?"].join("\n");
+  const total = lines.reduce((n, l) => n + (l.unitPrice ?? 0) * Number(l.quantity), 0);
+  return [
+    `Hello ${site.shortName}, I'd like to order:`,
+    "",
+    ...lines.map((l) => `${describe(l)}${l.unitPrice !== undefined ? `: ${formatPrice(l.unitPrice * Number(l.quantity))}` : ""}`),
+    "",
+    `Total: ${formatPrice(total)} incl. VAT, before delivery`,
+    "",
+    "I'll call you to pay.",
+  ].join("\n");
 }

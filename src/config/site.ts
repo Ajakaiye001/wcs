@@ -82,17 +82,12 @@ export const site = {
   enquiryMode: "whatsapp",
 
   /**
-   * Online shop settings. Card payments go through Stripe when STRIPE_SECRET_KEY is set
-   * (see README "Online payments"). All prices in products.ts are euro INCLUDING VAT.
+   * Shop settings. Nothing is paid for on the website: customers build an order, then call to pay.
+   * All prices in products.ts are euro INCLUDING VAT.
    */
   shop: {
-    /**
-     * CONFIRM: delivery charge for online orders, in euro incl. VAT, added at checkout.
-     * null = not set yet: checkout tells the customer delivery is arranged and charged separately.
-     */
+    /** CONFIRM: flat delivery charge per order, in euro incl. VAT. null = arranged on the phone. */
     deliveryFlatRate: null as number | null,
-    /** Countries Stripe will accept a delivery address for (ISO codes). */
-    deliveryCountries: ["IE"],
   },
 } as const;
 

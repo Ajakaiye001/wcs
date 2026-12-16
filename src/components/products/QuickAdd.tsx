@@ -14,7 +14,7 @@ type Props = {
   mode: "buy" | "quote";
   /** Buy items with options must be chosen on the product page. */
   needsChoice: boolean;
-  /** Set when a buy item has exactly one choice, so checkout can price it. */
+  /** Set when a buy item has exactly one choice, so the basket can price it. */
   choice?: string;
   unitPrice?: number;
   unit?: string;

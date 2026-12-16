@@ -18,7 +18,7 @@ import { ogBase } from "@/lib/seo";
 export const metadata: Metadata = {
   title: { absolute: `About Us | ${site.name}, Athlone` },
   description:
-    `${site.name} is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Buy online or request a quote.`,
+    `${site.name} is a roof cladding and sheeting supplier in Athlone, Co. Westmeath, supplying farmers, contractors and self-builders. Order by phone or request a quote.`,
   alternates: { canonical: "/about" },
   openGraph: {
     ...ogBase,
@@ -247,7 +247,7 @@ export default function AboutPage() {
                   for that job.
                 </p>
                 <p>
-                  Smaller items can be bought online and paid for by card. Cladding
+                  Priced items go in your basket, and you call us to pay. Cladding
                   is rarely a standard order, though: lengths, gauge, colour and
                   fixings all depend on the building. So sheeting and other
                   made-to-order items go on a quote request, and we price the job

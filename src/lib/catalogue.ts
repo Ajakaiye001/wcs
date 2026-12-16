@@ -21,14 +21,14 @@ export function getProducts(): Product[] {
     .sort((a, b) => categoryOrder(a) - categoryOrder(b));
 }
 
-/** A shop's products: items you can buy online first, then quote items, each in category order. */
+/** A shop's products: fixed-price items first, then quote items, each in category order. */
 export function getProductsInShop(shop: ShopSlug): Product[] {
   const inShop = getProducts().filter((p) => shopOf(p) === shop);
   return [...inShop.filter((p) => p.sale.mode === "buy"), ...inShop.filter((p) => p.sale.mode !== "buy")];
 }
 
 export function getFeaturedProducts(limit = 4): Product[] {
-  // Items people can buy straight away lead; quote items follow.
+  // Fixed-price items lead; quote items follow.
   const featured = getProducts().filter((p) => p.featured);
   return [...featured.filter((p) => p.sale.mode === "buy"), ...featured.filter((p) => p.sale.mode !== "buy")].slice(0, limit);
 }
@@ -36,12 +36,6 @@ export function getFeaturedProducts(limit = 4): Product[] {
 /** Looks a product up by its shop and slug (the product page URL). */
 export function getProduct(shop: string, slug: string): Product | undefined {
   return getProducts().find((p) => p.slug === slug && shopOf(p) === shop);
-}
-
-/** Looks a published "buy" product up by id. Used by checkout, which must never trust client prices. */
-export function getBuyableProduct(id: string): (Product & { sale: Extract<Sale, { mode: "buy" }> }) | undefined {
-  const p = products.find((x) => x.id === id && x.published);
-  return p && p.sale.mode === "buy" ? (p as Product & { sale: Extract<Sale, { mode: "buy" }> }) : undefined;
 }
 
 export { CHOICE_SEPARATOR, allPrices, fixedChoice, fromPrice, joinChoices, needsChoice, unitPrice } from "./pricing";

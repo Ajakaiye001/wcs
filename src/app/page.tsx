@@ -29,7 +29,7 @@ export default function HomePage() {
             </div>
             <div className="col-span-12 flex flex-col items-start justify-end gap-6 lg:col-span-4 lg:col-start-9">
               <p className="text-body-l text-muted" data-reveal>
-                Pay online for smaller items, or add sheeting and made-to-order items to a quote and we will price the job.
+                Add priced items to your basket and call us to pay, or send us a quote request and we will price the job.
               </p>
               <TextLink href="/shop">All departments</TextLink>
             </div>

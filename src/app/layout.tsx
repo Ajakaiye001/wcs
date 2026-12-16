@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description:
-    `Roof sheeting, cladding and flashings, timber and galvanised purlins, LED industrial lighting and agri supplies from ${site.name}, Athlone. Buy online or request a quote.`,
+    `Roof sheeting, cladding and flashings, timber and galvanised purlins, LED industrial lighting and agri supplies from ${site.name}, Athlone. Order by phone or request a quote.`,
   applicationName: site.name,
   openGraph: { ...ogBase },
   twitter: { card: "summary_large_image" },

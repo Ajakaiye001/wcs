@@ -7,8 +7,8 @@ import type { Product, Specification } from "./types";
  * - Add a product: copy one record, give it a unique `id` and `slug`, set `category`.
  * - Hide a product: set `published: false`.
  * - Feature on the homepage: set `featured: true` (the first four featured products are shown).
- * - Selling: `sale: { mode: "quote" }` for quote items; `sale: { mode: "buy", price, unit }` for items paid
- *   online (price in euro incl. VAT). Only use "buy" with a price the business has supplied.
+ * - Selling: `sale: { mode: "quote" }` for quote items; `sale: { mode: "buy", price, unit }` for fixed-price
+ *   items ordered and paid for by phone (price in euro incl. VAT). Only use "buy" with a price the business has supplied.
  * - Specs: only add values the business has supplied. Mark `confirmed: true` once it confirms them.
  *
  * Records marked "supplied by the business" come from product lists and photos the business sent;

@@ -16,7 +16,7 @@ Typical moment: standing in a yard or sitting in the van on an overcast day, pho
 
 ## Product Purpose
 
-The site exists to move people along one path: **discover a product, contact the business, place an order.** There is no cart, no accounts and no online payment. Every product leads to two actions: call to order, or WhatsApp to order with the product already named in the message.
+The site exists to move people along one path: **discover a product, contact the business, place an order.** There are no accounts and no online payment. Fixed-price items go in a basket and the customer calls to pay. Everything else goes through the quote form, which opens as a WhatsApp message.
 
 Success: more calls and WhatsApp enquiries that arrive with the product, sizes and quantities already stated.
 

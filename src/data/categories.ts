@@ -24,7 +24,7 @@ export const categories: Category[] = [
     shortName: "Corrugated",
     summary: "The classic wave profile for roofs and walls. Strong, economical and quick to fix.",
     intro:
-      "Corrugated steel sheeting for roofs and side walls on farm, industrial and domestic buildings. Standard colours come in set lengths from 8ft to 20ft and can be bought online; dark grey and green are cut to any length.",
+      "Corrugated steel sheeting for roofs and side walls on farm, industrial and domestic buildings. Standard colours come in set lengths from 8ft to 20ft at a fixed price; dark grey and green are cut to any length.",
     image: "corrugatedGreen",
     profile: "corrugated",
     order: 2,
@@ -36,7 +36,7 @@ export const categories: Category[] = [
     shortName: "Box profile",
     summary: "Crisp trapezoidal ribs for a clean, modern roof or wall.",
     intro:
-      "Box profile sheeting gives a sharp, modern look on roofs and side walls of farm buildings, commercial units and homes. Standard colours come in set lengths from 8ft to 20ft and can be bought online; dark grey and green are cut to any length.",
+      "Box profile sheeting gives a sharp, modern look on roofs and side walls of farm buildings, commercial units and homes. Standard colours come in set lengths from 8ft to 20ft at a fixed price; dark grey and green are cut to any length.",
     image: "boxProfileGrey",
     profile: "box",
     order: 3,
@@ -48,7 +48,7 @@ export const categories: Category[] = [
     shortName: "Polycarbonate",
     summary: "Clear sheets in box profile and corrugated, to bring daylight into the building.",
     intro:
-      "Clear polycarbonate sheeting in box profile and corrugated profiles, for rooflights, greenhouses, carports and lean-tos. Set lengths from 8ft to 20ft, ready to buy online.",
+      "Clear polycarbonate sheeting in box profile and corrugated profiles, for rooflights, greenhouses, carports and lean-tos. Set lengths from 8ft to 20ft, priced and ready to order.",
     image: "polycarbonateBox4",
     profile: "polycarbonate",
     order: 4,
@@ -84,7 +84,7 @@ export const categories: Category[] = [
     shortName: "Purlins",
     summary: "Heavy duty galvanised steel purlins for strong, straight support under sheeting.",
     intro:
-      "Heavy duty galvanised steel purlins for roof and wall sheeting on sheds, farm buildings and industrial units. 7 inch purlins in 16ft, 20ft and 22ft lengths can be bought online.",
+      "Heavy duty galvanised steel purlins for roof and wall sheeting on sheds, farm buildings and industrial units. 7 inch purlins in 16ft, 20ft and 22ft lengths at a fixed price.",
     image: "purlinsGalvanised2",
     profile: "zpurlin",
     order: 7,
@@ -108,7 +108,7 @@ export const categories: Category[] = [
     shortName: "Steel beams",
     summary: "RSJ steel beams for openings, lintels and building frames.",
     intro:
-      "RSJ steel beams for openings, lintels, mezzanines and building frames. 6 × 3 inch beams in 20ft lengths can be bought online; ask us about other sections.",
+      "RSJ steel beams for openings, lintels, mezzanines and building frames. 6 × 3 inch beams in 20ft lengths have a fixed price; ask us about other sections.",
     image: "rsjBeams",
     profile: "beam",
     order: 9,
@@ -144,7 +144,7 @@ export const categories: Category[] = [
     shortName: "Fencing & supplies",
     summary: "Security fencing, ratchet straps and other farm and yard supplies.",
     intro:
-      "V mesh security fencing for yards and compounds, ratchet straps and other farm and yard supplies, ready to buy online.",
+      "V mesh security fencing for yards and compounds, ratchet straps and other farm and yard supplies, priced and ready to order.",
     image: "vMeshFencing",
     profile: "agri",
     order: 12,

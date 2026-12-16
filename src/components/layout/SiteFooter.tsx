@@ -17,14 +17,14 @@ export function SiteFooter() {
               <Wordmark className="h-12" />
             </Link>
             <p className="mt-6 max-w-[34ch] text-body-l text-on-ink-muted">
-              Cladding and roof sheeting, timber and purlins, LED lighting and agri supplies from {site.location.locality}. Buy smaller items online, or send us a quote list.
+              Cladding and roof sheeting, timber and purlins, LED lighting and agri supplies from {site.location.locality}. Order by phone, or send us a quote request.
             </p>
           </div>
 
           <nav aria-label="Footer" className="col-span-6 sm:col-span-4 lg:col-span-2">
             <h2 className="font-label text-on-ink-muted">Navigate</h2>
             <ul className="mt-5 space-y-1">
-              {nav.map((item) => (
+              {[...nav, { label: "Get a quote", href: "/quote" }].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="flex min-h-10 items-center text-paper/85 transition-colors hover:text-paper">
                     {item.label}
